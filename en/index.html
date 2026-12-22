@@ -34,7 +34,7 @@ section[id]{scroll-margin-top:120px}
 </style>
 </head>
 <body>
-<nav><a href="#informe">Technical Report</a><a href="#solar">Solar Propagation</a><a href="#meteor-scatter">Meteor Scatter</a><a href="#tropo">Marine Tropo</a><a href="#sporadic-e">Sporadic E</a><a href="#tep">TEP</a><a href="#sobre-mi">About Me</a><a href="#logbook">Logbook</a><a href="#qsl">QSL</a><a href="#enlaces">Links</a><a href="../es/">Español</a></nav>
+<nav><a href="#informe">Technical Report</a><a href="#solar">Solar Propagation</a><a href="#meteor-scatter">Meteor Scatter</a><a href="#tropo">Marine Tropo</a><a href="#sporadic-e">Sporadic E</a><a href="#tep">TEP</a><a href="#hf">HF</a><a href="#sobre-mi">About Me</a><a href="#logbook">Logbook</a><a href="#qsl">QSL</a><a href="#enlaces">Links</a><a href="../es/">Español</a></nav>
 <div class="wrap">
 <header class="hero">
 <h1>EB1F – Alex</h1>
@@ -443,6 +443,79 @@ section[id]{scroll-margin-top:120px}
 <li><a href="https://giro.uml.edu/didbase/scaled.php" target="_blank" rel="noopener">GIRO DIDBase</a> — ionosonde data (foF2) from the worldwide GIRO network.</li>
 <li><a href="https://www.propquest.co.uk/map.php" target="_blank" rel="noopener">PROPquest</a> — near-real-time propagation maps and indices for 28/50 MHz.</li>
 </ul>
+</section>
+
+<section id="hf"><h2>HF PROPAGATION</h2>
+<p>HF —from <strong>160 to 10 metres</strong> (1.8 to 28 MHz)— is the realm of the ionosphere: an envelope of ionised gas between roughly 60 and 400 km altitude that refracts waves and returns them to Earth thousands of kilometres away. Understanding <strong>which layer does what, at what time and on which band</strong> is the difference between calling into the void and working the DX. This section summarises propagation layer by layer, short path and long path, the character of each band and how everything changes through the year from Galicia (IN52MO).</p>
+
+<h3>The ionospheric layers, one by one</h3>
+<div class="scroll"><table>
+<tr><th>Layer</th><th>Approx. height</th><th>When it exists</th><th>What it does in practice</th></tr>
+<tr><td><strong>D</strong></td><td>60–90 km</td><td>Daytime only; vanishes at sunset</td><td><strong>Absorbs</strong>, does not reflect: the enemy of the low bands by day. On 160/80/40 m the daytime signal dies in it and only local ground wave remains. At sunset it dissolves within minutes and the low bands «open».</td></tr>
+<tr><td><strong>E</strong> (regular)</td><td>90–120 km</td><td>Daytime, maximum at noon</td><td>Reflects low frequencies at high angles: useful for short and medium hops on 80/40 m by day and for NVIS on 40 m. Its critical frequency is around 3–4 MHz at noon.</td></tr>
+<tr><td><strong>Sporadic E (Es)</strong></td><td>100–120 km</td><td>Irregular clouds, mainly May–August</td><td>A thin, extremely dense layer that appears unannounced: reflects 28 and 50 MHz and even 144 MHz over 800–2,500 km. On upper HF (10 m) it gives very strong European openings in summer. It has its own section on this page.</td></tr>
+<tr><td><strong>F1</strong></td><td>150–200 km</td><td>Daytime, mainly in summer</td><td>Daytime intermediate layer: can give 1,000–2,000 km hops on the middle bands and sometimes «screens» the F2, absorbing part of the upgoing signal. In winter it usually merges with the F2.</td></tr>
+<tr><td><strong>F2</strong></td><td>250–400 km</td><td>Day and night; the DX layer</td><td>The star: its height allows hops of up to ~4,000 km per reflection, chained to circle the world. Its critical frequency (foF2) and each path's MUF rule 20–10 m.</td></tr>
+<tr><td><strong>Spread-F</strong></td><td>250–400 km</td><td>Night, low and equatorial latitudes</td><td>Irregularities in the F2 that scatter the signal: flutter, echo and fast fading, typical of night-time TEP and equatorial paths on 10/6 m. A «dirty» signal, but sometimes the only way.</td></tr>
+</table></div>
+
+<h3>How to use each layer in practice</h3>
+<ul>
+<li><strong>D layer — avoid it or wait it out:</strong> by day, do not look for DX on 160/80 m: work local ground wave or move up to 40/20 m. The low bands open at sunset, when the D dissolves: that is <strong>greyline</strong> time (below). In solar flares (SID) the D ionises suddenly and blacks out all HF on the sunlit side for minutes to hours; after proton storms, polar cap absorption (PCA) closes polar paths on the low bands for days.</li>
+<li><strong>Regular E layer — daytime regional coverage:</strong> 300–1,500 km hops on 80/40 m with high-angle antennas (low dipoles). Ideal for peninsular and near-European contacts by day, when the F2 «overshoots» and leaves a skip zone.</li>
+<li><strong>Sporadic E — stay alert in summer:</strong> on 10 m, very strong European signals at 1,000–2,000 km in May–August, at any daytime hour, betray Es; the MUF can rise to 50 MHz and beyond. Low angles, beam towards the cloud. Full detail in the Sporadic E section.</li>
+<li><strong>F1 layer — daytime medium hops:</strong> in summer, 20/17 m can give 1,500–2,000 km F1 hops at noon; if distant DX «does not get through» despite a good MUF, the F1 may be absorbing. You do not seek it: you recognise it.</li>
+<li><strong>F2 layer — real DX:</strong> one F2 hop covers up to ~4,000 km at a low take-off angle (5–15°); two or three hops cross oceans. By day it rules 20–10 m; at night the MUF falls and DX moves to 40/30/20 m, and to 80/160 m with the D absent. A beam with a good low angle and following the path MUF: working near the MUF (the <strong>FOT</strong>, optimum frequency, ≈ 85 % of the MUF) gives the strongest, steadiest signal; below the <strong>LUF</strong>, absorption and noise rule.</li>
+<li><strong>Spread-F — recognise the signal:</strong> fast flutter, distortion and hollow echo on paths crossing the magnetic equator at night (TEP) or at low latitudes; CW/FT8 copy better than SSB. It cannot be «used» at will: you take advantage when it appears, at equinox sunsets.</li>
+<li><strong>Other paths:</strong> <strong>ground wave</strong> (160/80 m, tens to a few hundred km, best over sea); <strong>NVIS</strong> (near-vertical angle on 80/40 m for 0–500 km coverage with no skip zone, low dipole); <strong>backscatter</strong> (F2 backscatter: weak, echoey signals from the opposite direction to the DX, typical on 10/6 m); <strong>aurora</strong> (reflection off auroral curtains during geomagnetic storms: raspy signal, best on CW, towards the north on the high bands); <strong>F-duct / chordal hop</strong> (the wave is guided inside the F2 without touching ground between hops: very distant DX with surprisingly strong, steady signals, one of the long-path mechanisms).</li>
+</ul>
+
+<h3>Short path and long path: how to use them</h3>
+<p>Between two points on Earth there are two great-circle routes: the <strong>short path</strong> (the minor arc, the «normal» beam heading) and the <strong>long path</strong> (the major arc, beaming exactly opposite, 180° away). The long path covers more kilometres but sometimes crosses favourable sunlit ionosphere while the short path crosses night, the pole or an absorbing auroral zone.</p>
+<ul>
+<li><strong>Short path:</strong> the everyday route. Beam straight at the other station; it works when the whole path has enough MUF on the chosen band. From IN52MO: North America to the west/north-west, Asia to the north-east, Oceania to the north-east/east… on paper; in practice the short path to Oceania crosses Asia and is often hard on the high bands.</li>
+<li><strong>Long path:</strong> the DX hunter's route on <strong>10, 12, 15, 17 and 20 m</strong>. Keys: much of the path must be in daylight or greyline, with a high MUF; hence it works best <strong>around local sunrise and sunset</strong>, at the <strong>equinoxes</strong> and in years of high solar activity. The signal arrives with a noticeable delay (echo if the short path is heard too) and often with slow fading.</li>
+<li><strong>Examples from IN52MO (approximate azimuths):</strong> Japan is about 10,700 km by short path at ~25° (north-east), but its long path (~205°, south-west, over the Atlantic and South America) opens on 15/12/10 m at sunset in good years. Sydney is almost antipodal: ~18,000 km by short path at ~67° and ~22,000 km by long path at ~247° (west-south-west); the sunrise long path to Oceania, beaming over the Atlantic, is a European classic on 20/17/15 m. New Zealand, ~19,300 km at ~333° short path and ~20,800 km at ~153° long path: both are «long» and the ionosphere of the moment decides.</li>
+<li><strong>How to work it:</strong> turn the Yagi 180° from the short path, listen first (NCDXF beacons and the cluster betray the opening), call CQ saying «long path» if you want replies that way, and be patient: long-path openings last from minutes to a couple of hours around sunrise/sunset.</li>
+<li><strong>Greyline:</strong> the sunrise/sunset terminator strip, where the D does not yet exist (or has already dissolved) but the F2 is still ionised: minimum absorption with a useful MUF. It is the magic hour on 160/80/40 m for intercontinental DX and reinforces many long paths. Plan sessions at local sunrise and sunset, and those of the target area.</li>
+</ul>
+
+<h3>Band by band, 160 to 10 metres</h3>
+<div class="scroll"><table>
+<tr><th>Band</th><th>Character</th><th>Day / night</th><th>Typical DX from Galicia</th></tr>
+<tr><td>160 m</td><td>The night and winter band; heavy atmospheric noise in summer</td><td>Night only; local ground wave by day</td><td>Europe and, on winter greyline, North America and Asia</td></tr>
+<tr><td>80 m</td><td>Regional by day, DX by night</td><td>NVIS/E by day; F2 by night</td><td>Europe at night; intercontinental at winter sunrise</td></tr>
+<tr><td>60 m</td><td>Bridge between 80 and 40, NVIS and moderate DX</td><td>Regional by day, DX by night</td><td>Europe and the Atlantic</td></tr>
+<tr><td>40 m</td><td>The band that is almost always open somewhere</td><td>Europe by day; worldwide by night</td><td>Worldwide night DX all year</td></tr>
+<tr><td>30 m</td><td>CW/digital only, quiet and reliable</td><td>Day and night, very stable</td><td>Worldwide DX with low power</td></tr>
+<tr><td>20 m</td><td>The king DX band</td><td>Worldwide by day; night depends on the solar cycle</td><td>Every continent; long path to Oceania</td></tr>
+<tr><td>17 m</td><td>Like 20 m but quieter; great long path</td><td>Day and evening</td><td>Worldwide DX, excellent long path</td></tr>
+<tr><td>15 m</td><td>Daytime DX in good years; Es in summer</td><td>Day; closes at dusk</td><td>Asia, the Americas, Oceania by long path</td></tr>
+<tr><td>12 m</td><td>First of the high bands to open, last to close</td><td>Day</td><td>Daytime DX with little competition</td></tr>
+<tr><td>10 m</td><td>The band of extremes: dead or worldwide</td><td>Day; summer Es even at solar minimum</td><td>Worldwide DX at solar maximum; Europe by Es in summer</td></tr>
+</table></div>
+
+<h3>The year by dates: seasonal calendar</h3>
+<div class="scroll"><table>
+<tr><th>Season</th><th>Daytime from Galicia</th><th>Night</th><th>Notes</th></tr>
+<tr><td>Equinoxes (Mar–Apr, Sep–Oct)</td><td>20–10 m open to almost everywhere</td><td>40/30/20 m DX; 80 m improves</td><td>The best DX season of the year: both hemispheres lit alike, long path and TEP at their best</td></tr>
+<tr><td>Summer (May–Aug)</td><td>Long high-band days and Es on 10 m (and 6 m); 20 m until late</td><td>Short nights: 40/30 m; 160/80 m noisy with thunderstorms</td><td>Es season; the night F2 holds up and 20 m may not close</td></tr>
+<tr><td>Winter solstice (Nov–Feb)</td><td>Short days: 20/17/15 m in a brief daytime window</td><td>160/80/40 m at their best, low noise</td><td>Low-band and greyline season; the southern hemisphere's summer helps southern paths</td></tr>
+<tr><td>All year</td><td>Follow the MUF: up in band in the morning, down at dusk</td><td>Sunrise/sunset: greyline</td><td>The 11-year solar cycle rules the high bands: at maximum, 10 m worldwide daily; at minimum, shelter on 40–20 m and summer Es</td></tr>
+</table></div>
+<p>Indices to watch: <strong>solar flux (SFI)</strong> and sunspots —the higher, the higher the MUF and the better the high bands—; <strong>K/A indices</strong> —the lower, the quieter the ionosphere and the better polar paths and low bands—; and geomagnetic storm alerts, which degrade first the paths crossing near the poles.</p>
+
+<h3>Planning and live checking</h3>
+<ul>
+<li><a href="https://voacap.com/hf/" target="_blank" rel="noopener">VOACAP Online</a> — point-to-point predictions and coverage maps by band and hour, with VOACAP and ITURHFProp (ITU-R Rec. P.533) engines integrated.</li>
+<li><a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a> — solar flux, K/A indices, storms and radio blackout (SID) alerts in real time.</li>
+<li><a href="https://ncdxf.org/beacon/index.html" target="_blank" rel="noopener">NCDXF/IARU beacons</a> — 18 worldwide beacons on 14.100, 18.110, 21.150, 24.930 and 28.200 MHz, 3-minute cycle: listening tells you which paths are open, long path included.</li>
+<li><a href="https://www.dxmaps.com" target="_blank" rel="noopener">DXMaps</a> — real activity by band, live, the perfect complement to prediction.</li>
+</ul>
+<p>Practical tip: predict the month and hour with VOACAP, confirm with beacons and DXMaps, and remember prediction is statistical: today's ionosphere rules.</p>
+
+<h3>HF at the EB-1-F station</h3>
+<p>The remodel covers all of HF: LZA 10-3 and Cushcraft A3S Yagis (10/15/20 m) on two towers to work different directions without turning so much, a 12/17 m dual-band Yagi, a 5-element 10 m monobander, a Prosistel RD40 rigid dipole and a 40 m vertical, an 80 m delta loop and a 160 m inverted-L. With that array, short and long path, greyline and winter low bands are all within reach when the station returns to the air; the EB-1-F callsign is not yet on the air, so for now this section is the road book.</p>
 </section>
 
 <section id="logbook"><h2>LOGBOOKS</h2>
