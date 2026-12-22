@@ -33,7 +33,7 @@ footer{text-align:center;color:#cfd8e6;padding:10px}.scroll{overflow-x:auto}
 </style>
 </head>
 <body>
-<nav><a href="#informe">Informe técnico</a><a href="#solar">Propagación solar</a><a href="#meteor-scatter">Meteor Scatter</a><a href="#sobre-mi">Sobre mí</a><a href="#logbook">Libros de guardia</a><a href="#qsl">QSL</a><a href="#enlaces">Enlaces</a><a href="../en/">English</a></nav>
+<nav><a href="#informe">Informe técnico</a><a href="#solar">Propagación solar</a><a href="#meteor-scatter">Meteor Scatter</a><a href="#tropo">Tropo marino</a><a href="#sporadic-e">Esporádica E</a><a href="#sobre-mi">Sobre mí</a><a href="#logbook">Libros de guardia</a><a href="#qsl">QSL</a><a href="#enlaces">Enlaces</a><a href="../en/">English</a></nav>
 <div class="wrap">
 <header class="hero">
 <h1>EB1F – Alex</h1>
@@ -210,6 +210,122 @@ footer{text-align:center;color:#cfd8e6;padding:10px}.scroll{overflow-x:auto}
 <li><a href="https://www.imo.net/calendar/" target="_blank" rel="noopener"><strong>IMO – calendario de lluvias</strong></a>: qué lluvia está activa ahora, noches de máximo, tasas esperadas y fase de la Luna, según la Organización Internacional de Meteoros.</li>
 <li><a href="https://www.amsmeteors.org/fireballs/viewer/" target="_blank" rel="noopener"><strong>AMS – visor de bólidos</strong></a>: mapa interactivo, día a día, de los bólidos reportados por testigos en todo el mundo, con hora, brillo y trayectoria estimada.</li>
 <li><a href="https://fireballs.ndc.nasa.gov/Site/Welcome.html" target="_blank" rel="noopener"><strong>NASA – All Sky Fireball Network</strong></a>: bólidos captados por las cámaras de todo el cielo de la NASA en EE. UU., con imágenes, vídeos y datos de cada noche; se actualiza cada mañana.</li>
+</ul>
+</section>
+
+<section id="tropo"><h2>CONDUCTO TROPOSFÉRICO MARINO</h2>
+<p>El <strong>conducto troposférico marino</strong> (<em>marine tropospheric ducting</em>) es el modo que convierte, durante horas o incluso días, las bandas de <strong>144 MHz y 432 MHz</strong> en algo parecido a una banda de HF con señales fuertes y estables: estaciones a cientos o miles de kilómetros, muchas veces sobre el mar, llegan con niveles de S9 o más, sin el parpadeo típico de otros modos VHF. No interviene la ionosfera ni el Sol: es pura meteorología. La señal queda atrapada en una capa baja de la troposfera —los primeros cientos de metros, a veces hasta 1–3 km de altura— y viaja guiada entre esa capa y la superficie del mar, siguiendo la curvatura terrestre mucho más allá del horizonte radioeléctrico normal.</p>
+<h3>Qué es un conducto y cómo se forma sobre el mar</h3>
+<p>En una atmósfera normal, la temperatura baja con la altura y el índice de refracción también, de forma que las ondas VHF/UHF se curvan ligeramente hacia abajo: por eso el horizonte radioeléctrico es algo mayor que el visual. Cuando aparece una <strong>inversión térmica</strong> —una capa donde la temperatura <em>sube</em> con la altura, normalmente acompañada de una caída brusca de la humedad— el índice de refracción cae tan deprisa que la curvatura del rayo puede igualar o superar la de la Tierra. La señal ya no escapa al espacio: rebota entre la inversión y el suelo o el mar, o queda guiada dentro de la capa, como la luz en una fibra óptica. Eso es el conducto.</p>
+<ul>
+<li><strong>Subsidencia anticiclónica:</strong> en un anticiclón, el aire desciende lentamente, se comprime y se calienta en altura, formando una inversión sobre una capa superficial más fría y húmeda. Es el mecanismo clásico de los grandes eventos europeos de finales de verano y otoño, con anticiclones estacionarios sobre el Atlántico, las islas británicas o Escandinavia.</li>
+<li><strong>Aire cálido sobre mar frío:</strong> cuando una masa de aire cálida y seca se desplaza sobre agua más fría, la capa en contacto con el mar se enfría y se humedece, y sobre ella queda el aire cálido: inversión pegada a la superficie, ideal para rutas marítimas largas.</li>
+<li><strong>Capa de evaporación marina:</strong> justo sobre el mar existe casi siempre una lámina de aire muy húmedo de unas decenas de metros, sobre la que la humedad cae rápidamente. Esa lámina por sí sola puede formar un conducto bajo y persistente, especialmente en mares cálidos y con vientos flojos. Es un conducto «de serie» en muchas costas, aunque su acoplamiento depende mucho de la altura de la antena.</li>
+<li><strong>Brisa marina y frentes:</strong> el contraste entre tierra caliente y mar frío, y algunos frentes cálidos, también generan inversiones locales que abren rutas costeras durante horas.</li>
+</ul>
+<h3>Tropo mejorada, conducto y otros mecanismos</h3>
+<div class="scroll"><table><tr><th>Mecanismo</th><th>Qué ocurre</th><th>Distancias típicas</th><th>Carácter de la señal</th></tr>
+<tr><td>Troposcatter normal</td><td>Dispersión en turbulencias de la troposfera; siempre presente.</td><td>Hasta ~500–800 km con buenas antenas</td><td>Débil, con desvanecimientos lentos</td></tr>
+<tr><td>Tropo mejorada / superrefracción</td><td>La inversión curva más los rayos, pero aún no atrapa la señal del todo.</td><td>~500–1.200 km</td><td>Media-fuerte, variable</td></tr>
+<tr><td>Conducto troposférico</td><td>La señal queda atrapada y guiada en la capa, rebotando con la superficie.</td><td>1.000–2.500 km; excepcionalmente &gt;3.000 km sobre el mar</td><td>Fuerte y muy estable, horas o días</td></tr>
+<tr><td>Reflexión en inversión elevada</td><td>La capa actúa en parte como espejo parcial.</td><td>Variables, a veces muy largas</td><td>Irregular, con zonas de sombra</td></tr></table></div>
+<p>Los récords europeos de tropo en 144 MHz superan los 3.000 km, casi siempre en rutas sobre el mar —por ejemplo entre las islas británicas y Canarias— porque el agua mantiene la inversión uniforme durante miles de kilómetros, sin el relieve ni el calentamiento desigual de la tierra firme que rompen el conducto.</p>
+<h3>Por qué 432 MHz puede ganar a 144 MHz</h3>
+<p>Un conducto tiene un espesor: cuanto más fino, más alta es la frecuencia mínima que puede guiar bien. Muchos conductos marinos, sobre todo el de evaporación, son demasiado delgados para atrapar 144 MHz con eficiencia, pero sí guían 432 MHz y bandas superiores. Por eso en una apertura tropo seria conviene comprobar siempre las dos bandas: hay días en que 144 MHz está discreta y 432 MHz llega fortísima, y la relación de señales entre bandas dice mucho del espesor y la altura del conducto. Además, en 432 MHz el ruido de fondo suele ser menor y una Yagi de tamaño manejable ofrece mucha ganancia.</p>
+<h3>Altura de antena y acoplamiento al conducto</h3>
+<p>En tropo, más alto no siempre es mejor. Si el conducto es bajo —el de evaporación vive en las primeras decenas de metros— una antena muy alta puede quedar <em>por encima</em> de la capa y acoplarse peor que una más baja, mientras que un conducto elevado de inversión anticiclónica puede acoplarse mejor desde una torre alta o una colina. En la práctica: horizonte despejado hacia el mar, antena con buen ángulo de salida bajo, y si es posible comparar alturas o antenas. La polarización habitual del DX tropo en SSB/CW es horizontal, como en el resto del DX VHF/UHF europeo.</p>
+<h3>Cuándo ocurre: época, horas y señales de aviso</h3>
+<ul>
+<li><strong>Época:</strong> en Europa, el máximo es de finales de verano a otoño (agosto–octubre), con eventos también en primavera y en anticiclones invernales. En rutas atlánticas subtropicales puede ocurrir casi todo el año.</li>
+<li><strong>Horas:</strong> sobre tierra, la inversión nocturna por enfriamiento radiativo suele dar el mejor momento hacia el amanecer; sobre el mar, el conducto puede mantenerse todo el día y a menudo mejora por la tarde y la noche. Los grandes eventos duran varios días, con altibajos.</li>
+<li><strong>Avisos:</strong> anticiclón estacionario, viento flojo, noches despejadas con niebla o rocío, temperaturas anómalas en altura, y sobre todo balizas lejanas que aparecen donde normalmente no hay nada.</li>
+</ul>
+<h3>Rutas atlánticas desde IN52MO</h3>
+<p>Desde un QTH costero gallego como IN52MO, con el Atlántico abierto hacia el oeste y el suroeste, las rutas tropo naturales son marítimas (distancias orientativas): la costa atlántica de Portugal y el golfo de Cádiz (~500–800 km), Madeira (~1.300 km), Canarias (~1.800–2.000 km) y Azores (~1.500 km) hacia el suroeste y el oeste; y hacia el norte, el mar Céltico, Irlanda y el sur de Inglaterra (~900–1.200 km), siguiendo luego la costa atlántica francesa. Son rutas que exigen un conducto bien formado y continuo sobre el agua, pero cuando se abre, las señales pueden ser sorprendentemente fuertes y estables durante horas.</p>
+<h3>Cómo detectarlo y seguirlo</h3>
+<ul>
+<li><strong>Balizas 144/432 MHz:</strong> el segmento de balizas (144,400–144,490 MHz en 2 m) es el termómetro diario: balizas de Irlanda, Francia o Portugal que aparecen o suben de nivel anuncian la apertura antes que el cluster.</li>
+<li><strong>Previsión Hepburn:</strong> el mapa de índice tropo de William Hepburn, a 6 días y actualizado a diario, es la referencia clásica para planificar la sesión.</li>
+<li><strong>Previsión F5LEN:</strong> mapas de índice de refracción calculados con modelos meteorológicos, actualizados varias veces al día, muy útiles para Europa y el Atlántico.</li>
+<li><strong>DXMaps y cluster:</strong> spots en tiempo real filtrados por banda y modo «Tropo», para ver qué rutas están abiertas y hacia dónde.</li>
+<li><strong>APRS:</strong> los mapas de propagación VHF basados en APRS muestran en vivo hasta dónde llegan las estaciones de 144,800 MHz; un alcance anómalo sobre el mar delata el conducto. Lo mismo, en cierto modo, con las recepciones AIS de barcos a gran distancia.</li>
+</ul>
+<h3>Frecuencias y modos</h3>
+<div class="scroll"><table><tr><th>Banda</th><th>SSB (centro de actividad Europa)</th><th>CW</th><th>Digital</th></tr>
+<tr><td>144 MHz</td><td>144,300 MHz</td><td>144,050 MHz</td><td>FT8 144,174 MHz</td></tr>
+<tr><td>432 MHz</td><td>432,200 MHz</td><td>432,050 MHz</td><td>FT8 432,174 MHz</td></tr></table></div>
+<p>En conducto se trabaja sobre todo en SSB y CW, con QSO conversacionales completos cuando la señal es fuerte, y FT8 como detector sensible de aperturas débiles o en formación. Conviene llamar y escuchar también fuera del centro de actividad cuando hay muchas estaciones, y anunciar el locator en cada llamada: en tropo, la distancia es parte del QSO.</p>
+<h3>Consejos prácticos</h3>
+<ul>
+<li>Consulta la previsión Hepburn/F5LEN cuando haya anticiclón estacionario y prepara la sesión para el amanecer o la tarde-noche, según la ruta.</li>
+<li>Empieza escuchando balizas en 144 y 432 MHz; si una baliza lejana entra fuerte, gira la antena despacio buscando el máximo: el conducto puede tener una dirección preferente estrecha.</li>
+<li>Comprueba siempre 432 MHz aunque 144 MHz parezca floja, y viceversa.</li>
+<li>No des por cerrada la apertura por una bajada momentánea: los conductos respiran, con mejoras y caídas en minutos, y pueden durar días.</li>
+<li>Anota hora UTC, ruta, locator y niveles: el diario de aperturas tropo ayuda a reconocer el patrón meteorológico que funciona desde tu QTH.</li>
+</ul>
+<h3>Conducto marino y la estación EB-1-F</h3>
+<p>EB-1-F está en Puebla del Caramiñal (IN52MO), en la costa atlántica gallega, una posición natural para el conducto marino. La remodelación de la estación incluye una Yagi de 14 elementos para 144 MHz a 17 m y una Yagi de 23 elementos para 432 MHz a 18,5 m, ambas alimentadas con Heliax de 7/8" para minimizar pérdidas —especialmente importantes en 432 MHz—, además del par VHF enfasado. Es una configuración pensada para aprovechar tanto el meteor scatter como estas aperturas tropo sobre el Atlántico cuando la estación esté en el aire; el indicativo EB-1-F aún está sin estrenar.</p>
+<h3>Seguimiento y previsión en tiempo real</h3>
+<ul>
+<li><a href="https://www.dxinfocentre.com/tropo.html" target="_blank" rel="noopener">Hepburn Tropospheric Ducting Forecast</a> — previsión de conducto a 6 días con índice tropo, actualizada a diario.</li>
+<li><a href="https://tropo.f5len.org/WW/" target="_blank" rel="noopener">F5LEN Tropospheric Propagation Forecast</a> — mapas mundiales de índice de refracción VHF, actualizados varias veces al día.</li>
+<li><a href="https://www.dxmaps.com" target="_blank" rel="noopener">DXMaps</a> — contactos y spots en tiempo real por banda (144/432 MHz) y modo de propagación, incluido Tropo.</li>
+<li><a href="https://vhf.dxview.org/" target="_blank" rel="noopener">VHF Real Time Propagation (APRS)</a> — mapa en vivo del alcance real en 144 MHz a partir de datos APRS.</li>
+</ul>
+</section>
+
+<section id="sporadic-e"><h2>ESPORÁDICA E</h2>
+<p>La <strong>esporádica E</strong> (capa Es) es la gran sorpresa del verano en las bandas altas: una capa fina e intensa de ionización a unos <strong>100–120 km</strong> de altura, en la región E de la ionosfera, que de repente refleja señales de <strong>28 MHz (10 m), 50 MHz (6 m) y, en los eventos más intensos, 144 MHz (2 m)</strong> a distancias de 800 a 2.500 km con señales a menudo fortísimas. No sigue el ciclo solar como la capa F2: aparece de forma «esporádica», en nubes o parches que se forman, se desplazan y se deshacen en minutos u horas. Cuando la MUF de la capa Es supera 50 MHz, la banda de 6 m —la «banda mágica»— se llena de estaciones europeas como si fuera HF en plena apertura.</p>
+<h3>Qué es la capa Es y por qué se forma</h3>
+<p>Los meteoroides que se desintegran en la alta atmósfera depositan iones metálicos (hierro, magnesio, calcio) que persisten mucho más que la ionización ordinaria. La <strong>cizalladura de vientos</strong> —vientos horizontales que cambian de dirección o velocidad con la altura, ligados a mareas atmosféricas y ondas de gravedad— comprime esos iones en láminas finísimas, a veces de solo 1–2 km de espesor, con densidad electrónica suficiente para reflejar frecuencias muy superiores a las de la capa E normal. Los chorros de viento en altura (<em>jet streams</em>), sobre todo donde cruzan cordilleras, se asocian a menudo con las zonas de Es. El resultado no es una capa uniforme, sino nubes irregulares de decenas a cientos de kilómetros que derivan lentamente.</p>
+<h3>Temporada y horas</h3>
+<ul>
+<li><strong>Temporada principal:</strong> de mayo a agosto en el hemisferio norte, con máximo en junio y julio. En abril y septiembre aún hay eventos, cada vez más espaciados.</li>
+<li><strong>Temporada secundaria:</strong> un repunte menor en diciembre–enero, con aperturas más cortas y débiles, sobre todo en 10 y 6 m.</li>
+<li><strong>Horas típicas:</strong> dos ventanas diarias, a media mañana (aprox. 08:00–12:00 UTC) y a última hora de la tarde (aprox. 16:00–20:00 UTC), aunque en plena temporada puede abrir a cualquier hora, incluso de noche.</li>
+<li>La actividad varía mucho de un día a otro y de un año a otro; no hay una previsión fiable a días vista como en tropo: se detecta en tiempo real.</li>
+</ul>
+<h3>MUF: cómo sube de 10 m a 6 m y a 2 m</h3>
+<p>La clave es la <strong>frecuencia máxima utilizable (MUF)</strong> de la nube Es para un trayecto dado. Al formarse la capa, la MUF sube progresivamente: primero abre 28 MHz, después 50 MHz y, solo en los eventos más densos, puede superar 70 MHz y llegar a 144 MHz. Por eso 10 m es el «canario» de la esporádica: si 28 MHz se llena de estaciones europeas a 1.000–2.000 km con señales fuertes y desvanecimientos rápidos, conviene vigilar 50 MHz; y si 6 m está fortísimo con distancias cortas y la MUF estimada se acerca a 100 MHz o más, merece la pena escuchar 144,300 MHz. La apertura en 2 m por Es es rara —unos pocos días al año en Europa—, breve y muy buscada.</p>
+<div class="scroll"><table><tr><th>Banda</th><th>Frecuencia</th><th>Comportamiento típico en Es</th></tr>
+<tr><td>10 m</td><td>28 MHz</td><td>Abre casi a diario en temporada; distancias 600–2.500 km, señales fuertes.</td></tr>
+<tr><td>6 m</td><td>50 MHz</td><td>La banda Es por excelencia; aperturas de minutos a horas, DX de todo el continente.</td></tr>
+<tr><td>2 m</td><td>144 MHz</td><td>Solo con MUF excepcional; eventos breves, muy intensos y localizados.</td></tr></table></div>
+<h3>Distancias, doble salto y carácter de la señal</h3>
+<ul>
+<li><strong>Salto simple:</strong> 800–2.500 km típicos, con zona de silencio interior: las estaciones cercanas (menos de ~600 km) no se oyen por Es, aunque estén «debajo» de la nube.</li>
+<li><strong>Doble salto:</strong> dos reflexiones Es enlazadas permiten 3.000–5.000 km, por ejemplo Europa–Norteamérica en 6 m en plena temporada, normalmente en FT8 o CW con señales débiles.</li>
+<li><strong>Señales:</strong> a menudo muy fuertes, con desvanecimientos rápidos y selectivos, distorsión y cambios bruscos cuando la nube se mueve; el área iluminada puede desplazarse cientos de kilómetros en minutos, «barriendo» países enteros.</li>
+<li><strong>Blanketing Es:</strong> cuando la capa es muy densa y extensa, tapa la capa F2 y bloquea la propagación HF normal por encima de ella, a la vez que da aperturas VHF espectaculares.</li>
+</ul>
+<h3>Cómo detectarla en tiempo real</h3>
+<ul>
+<li><strong>Balizas:</strong> las balizas de 28 MHz (red NCDXF/IARU) y de 50 MHz anuncian la apertura: balizas europeas fuertes en 10 m son la primera señal.</li>
+<li><strong>DXMaps:</strong> el mapa en vivo por bandas, con la pestaña de MUF de esporádica E, es la referencia para ver dónde está la nube y qué MUF se estima.</li>
+<li><strong>PROPquest:</strong> índice de probabilidad de Es (EPI) y datos de ionosondas (foEs) en casi tiempo real, con blog de temporada.</li>
+<li><strong>Cluster y FT8:</strong> la actividad en 50,313 MHz (FT8) y los spots del cluster muestran la apertura en cuanto empieza; un receptor en escucha en 50,313 o en la frecuencia de llamada avisa antes que nadie.</li>
+</ul>
+<h3>Frecuencias y modos</h3>
+<div class="scroll"><table><tr><th>Banda</th><th>SSB</th><th>CW</th><th>FT8</th></tr>
+<tr><td>10 m</td><td>28,500 MHz (llamada DX)</td><td>28,050 MHz</td><td>28,074 MHz</td></tr>
+<tr><td>6 m</td><td>50,110 MHz (intercontinental) · 50,150 MHz (internacional)</td><td>50,090 MHz</td><td>50,313 MHz</td></tr>
+<tr><td>2 m</td><td>144,300 MHz</td><td>144,050 MHz</td><td>144,174 MHz</td></tr></table></div>
+<p>En Es se trabaja en SSB, CW y FT8. En 6 m, FT8 concentra gran parte de la actividad y es el mejor detector de aperturas; la SSB sigue siendo el modo de los QSO conversacionales cuando la señal es fuerte. En plena apertura conviene desplazarse de la frecuencia de llamada tras el primer contacto y dar el locator completo: la cuadrícula es el trofeo en estas bandas.</p>
+<h3>Procedimiento y consejos prácticos</h3>
+<ul>
+<li>En temporada, deja un receptor en escucha en 28,500 / 50,313 MHz o una alerta de DXMaps: la apertura puede durar minutos.</li>
+<li>Si 10 m abre fuerte hacia una zona, apunta la antena en esa dirección y comprueba 6 m; la nube que refleja 28 MHz puede estar subiendo de MUF.</li>
+<li>Llama CQ con el locator y escucha: en Es, una estación modesta con una Yagi pequeña trabaja medio continente.</li>
+<li>No te fíes de la primera bajada: las nubes Es van y vienen, y la apertura puede reabrir hacia otra zona minutos después.</li>
+<li>Si la MUF estimada supera ~100 MHz, prueba 144,300 MHz en SSB y 144,174 en FT8: los eventos de 2 m son breves y hay que estar.</li>
+<li>Registra hora UTC, banda, locator y dirección: el patrón de aperturas desde tu QTH se aprende temporada a temporada.</li>
+</ul>
+<h3>Esporádica E y la estación EB-1-F</h3>
+<p>La estación EB-1-F, en IN52MO, cubre las tres bandas de la esporádica E: Yagis de 10 m (LZA 10-3, A3S y monobanda de 5 elementos), Yagi de 6 elementos para 6 m a 15,5 m y Yagi de 14 elementos para 144 MHz a 17 m con Heliax de 7/8". Desde Galicia, las nubes Es sobre Francia, el golfo de Vizcaya o el Atlántico cercano ponen a tiro buena parte de Europa en 6 m, y los eventos intensos de 2 m son uno de los objetivos clásicos de una estación VHF atlántica. El indicativo EB-1-F aún está sin estrenar en el aire.</p>
+<h3>Seguimiento en tiempo real</h3>
+<ul>
+<li><a href="https://www.dxmaps.com" target="_blank" rel="noopener">DXMaps</a> — mapas en vivo por banda (28/50/144 MHz) y estimación de MUF de esporádica E.</li>
+<li><a href="https://www.propquest.co.uk/map.php" target="_blank" rel="noopener">PROPquest EPI</a> — índice de probabilidad de esporádica E y seguimiento casi en tiempo real.</li>
 </ul>
 </section>
 
