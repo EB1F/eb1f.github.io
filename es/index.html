@@ -93,10 +93,10 @@ footer{text-align:center;color:#cfd8e6;padding:10px}.scroll{overflow-x:auto}
 <tr><td>144 MHz (2 m)</td><td>La banda clásica y con más actividad en Europa; exige más antena y potencia que 6 m.</td><td><strong>144.360 MHz</strong></td></tr>
 <tr><td>432 MHz (70 cm)</td><td>Posible pero difícil: solo estelas muy densas, sobre todo en lluvias importantes, con antenas grandes y mucha potencia.</td><td>432.360 MHz</td></tr>
 </table></div>
-<p>En América (Región 2) las frecuencias de llamada habituales son 50.260 MHz y 144.150 MHz. Todas en USB, con el tono de audio centrado en 1.500 Hz en WSJT-X.</p>
+<p>En América (Región 2) las frecuencias de llamada habituales son 50.260 MHz y 144.150 MHz. Todas en USB, con el tono de audio centrado en 1.500 Hz.</p>
 <h3>Modos digitales: MSK144 y FSK441</h3>
 <ul>
-<li><strong>MSK144</strong> es hoy el modo estándar, incluido en WSJT-X. Envía el mensaje completo (ambos indicativos y reporte o locator) en tramas de solo 72 ms repetidas sin pausa, con corrección de errores: o decodifica entero o no decodifica. Aprovecha pings de unos 70 ms o más y permite completar un QSO en pocos periodos.</li>
+<li><strong>MSK144</strong> es hoy el modo estándar, incluido en MSHV. Envía el mensaje completo (ambos indicativos y reporte o locator) en tramas de solo 72 ms repetidas sin pausa, con corrección de errores: o decodifica entero o no decodifica. Aprovecha pings de unos 70 ms o más y permite completar un QSO en pocos periodos.</li>
 <li><strong>FSK441</strong> fue el modo clásico del WSJT original, con cuatro tonos a 441 baudios. Admite decodificaciones parciales de pings muy cortos, pero es menos sensible y hoy está en gran parte sustituido por MSK144.</li>
 <li>También son posibles QSO en <strong>SSB y CW</strong> durante bursts largos de lluvias importantes, con el procedimiento y reportes tradicionales.</li>
 </ul>
@@ -139,6 +139,66 @@ footer{text-align:center;color:#cfd8e6;padding:10px}.scroll{overflow-x:auto}
 </ul>
 <h3>Meteor scatter en EB-1-F</h3>
 <p>La propagación en bandas altas, especialmente en 144 MHz, es uno de los intereses principales de esta estación. La remodelación incluye una Yagi de 14 elementos para 144 MHz a 17 m alimentada con Heliax de 7/8" de bajas pérdidas, una Yagi de 6 elementos para 50 MHz y un par VHF enfasado de 2 × 7 elementos, un conjunto pensado también para trabajar meteor scatter en 6 m y 2 m cuando la estación vuelva al aire. El indicativo EB-1-F aún está sin estrenar, así que esta sección es, de momento, el cuaderno de ruta: frecuencias, procedimiento y calendario para las primeras lluvias.</p>
+<h3>Calendario anual de lluvias de meteoros</h3>
+<p>Este calendario se actualiza solo: el bloque siguiente calcula desde la fecha de tu visita cuál es el próximo máximo y cuántos días faltan, cualquier año, sin editar la página. Las fechas son aproximadas y pueden variar <strong>±1 día</strong> según el año (el máximo real depende de la longitud solar y a veces cae unas horas antes o después); el ZHR es el típico en condiciones ideales, no una garantía de actividad en radio.</p>
+<p id="ms-next-es" style="text-align:center;font-weight:bold"></p>
+<div class="scroll"><table><tr><th>Lluvia</th><th>Máximo aprox.</th><th>ZHR típico</th><th>Radiante / constelación</th></tr>
+<tr data-ms="Cuadrántidas"><td>Cuadrántidas</td><td>3 de enero</td><td>80</td><td>Boyero (Boötes), cerca de la Osa Mayor</td></tr>
+<tr data-ms="Líridas"><td>Líridas</td><td>22 de abril</td><td>18</td><td>Lira (Lyra), cerca de Vega</td></tr>
+<tr data-ms="Eta Acuáridas"><td>Eta Acuáridas</td><td>6 de mayo</td><td>50</td><td>Acuario (Aquarius); mejor antes del amanecer</td></tr>
+<tr data-ms="Delta Acuáridas del Sur"><td>Delta Acuáridas del Sur</td><td>30 de julio</td><td>25</td><td>Acuario (Aquarius)</td></tr>
+<tr data-ms="Perseidas"><td>Perseidas</td><td>13 de agosto</td><td>100</td><td>Perseo (Perseus)</td></tr>
+<tr data-ms="Dracónidas"><td>Dracónidas</td><td>8 de octubre</td><td>variable</td><td>Dragón (Draco); normalmente modesta, con estallidos ocasionales</td></tr>
+<tr data-ms="Oriónidas"><td>Oriónidas</td><td>21 de octubre</td><td>20</td><td>Orión (Orion), cerca de Betelgeuse</td></tr>
+<tr data-ms="Leónidas"><td>Leónidas</td><td>17 de noviembre</td><td>15</td><td>Leo; meteoros muy rápidos</td></tr>
+<tr data-ms="Gemínidas"><td>Gemínidas</td><td>14 de diciembre</td><td>150</td><td>Géminis (Gemini), cerca de Cástor</td></tr>
+<tr data-ms="Úrsidas"><td>Úrsidas</td><td>22 de diciembre</td><td>10</td><td>Osa Menor (Ursa Minor)</td></tr>
+</table></div>
+<script>
+(function(){var s=[["Cuadrántidas",1,3],["Líridas",4,22],["Eta Acuáridas",5,6],["Delta Acuáridas del Sur",7,30],["Perseidas",8,13],["Dracónidas",10,8],["Oriónidas",10,21],["Leónidas",11,17],["Gemínidas",12,14],["Úrsidas",12,22]];var t=new Date();t.setHours(0,0,0,0);var best=null;for(var y=t.getFullYear();y<=t.getFullYear()+1;y++){for(var i=0;i<s.length;i++){var d=new Date(y,s[i][1]-1,s[i][2]);if(d>=t&&(!best||d<best.d))best={n:s[i][0],d:d};}}var days=Math.round((best.d-t)/86400000);var f=best.d.toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"});var el=document.getElementById("ms-next-es");el.textContent="Próximo máximo: "+best.n+" · "+f+(days===0?" · ¡hoy!":days===1?" · en 1 día":" · en "+days+" días");var r=document.querySelector('tr[data-ms="'+best.n+'"]');if(r){r.style.background="rgba(255,140,0,.25)";r.style.fontWeight="bold";}})();
+</script>
+<h3>Guía paso a paso: MSK144 con MSHV</h3>
+<p>En esta estación el programa de referencia para meteor scatter es <strong>MSHV</strong>, el programa gratuito de Christo, <strong>LZ2HV</strong>, pensado para modos digitales de señal débil en VHF: MSK144, FSK441, JTMS, ISCAT, JT6M y también FT8/FT4, JT65, Q65 y PI4. Descarga oficial: <a href="http://lz2hv.org/mshv" target="_blank" rel="noopener"><strong>lz2hv.org/mshv</strong></a> (instalador para Windows y enlaces a versiones de Linux y macOS). Descárgalo siempre de la página oficial.</p>
+<ol>
+<li><strong>Instala y abre MSHV.</strong> En <em>Options → Macros</em> escribe tu indicativo (<em>My Call</em>) y tu locator —en el caso de esta estación, <strong>IN52MO</strong>— y pulsa <em>SET DEFAULT MACROS</em> para generar los mensajes estándar.</li>
+<li><strong>Audio y control del equipo.</strong> En <em>Options → Interface Control</em> elige la tarjeta de sonido de entrada y salida conectada al transceptor (o su interfaz USB) y ajusta los niveles: en recepción, ruido de fondo visible sin saturar; en transmisión, nivel justo sin que actúe el ALC. Si tu equipo lo permite, configura ahí mismo el CAT para leer la frecuencia y el PTT (por CAT, por puerto serie o por VOX, según tu instalación), y comprueba con el botón de <em>Tune</em> a baja potencia que el equipo pasa a transmisión.</li>
+<li><strong>Modo y frecuencia.</strong> Selecciona el modo <strong>MSK144</strong> (menú <em>Mode</em>), pon el transceptor en <strong>USB</strong> en <strong>144.360 MHz</strong> —la frecuencia de llamada MSK144 en Europa—, con el filtro SSB ancho (unos 2,7 kHz), sin compresor de voz y sin reducción de ruido agresiva. El tono de audio va centrado en 1.500 Hz.</li>
+<li><strong>Reloj sincronizado.</strong> Sincroniza el reloj del ordenador por internet (NTP) o GPS: el error debe ser menor de 1 segundo. Sin esto, los periodos no coinciden con los del corresponsal y no habrá decodificaciones.</li>
+<li><strong>Periodos de 30 s y elección de periodo.</strong> En Europa, en 144 MHz se trabaja con <strong>periodos de 30 segundos</strong> (ajuste <em>TX/RX 30s</em> en MSHV). Con los botones <strong>TX FIRST / TX SECOND</strong> eliges si transmites en el primer periodo (segundos 00–29) o en el segundo (30–59). Al llamar CQ desde Europa occidental y central se transmite en el <strong>segundo periodo</strong>, para no interferir con las estaciones cercanas que escuchan; quien responde usa el periodo contrario. En una cita (sked) se acuerda antes quién transmite primero. No uses periodos de 15 s en la frecuencia de llamada europea.</li>
+<li><strong>Mensajes estándar.</strong> Con <em>GEN MSG</em> MSHV genera los mensajes TX1…TX7 a partir de las macros: CQ con tu locator, respuesta con ambos indicativos y locator, reporte, reporte con R, RRR y 73. Al hacer doble clic sobre una decodificación, el indicativo del corresponsal pasa al campo <em>TO RADIO</em> y los mensajes se regeneran solos. Con <em>AUTO IS ON</em> el programa transmite automáticamente en tu periodo; vigila siempre la secuencia y detén la transmisión si algo no cuadra.</li>
+<li><strong>Llamar CQ.</strong> Escucha primero unos periodos. Después selecciona el mensaje de CQ (<em>CQ EB1F IN52</em>), activa <em>AUTO</em> en tu periodo y deja que MSHV repita la llamada cada periodo mientras escuchas en el contrario. En lluvias fuertes, anuncia en el CQ la frecuencia a la que te desplazarás (por ejemplo <em>CQ 375 EB1F</em> para escuchar en 144.375 MHz) y completa allí el QSO, dejando libre 144.360.</li>
+<li><strong>Responder.</strong> Al decodificar un CQ, haz doble clic en la línea, comprueba que MSHV ha generado la respuesta con ambos indicativos y tu locator, y transmite en el periodo contrario al de la estación que llama. Repite el mismo mensaje cada periodo hasta que el corresponsal avance la secuencia; no cambies de mensaje por impaciencia.</li>
+<li><strong>Reportes.</strong> El reporte describe la duración de las reflexiones que has recibido: <strong>26</strong> hasta 0,5 s, <strong>27</strong> de 0,5 a 1 s, <strong>28</strong> más de 1 s y <strong>29</strong> más de 5 s. Cuando ya has recibido ambos indicativos y envías tu reporte, va precedido de <strong>R</strong>: <em>R26</em>, <em>R27</em>, <em>R28</em>. Ajusta el reporte en el campo <em>Rst</em> de MSHV según los pings o bursts que realmente hayas escuchado o decodificado.</li>
+<li><strong>Secuencia completa.</strong> CQ con locator → respuesta con locator → reporte (con R si ya copiaste ambos indicativos) → <strong>RRR</strong> → <strong>73</strong>. Cada mensaje se repite periodo tras periodo hasta copiar el siguiente paso. El QSO está completo cuando ambas estaciones han recibido indicativos, reporte y confirmación (RRR/73); registra entonces el contacto con hora UTC, banda, modo MSK144 y reporte intercambiado.</li>
+</ol>
+<p><strong>Decodificación de pings y bursts:</strong> MSK144 envía el mensaje completo en tramas de 72 ms con corrección de errores, así que decodifica entero o no decodifica: un ping de menos de unos 70 ms puede no dar nada, y eso es normal. MSHV ofrece niveles de decodificación <em>Fast / Normal / Deep</em> según la potencia del ordenador; <em>Deep</em> exprime pings más débiles si tu PC lo aguanta. La función <em>ZAP</em> filtra portadoras constantes («birdies») antes de decodificar. Si ves trazas en la cascada pero no decodifica, revisa en este orden: reloj, frecuencia (tolerancia de unos 200 Hz), niveles de audio, periodo correcto y que el filtro del equipo no recorte el tono de 1.500 Hz.</p>
+<p><strong>Errores comunes:</strong> reloj desincronizado; transmitir en el mismo periodo que el corresponsal; periodos de 15 s en la frecuencia de llamada europea; compresor o ecualizador de voz activados; nivel de audio tan alto que satura en TX o en RX; cambiar de mensaje o de frecuencia a mitad de QSO sin avisar; y dar por bueno un «QSO» por debajo de unos 800 km, que casi seguro es troposfera o retrodispersión y no meteor scatter. Y la regla de oro: nada de completar por el chat lo que no se ha copiado por radio.</p>
+<h3>Distancias y geometría desde IN52MO</h3>
+<p>La distancia útil del meteor scatter va de unos <strong>500 a 2.300 km</strong>, con la zona óptima entre <strong>800 y 2.000 km</strong>. Por debajo de unos 800 km la geometría deja de funcionar: la estela está a 80–120 km de altura y, para un trayecto corto, el ángulo de reflexión especular exigiría estelas casi sobre nuestras cabezas con orientaciones muy improbables, mientras que la troposfera y la retrodispersión suelen dar señal directa mucho antes. Por eso los contactos cortos en 144.360 no se consideran meteor scatter. En el extremo largo, más allá de unos 2.300 km, la curvatura terrestre hace que la estela ya no pueda «ver» a ambas estaciones a la vez.</p>
+<p>La reflexión es <strong>especular</strong>: la estela actúa como un espejo cilíndrico y solo refleja cuando su orientación cumple la ley de reflexión entre ambas estaciones. El punto útil de la estela suele estar cerca del <strong>punto medio del trayecto</strong>, así que en la práctica se apunta la Yagi <strong>hacia el corresponsal</strong> (su azimut), con la polarización horizontal habitual en Europa, y se deja que los meteoros hagan el resto. Para CQ desde IN52MO, los rumbos más productivos son el norte y el este: Reino Unido, Francia, Benelux, Alemania e Italia concentran la actividad a distancias óptimas.</p>
+<p>Tabla orientativa desde <strong>IN52MO</strong> (Puebla del Caramiñal, aprox. 42,6° N, 8,9° O). Distancias y azimuts aproximados, calculados a ciudades de referencia; dentro de cada país varían según la estación concreta:</p>
+<div class="scroll"><table><tr><th>Zona / referencia</th><th>Distancia aprox.</th><th>Azimut aprox.</th><th>Valoración MS</th></tr>
+<tr><td>Portugal (Lisboa)</td><td>430 km</td><td>183°</td><td>Demasiado cerca: troposfera</td></tr>
+<tr><td>Centro de España (Madrid)</td><td>500 km</td><td>117°</td><td>Demasiado cerca en general</td></tr>
+<tr><td>Suroeste de Francia (Burdeos)</td><td>710 km</td><td>67°</td><td>Corto; posible con dificultad</td></tr>
+<tr><td>Norte de Francia (París)</td><td>1.115 km</td><td>48°</td><td>Óptima</td></tr>
+<tr><td>Sur de Inglaterra (Londres)</td><td>1.190 km</td><td>31°</td><td>Óptima</td></tr>
+<tr><td>Irlanda (Dublín)</td><td>1.210 km</td><td>8°</td><td>Óptima</td></tr>
+<tr><td>Benelux (Bruselas)</td><td>1.360 km</td><td>43°</td><td>Óptima</td></tr>
+<tr><td>Países Bajos (Ámsterdam)</td><td>1.500 km</td><td>39°</td><td>Óptima</td></tr>
+<tr><td>Oeste de Alemania (Fráncfort)</td><td>1.580 km</td><td>52°</td><td>Óptima</td></tr>
+<tr><td>Norte de Italia (Milán)</td><td>1.480 km</td><td>71°</td><td>Óptima</td></tr>
+<tr><td>Suiza / Austria (Zúrich)</td><td>1.470 km</td><td>63°</td><td>Óptima</td></tr>
+<tr><td>Italia central (Roma)</td><td>1.760 km</td><td>85°</td><td>Buena, trayecto largo</td></tr>
+<tr><td>Chequia (Praga)</td><td>1.960 km</td><td>57°</td><td>Buena, cerca del límite útil</td></tr>
+<tr><td>Este de Alemania (Berlín)</td><td>1.990 km</td><td>49°</td><td>Buena, cerca del límite útil</td></tr>
+<tr><td>Dinamarca / sur de Escandinavia (Copenhague)</td><td>2.120 km</td><td>39°</td><td>Muy larga; solo con buenas lluvias</td></tr>
+<tr><td>Hungría (Budapest)</td><td>2.250 km</td><td>66°</td><td>Muy larga; al límite</td></tr>
+<tr><td>Noruega (Oslo)</td><td>2.340 km</td><td>28°</td><td>Fuera del alcance MS habitual</td></tr>
+<tr><td>Polonia (Varsovia)</td><td>2.470 km</td><td>54°</td><td>Fuera del alcance MS habitual</td></tr>
+<tr><td>Suecia (Estocolmo)</td><td>2.620 km</td><td>35°</td><td>Fuera del alcance MS habitual</td></tr>
+</table></div>
+<p>En resumen: desde IN52MO el «patio» del meteor scatter es Francia, Reino Unido e Irlanda, Benelux, Alemania, Suiza, Austria e Italia, con Chequia y el este de Alemania como trayectos largos de mérito. Escandinavia, Polonia y más al este quedan, salvo excepciones, para otros modos de propagación.</p>
 <h3>Seguimiento en tiempo real</h3>
 <p>Radares y redes de observación para seguir la caída de meteoros antes y durante una sesión de meteor scatter. Algunos son en directo y otros se actualizan cada pocas horas o a diario, como se indica en cada enlace:</p>
 <ul>
