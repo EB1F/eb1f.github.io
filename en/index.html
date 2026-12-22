@@ -2158,6 +2158,100 @@ coax();swr();azdist();dipole();dbmw();wdbm();
 <div class="card"><b>314</b>DXCC worked</div>
 <div class="card"><b>310</b>DXCC confirmed</div>
 </div>
+
+<!-- Mapa interactivo DX en Libros de guardia / Interactive DX map in Logbook -->
+<div class="logdx" id="logdx-en">
+<style>
+.logdx{margin:18px 0}
+.logdx .logdx-filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.logdx .logdx-filters label{font-weight:700}
+.logdx select{min-height:44px;border-radius:8px;padding:6px 10px;font-size:1rem}
+.logdx .logdx-buttons{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.logdx .logdx-btn{min-height:44px;border:2px solid #ff8c1a;border-radius:999px;background:#12365f;color:#fff;padding:8px 14px;font-weight:700;cursor:pointer}
+.logdx .logdx-btn[aria-pressed="true"]{background:#ff8c1a;color:#081426}
+.logdx .logdx-detail{background:#0d2138;border:2px solid #ff8c1a;border-radius:12px;padding:14px 16px;margin:12px auto;max-width:760px;text-align:center}
+.logdx .logdx-detail b{font-size:1.35rem;color:#ffb347}
+.logdx .logdx-bar{height:14px;background:#12365f;border-radius:7px;overflow:hidden;margin:10px 0}
+.logdx .logdx-bar span{display:block;height:100%;background:#ff8c1a;width:0;transition:width .35s}
+.logdx .logdx-point:focus circle{stroke:#fff;stroke-width:4}
+</style>
+<h3>Interactive map of DX worked</h3>
+<p>Every continent, from IN52MO: tap a point on the map or a button to see the detail. Each circle’s area is proportional to the public QSOs by continent; the smallest circles have a minimum size so they can be tapped.</p>
+<div class="logdx-filters">
+<label>Band: <select class="logdx-band"><option value="">All</option><option value="160 m" data-qso="6" data-dxcc="2">160 m · 6 QSOs</option><option value="80 m" data-qso="5406" data-dxcc="118">80 m · 5,406 QSOs</option><option value="60 m" data-qso="1" data-dxcc="1">60 m · 1 QSOs</option><option value="40 m" data-qso="32855" data-dxcc="208">40 m · 32,855 QSOs</option><option value="30 m" data-qso="5" data-dxcc="3">30 m · 5 QSOs</option><option value="20 m" data-qso="88041" data-dxcc="269">20 m · 88,041 QSOs</option><option value="17 m" data-qso="2216" data-dxcc="126">17 m · 2,216 QSOs</option><option value="15 m" data-qso="9783" data-dxcc="225">15 m · 9,783 QSOs</option><option value="12 m" data-qso="55" data-dxcc="36">12 m · 55 QSOs</option><option value="10 m" data-qso="47195" data-dxcc="254">10 m · 47,195 QSOs</option><option value="6 m" data-qso="7098" data-dxcc="100">6 m · 7,098 QSOs</option><option value="144 MHz" data-qso="3223" data-dxcc="37">144 MHz · 3,223 QSOs</option><option value="432 MHz" data-qso="147" data-dxcc="6">432 MHz · 147 QSOs</option></select></label>
+<label>Mode: <select class="logdx-mode"><option value="">All</option><option value="SSB" data-qso="157605">SSB · 157,605 QSOs</option><option value="FT8" data-qso="30825">FT8 · 30,825 QSOs</option><option value="MFSK" data-qso="5348">MFSK · 5,348 QSOs</option><option value="FM" data-qso="1173">FM · 1,173 QSOs</option><option value="MSK144" data-qso="374">MSK144 · 374 QSOs</option><option value="CW" data-qso="289">CW · 289 QSOs</option><option value="FT4" data-qso="281">FT4 · 281 QSOs</option><option value="FSK441" data-qso="57">FSK441 · 57 QSOs</option><option value="PSK" data-qso="37">PSK · 37 QSOs</option><option value="AM" data-qso="20">AM · 20 QSOs</option><option value="SSTV" data-qso="17">SSTV · 17 QSOs</option><option value="RTTY" data-qso="3">RTTY · 3 QSOs</option></select></label>
+</div>
+<p><em>The filters show the public totals by band and by mode. HamQTH does not publish a continent × band/mode cross-tabulation, so the map is not recalculated by filter: that would mean inventing data.</em></p>
+<figure style="margin:14px auto;max-width:900px">
+<svg viewBox="0 0 960 500" role="img" aria-label="Interactive world map of EB1F and EB1DJ DX contacts by continent" style="width:100%;height:auto;display:block;background:#081426;border:2px solid #ff8c1a;border-radius:12px">
+
+<g fill="#12365f" stroke="#2b5ea7" stroke-width="2" stroke-linejoin="round">
+<path d="M55 118 L105 82 L175 62 L255 58 L315 78 L335 112 L300 142 L318 168 L282 190 L250 178 L238 214 L205 232 L178 205 L150 218 L128 190 L92 178 L62 152 Z"/>
+<path d="M238 238 L292 226 L330 258 L322 318 L292 392 L262 420 L244 350 L228 282 Z"/>
+<path d="M402 112 L448 76 L520 62 L575 82 L560 122 L518 142 L492 128 L468 158 L438 150 L420 176 L398 148 Z"/>
+<path d="M420 190 L500 176 L552 205 L545 278 L505 352 L468 372 L438 310 L414 248 Z"/>
+<path d="M560 78 L660 48 L790 55 L875 92 L900 145 L835 178 L790 158 L748 205 L705 238 L678 198 L625 205 L590 160 L548 128 Z"/>
+<path d="M700 250 L760 232 L805 258 L790 300 L735 302 L705 282 Z"/>
+<path d="M742 322 L838 306 L890 338 L872 398 L790 410 L738 372 Z"/>
+<path d="M250 452 L710 442 L760 478 L210 484 Z"/>
+</g><g stroke="#ffb347" stroke-width="2.5" fill="none" opacity=".75">
+<path d="M456 132 Q330 42 190 158"/><path d="M456 132 Q370 250 292 338"/>
+<path d="M456 132 Q500 92 522 142"/><path d="M456 132 Q478 220 502 292"/>
+<path d="M456 132 Q590 62 682 168"/><path d="M456 132 Q680 250 800 356"/>
+<path d="M456 132 Q430 320 480 466"/></g>
+<circle cx="456" cy="132" r="7" fill="#fff" stroke="#ff8c1a" stroke-width="3"><title>IN52MO, EB-1-F station</title></circle>
+<text x="456" y="116" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">IN52MO</text>
+<g class="logdx-point" data-code="EU" data-name="Europe" data-qso="110954" tabindex="0" role="button" aria-label="Europe: 110,954 QSOs" style="cursor:pointer"><circle cx="522" cy="142" r="38" fill="#ff8c1a" fill-opacity=".78" stroke="#ffd35c" stroke-width="2.5"><title>Europe: 110,954 QSOs</title></circle><text x="522" y="147" text-anchor="middle" fill="#081426" font-weight="800" font-size="13" pointer-events="none">EU</text></g><g class="logdx-point" data-code="NA" data-name="North America" data-qso="61500" tabindex="0" role="button" aria-label="North America: 61,500 QSOs" style="cursor:pointer"><circle cx="190" cy="158" r="28" fill="#ff8c1a" fill-opacity=".78" stroke="#ffd35c" stroke-width="2.5"><title>North America: 61,500 QSOs</title></circle><text x="190" y="163" text-anchor="middle" fill="#081426" font-weight="800" font-size="13" pointer-events="none">NA</text></g><g class="logdx-point" data-code="SA" data-name="South America" data-qso="9120" tabindex="0" role="button" aria-label="South America: 9,120 QSOs" style="cursor:pointer"><circle cx="292" cy="338" r="11" fill="#ff8c1a" fill-opacity=".78" stroke="#ffd35c" stroke-width="2.5"><title>South America: 9,120 QSOs</title></circle><text x="292" y="342" text-anchor="middle" fill="#081426" font-weight="800" font-size="13" pointer-events="none">SA</text></g><g class="logdx-point" data-code="AS" data-name="Asia" data-qso="6841" tabindex="0" role="button" aria-label="Asia: 6,841 QSOs" style="cursor:pointer"><circle cx="682" cy="168" r="9" fill="#ff8c1a" fill-opacity=".78" stroke="#ffd35c" stroke-width="2.5"><title>Asia: 6,841 QSOs</title></circle><text x="682" y="172" text-anchor="middle" fill="#081426" font-weight="800" font-size="13" pointer-events="none">AS</text></g><g class="logdx-point" data-code="AF" data-name="Africa" data-qso="4265" tabindex="0" role="button" aria-label="Africa: 4,265 QSOs" style="cursor:pointer"><circle cx="502" cy="292" r="8" fill="#ff8c1a" fill-opacity=".78" stroke="#ffd35c" stroke-width="2.5"><title>Africa: 4,265 QSOs</title></circle><text x="502" y="296" text-anchor="middle" fill="#081426" font-weight="800" font-size="13" pointer-events="none">AF</text></g><g class="logdx-point" data-code="OC" data-name="Oceania" data-qso="3078" tabindex="0" role="button" aria-label="Oceania: 3,078 QSOs" style="cursor:pointer"><circle cx="800" cy="356" r="7" fill="#ff8c1a" fill-opacity=".78" stroke="#ffd35c" stroke-width="2.5"><title>Oceania: 3,078 QSOs</title></circle><text x="800" y="360" text-anchor="middle" fill="#081426" font-weight="800" font-size="13" pointer-events="none">OC</text></g><g class="logdx-point" data-code="AN" data-name="Antarctica" data-qso="29" tabindex="0" role="button" aria-label="Antarctica: 29 QSOs" style="cursor:pointer"><circle cx="480" cy="466" r="7" fill="#ff8c1a" fill-opacity=".78" stroke="#ffd35c" stroke-width="2.5"><title>Antarctica: 29 QSOs</title></circle><text x="480" y="470" text-anchor="middle" fill="#081426" font-weight="800" font-size="13" pointer-events="none">AN</text></g>
+</svg>
+<figcaption style="text-align:center;margin-top:8px">EU 110,954 · NA 61,500 · SA 9,120 · AS 6,841 · AF 4,265 · OC 3,078 · AN 29 QSOs. A further 247 QSOs have no continent assigned in the source and are not plotted on the map.</figcaption>
+</figure>
+<div class="logdx-buttons"><button type="button" class="logdx-btn" data-code="EU">EU · Europe · 110,954</button><button type="button" class="logdx-btn" data-code="NA">NA · North America · 61,500</button><button type="button" class="logdx-btn" data-code="SA">SA · South America · 9,120</button><button type="button" class="logdx-btn" data-code="AS">AS · Asia · 6,841</button><button type="button" class="logdx-btn" data-code="AF">AF · Africa · 4,265</button><button type="button" class="logdx-btn" data-code="OC">OC · Oceania · 3,078</button><button type="button" class="logdx-btn" data-code="AN">AN · Antarctica · 29</button></div>
+<div class="logdx-detail" aria-live="polite">
+<div class="logdx-detail-main">Tap a continent to see its detail.</div>
+<div class="logdx-bar"><span></span></div>
+<div class="logdx-detail-extra"></div>
+</div>
+<p>Source: public HamQTH statistics for EB1DJ, checked on 22 Dec 2026 (196,034 QSOs). The DX history sits under EB1DJ; EB-1-F is the current callsign. The complete list of locators worked/confirmed is not public in the sources checked, so the map groups by continent rather than plotting individual locators.</p>
+<p style="text-align:center"><strong>External maps:</strong>
+<a class="btn" href="https://www.hrdlog.net/Map2.aspx?user=EB1DJ" target="_blank" rel="noopener">HRDLog EB1DJ QSO map</a>
+<a class="btn" href="https://www.hrdlog.net/Map2.aspx?user=EB1F" target="_blank" rel="noopener">HRDLog EB1F QSO map</a>
+<a class="btn" href="https://www.dxmaps.com/" target="_blank" rel="noopener">DXMaps</a>
+<a class="btn" href="#dx-contacts">See the full breakdown in DX Contacts</a></p>
+<script>
+(function(){
+var root=document.getElementById('logdx-en');if(!root)return;
+var total=196034;
+var main=root.querySelector('.logdx-detail-main'),extra=root.querySelector('.logdx-detail-extra'),bar=root.querySelector('.logdx-bar span');
+var band=root.querySelector('.logdx-band'),mode=root.querySelector('.logdx-mode');
+var current=null;
+function fmt(n){return n.toLocaleString('en-GB');}
+function pct(n){var v=n/total*100;return (v<0.1?v.toFixed(2):v.toFixed(1)).replace('.', '.');}
+function renderExtra(){
+ var parts=[];
+ if(band.value){var bo=band.options[band.selectedIndex];parts.push('<strong>Selected band:</strong> '+band.value+' · '+fmt(+bo.dataset.qso)+' QSOs · '+bo.dataset.dxcc+' DXCC worked on the band (overall total, not this continent alone).');}
+ if(mode.value){var mo=mode.options[mode.selectedIndex];parts.push('<strong>Selected mode:</strong> '+mode.value+' · '+fmt(+mo.dataset.qso)+' QSOs (overall total, not this continent alone).');}
+ extra.innerHTML=parts.join('<br>');
+}
+function select(code){
+ var g=root.querySelector('.logdx-point[data-code="'+code+'"]');if(!g)return;current=code;
+ root.querySelectorAll('.logdx-point circle').forEach(function(c){c.setAttribute('fill','#ff8c1a');c.setAttribute('stroke','#ffd35c');});
+ var c=g.querySelector('circle');c.setAttribute('fill','#ffd35c');c.setAttribute('stroke','#ffffff');
+ root.querySelectorAll('.logdx-btn').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.code===code?'true':'false');});
+ var q=+g.dataset.qso;
+ main.innerHTML='<b>'+code+' · '+g.dataset.name+'</b><br>'+fmt(q)+' QSOs · '+pct(q)+'% of the public total';
+ bar.style.width=Math.max(1,q/total*100)+'%';
+ renderExtra();
+}
+root.querySelectorAll('.logdx-point').forEach(function(g){
+ g.addEventListener('click',function(){select(g.dataset.code);});
+ g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();select(g.dataset.code);}});
+});
+root.querySelectorAll('.logdx-btn').forEach(function(b){b.addEventListener('click',function(){select(b.dataset.code);});});
+band.addEventListener('change',renderExtra);mode.addEventListener('change',renderExtra);
+select('EU');
+})();
+</script>
+</div>
 <h3>ClubLog</h3><p style='text-align:center'><a class="btn" href="https://clublog.org/logsearch.php?log=EB1F" target="_blank" rel="noopener">ClubLog · EB1F</a><a class="btn" href="https://clublog.org/logsearch.php?log=EB1DJ" target="_blank" rel="noopener">ClubLog · EB1DJ</a></p><h3>DXMaps</h3><p style='text-align:center'><a class="btn" href="https://www.dxmaps.com/" target="_blank" rel="noopener">DXMaps · EB1F</a><a class="btn" href="https://www.dxmaps.com/" target="_blank" rel="noopener">DXMaps · EB1DJ</a></p><h3>HRDLog</h3><p style='text-align:center'><a class="btn" href="https://www.hrdlog.net/ViewLogbook.aspx?user=EB1F" target="_blank" rel="noopener">HRDLog · EB1F</a><a class="btn" href="https://www.hrdlog.net/ViewLogbook.aspx?user=EB1DJ" target="_blank" rel="noopener">HRDLog · EB1DJ</a></p>
 </section>
 
