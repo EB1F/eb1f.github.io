@@ -11,6 +11,6 @@ Sitio bilingüe (ES/EN) para GitHub Pages: https://eb1f.github.io/
 
 ## Pendiente antes de publicar
 
-- Fotografía personal: hueco marcado en «Sobre mí / About Me», pendiente de aprobación foto a foto.
-- QSL: se usa un recorte de la tarjeta versión QRZ (sin DATE/TIME/BAND/MODE/RST) sin el panel de contacto, para que no salgan apellidos. Si se quiere la tarjeta completa, hace falta una versión nueva solo con «Alex».
+- Fotografía personal: es la principal de QRZ, el cuarto de radio / la estación (`assets/eb1f-alex-estacion.jpg`), usada en «Sobre mí / About Me».
+- QSL: tarjeta completa versión QRZ (sin DATE/TIME/BAND/MODE/RST); en la QSL sí pueden figurar los apellidos. Fuera de la QSL, solo «EB1F – Alex».
 - Widgets de libros de guardia: no se localizó el código exacto de incrustación usado en QRZ; se enlaza a ClubLog, DXMaps y HRDLog para EB1F y EB1DJ. Sustituir por los widgets oficiales si se recuperan los códigos.
