@@ -39,4 +39,52 @@ footer{text-align:center;color:#cfd8e6;padding:10px}.scroll{overflow-x:auto}
 </header>
 <img class="photo" src="assets/eb1f-alex-torres-yagi-meteoros.jpg" alt="EB1F – Alex · Torres con antenas Yagi · Towers with Yagi antennas">
 <footer>EB1F – Alex · IN52MO · 73 &amp; Good DX!</footer>
-</div></body></html>
+</div>
+<!-- Duga-3: sonido de fondo generado con WebAudio, sin archivos externos -->
+<button id="dugaBtn" type="button" aria-pressed="false" title="Sonido de fondo tipo radar Duga-3 (pájaro carpintero)" style="position:fixed;right:14px;bottom:14px;z-index:9999;background:rgba(6,24,54,.92);color:#ffb347;border:1px solid #ff8c1a;border-radius:999px;padding:8px 14px;font:600 14px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)">▶ Duga-3</button>
+<script>
+(function(){
+  var btn=document.getElementById('dugaBtn'),ctx=null,master=null,timer=null,playing=false,count=0;
+  function pulse(){
+    if(!ctx||!playing)return;
+    count++;
+    if(count%48>=40)return; // breve pausa entre ráfagas
+    var t=ctx.currentTime,dur=0.028;
+    var len=Math.max(1,Math.floor(ctx.sampleRate*dur));
+    var buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+    for(var i=0;i<len;i++){d[i]=(Math.random()*2-1)*Math.pow(1-i/len,1.6);}
+    var src=ctx.createBufferSource();src.buffer=buf;
+    var bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=620;bp.Q.value=1.1;
+    var g=ctx.createGain();g.gain.setValueAtTime(0.9,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    src.connect(bp);bp.connect(g);g.connect(master);src.start(t);
+    var osc=ctx.createOscillator();osc.type='sine';osc.frequency.setValueAtTime(180,t);
+    osc.frequency.exponentialRampToValueAtTime(90,t+dur);
+    var og=ctx.createGain();og.gain.setValueAtTime(0.35,t);og.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    osc.connect(og);og.connect(master);osc.start(t);osc.stop(t+dur+0.01);
+  }
+  function start(){
+    if(playing)return;
+    if(!ctx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();
+      master=ctx.createGain();master.gain.value=0.055;master.connect(ctx.destination);}
+    if(ctx.state==='suspended')ctx.resume();
+    playing=true;count=0;pulse();timer=setInterval(pulse,100); // ~10 pulsaciones por segundo
+    btn.textContent='⏸ Duga-3';btn.setAttribute('aria-pressed','true');
+    try{localStorage.setItem('eb1f-duga','1');}catch(e){}
+  }
+  function stop(){
+    playing=false;if(timer)clearInterval(timer);timer=null;
+    btn.textContent='▶ Duga-3';btn.setAttribute('aria-pressed','false');
+    try{localStorage.setItem('eb1f-duga','0');}catch(e){}
+  }
+  btn.addEventListener('click',function(){playing?stop():start();});
+  // Los navegadores bloquean el autoplay con sonido: si el visitante lo activó antes,
+  // arranca en su primer clic o toque en la página.
+  try{
+    if(localStorage.getItem('eb1f-duga')==='1'){
+      var kick=function(e){if(e.target!==btn)start();document.removeEventListener('pointerdown',kick);};
+      document.addEventListener('pointerdown',kick);
+    }
+  }catch(e){}
+})();
+</script>
+</body></html>
