@@ -28,13 +28,23 @@ a{color:#ffb347}.btn{display:inline-block;background:#ff8c1a;color:#14100a!impor
 .placeholder{border:2px dashed #ffb347;border-radius:12px;padding:26px;text-align:center;color:#ffd9a0}
 footer{text-align:center;color:#cfd8e6;padding:10px}.scroll{overflow-x:auto}
 @media(max-width:640px){nav a{margin:0 5px;font-size:.9rem}table{font-size:.85rem}}
+
+.langsel{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;background:#12325e;border:2px solid #ff8c1a;border-radius:999px;padding:6px 10px;margin:2px;box-shadow:0 0 12px rgba(255,140,26,.35)}
+.langsel .langlabel{color:#fff;font-weight:bold}
+.langsel a{color:#ffb347;text-decoration:none;font-weight:bold;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.langsel a.active{background:#ff8c1a;color:#14100a!important}
+.langsel select{max-width:min(240px,72vw);background:#0b1626;color:#ffd9a0;border:1px solid #ff8c1a;border-radius:999px;padding:5px 8px;font-weight:bold}
+.langnote{font-size:.85rem;color:#cfd8e6;text-align:center}
+@media(max-width:640px){.langsel{border-radius:16px;width:100%}.langsel select{flex:1}}
 </style><meta name="google-site-verification" content="7JE6ROau887BrJmif0APwaTr67aoiGc_xrVCLufYZ6A" />
 </head>
-<body class="root"><div class="wrap">
+<body class="root"><nav aria-label="Idioma / Language" style="position:sticky;top:0;background:rgba(6,18,38,.96);border-bottom:2px solid #ff8c1a;padding:10px;z-index:50;text-align:center"><span class="langsel" role="group" aria-label="Escoger idioma: español e inglés son las versiones completas verificadas; el resto es traducción automática de Google"><span class="langlabel">🌐 Idioma:</span><a data-lang-link="es" href="es/" hreflang="es" lang="es" class="" aria-current="false">Español</a><a data-lang-link="en" href="en/" hreflang="en" lang="en" class="" aria-current="false">English</a><select id="langSelect" data-current="root" aria-label="Escoger idioma: español e inglés son las versiones completas verificadas; el resto es traducción automática de Google"><option value="">🌐 Más idiomas…</option><optgroup label="Versiones completas verificadas"><option value="es">Español — versión completa</option><option value="en">English — versión completa</option></optgroup><optgroup label="Traducción automática (Google Translate)"><option value="fr">Français (automático)</option><option value="de">Deutsch (automático)</option><option value="it">Italiano (automático)</option><option value="pt">Português (automático)</option><option value="nl">Nederlands (automático)</option><option value="pl">Polski (automático)</option><option value="ru">Русский (automático)</option><option value="uk">Українська (automático)</option><option value="ja">日本語 (automático)</option><option value="zh-CN">中文（简体） (automático)</option><option value="ko">한국어 (automático)</option><option value="ar">العربية (automático)</option><option value="tr">Türkçe (automático)</option><option value="sv">Svenska (automático)</option><option value="no">Norsk (automático)</option><option value="da">Dansk (automático)</option><option value="fi">Suomi (automático)</option><option value="cs">Čeština (automático)</option><option value="el">Ελληνικά (automático)</option><option value="ro">Română (automático)</option><option value="hu">Magyar (automático)</option><option value="ca">Català (automático)</option><option value="gl">Galego (automático)</option><option value="eu">Euskara (automático)</option></optgroup></select></span></nav>
+<div class="wrap">
 <header class="hero"><h1>EB1F – Alex</h1>
 <p class="sub">⭐ EB-1-F ⭐ · Spanish amateur radio station · Estación española de radioaficionado</p>
 <p class="badges"><span>IN52MO</span><span>160 m – 432 MHz</span><span>DX &amp; Contesting</span><span>All modes · Todos los modos</span></p>
-<p><a class="btn" href="es/">Español</a><a class="btn" href="en/">English</a></p>
+<p><a class="btn" href="es/" hreflang="es" lang="es">🇪🇸 Español</a><a class="btn" href="en/" hreflang="en" lang="en">🇬🇧 English</a></p>
+<p class="langnote">🌐 <strong>Español</strong> e <strong>English</strong> son las versiones completas verificadas. / <strong>Español</strong> and <strong>English</strong> are the complete verified versions.<br>En el selector superior puedes elegir además francés, alemán, italiano, portugués, neerlandés, polaco, ruso, japonés y muchos idiomas más mediante traducción automática de Google. / In the selector above you can also choose French, German, Italian, Portuguese, Dutch, Polish, Russian, Japanese and many more languages via Google automatic translation.</p>
 <p>Puebla del Caramiñal, A Coruña, España · <a href="https://www.qrz.com/db/EB1F">QRZ</a> · <a href="https://www.youtube.com/@EB1Fox">YouTube</a> · <a href="https://www.facebook.com/EB1Fox">Facebook</a> · <a href="https://www.instagram.com/eb1fox">Instagram</a></p>
 </header>
 <img class="photo" src="assets/eb1f-alex-torres-yagi-meteoros.jpg" alt="EB1F – Alex · Torres con antenas Yagi · Towers with Yagi antennas">
@@ -238,6 +248,50 @@ footer{text-align:center;color:#cfd8e6;padding:10px}.scroll{overflow-x:auto}
     };
     document.addEventListener('pointerdown',kick);
   }
+})();
+</script>
+
+<script>
+/* Selector de idioma EB1F: ES/EN nativos completos; resto, traducción automática de Google */
+(function(){
+  var sel=document.getElementById('langSelect'); if(!sel)return;
+  var current=sel.getAttribute('data-current')||'root';
+  var es2en={'sobre-mi':'sobre-mi','informe':'informe','historia':'history','transceptores':'transceivers','solar':'solar','meteor-scatter':'meteor-scatter','tropo':'tropo','sporadic-e':'sporadic-e','tep':'tep','hf':'hf','aurora':'aurora','satelites':'satellites','fonia':'phone','cw':'cw','digitales':'digital','essb':'essb','concursos':'contests','expediciones':'dxpeditions','diplomas':'awards','antenas':'antennas','construccion':'construction','amplificadores':'amplifiers','preamplificadores':'preamplifiers','sdr':'sdr','calculadoras':'calculators','seguridad':'safety','logbook':'logbook','qsl':'qsl','enlaces':'enlaces'};
+  var en2es={}; Object.keys(es2en).forEach(function(k){en2es[es2en[k]]=k;});
+  var section=(location.hash||'').replace('#','');
+  function idFor(lang){
+    if(!section)return '';
+    if(current==='es'&&lang==='en')return es2en[section]||section;
+    if(current==='en'&&lang==='es')return en2es[section]||section;
+    return section;
+  }
+  function paint(){
+    document.querySelectorAll('[data-lang-link]').forEach(function(a){
+      var lang=a.getAttribute('data-lang-link');
+      var prefix=(current==='root')?'':'../';
+      var id=idFor(lang);
+      a.href=prefix+lang+'/'+(id?'#'+id:'');
+    });
+  }
+  paint();
+  window.addEventListener('hashchange',function(){section=(location.hash||'').replace('#','');paint();});
+  if('IntersectionObserver' in window && current!=='root'){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){section=e.target.id;paint();} });
+    },{rootMargin:'-35% 0px -55% 0px'});
+    document.querySelectorAll('section[id]').forEach(function(s){obs.observe(s);});
+  }
+  sel.addEventListener('change',function(){
+    var v=sel.value; if(!v)return;
+    if(v===current){sel.value='';return;}
+    if(v==='es'||v==='en'){
+      var prefix=(current==='root')?'':'../'; var id=idFor(v);
+      location.href=prefix+v+'/'+(id?'#'+id:''); return;
+    }
+    var source=(current==='en')?'en':'es';
+    var id2=idFor(source);
+    location.href='https://eb1f-github-io.translate.goog/'+source+'/?_x_tr_sl='+source+'&_x_tr_tl='+encodeURIComponent(v)+'&_x_tr_hl='+encodeURIComponent(v)+(id2?'#'+id2:'');
+  });
 })();
 </script>
 </body></html>
