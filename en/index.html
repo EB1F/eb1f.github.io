@@ -2513,7 +2513,7 @@ apply();
 
 <!-- Sonidos de fondo generados con WebAudio, sin archivos externos -->
 <div id="eb1fSoundPanel" role="group" aria-label="Background sounds" style="position:fixed;left:14px;right:14px;bottom:14px;box-sizing:border-box;z-index:9999;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100vw - 28px)">
-  <button id="musicBtn" type="button" aria-pressed="false" title="Original space-synth music in the style of Jean-Michel Jarre" style="background:rgba(6,24,54,.92);color:#ffb347;border:1px solid #ff8c1a;border-radius:999px;padding:7px 11px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)">▶ Music</button>
+  <button id="musicBtn" type="button" aria-pressed="false" title="Original space-synth music inspired by the atmosphere of Jean-Michel Jarre's Oxygene" style="background:rgba(6,24,54,.92);color:#ffb347;border:1px solid #ff8c1a;border-radius:999px;padding:7px 11px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)">▶ Oxygene Music</button>
   <button id="dugaBtn" type="button" aria-pressed="false" title="Duga-3 radar background sound (Russian Woodpecker)" style="background:rgba(6,24,54,.92);color:#ffb347;border:1px solid #ff8c1a;border-radius:999px;padding:7px 11px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)">▶ Duga-3</button>
   <button id="sputnikBtn" type="button" aria-pressed="false" title="Periodic Sputnik beacon beeps" style="background:rgba(6,24,54,.92);color:#ffb347;border:1px solid #ff8c1a;border-radius:999px;padding:7px 11px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)">▶ Sputnik</button>
   <button id="noiseBtn" type="button" aria-pressed="false" title="Soft band static and QRN" style="background:rgba(6,24,54,.92);color:#ffb347;border:1px solid #ff8c1a;border-radius:999px;padding:7px 11px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)">▶ Band noise</button>
@@ -2527,7 +2527,7 @@ apply();
     sputnik:document.getElementById('sputnikBtn'),
     noise:document.getElementById('noiseBtn')
   };
-  var labels={music:'Music',duga:'Duga-3',sputnik:'Sputnik',noise:'Band noise'};
+  var labels={music:'Oxygene Music',duga:'Duga-3',sputnik:'Sputnik',noise:'Band noise'};
   var active={music:false,duga:false,sputnik:false,noise:false};
   var timers={music:null,duga:null,sputnik:null,crackle:null};
   var ctx=null,master=null,dugaCount=0,noiseNodes=null;
@@ -2538,7 +2538,7 @@ apply();
       if(!AC)return false;
       ctx=new AC();
       master=ctx.createGain();
-      master.gain.value=0.06;
+      master.gain.value=0.12; // volumen general claramente más alto
       if(ctx.createDynamicsCompressor){
         var comp=ctx.createDynamicsCompressor();
         comp.threshold.value=-24;comp.knee.value=18;comp.ratio.value=4;
@@ -2670,65 +2670,96 @@ apply();
   }
 
 
-  // Música espacial original estilo Jean-Michel Jarre: sintetizadores
-  // WebAudio (pads, arpegio y bajo con eco), sin copiar ninguna obra.
+  // Música original inspirada en el ambiente de Oxygene de Jean-Michel
+  // Jarre: secuenciador hipnótico, pads largos con phaser, arpegios
+  // espaciales, bajo pulsante y eco amplio. Composición propia; no
+  // reproduce la melodía ni ninguna otra parte de la obra original.
   var musicNodes=null,musicStepCount=0;
-  var musicChords=[[57,60,64,69],[53,57,60,65],[50,53,57,62],[52,56,59,64]]; // Am–F–Dm–E
-  var musicPattern=[0,1,2,3,2,3,1,2];
+  // Cm9 – Abmaj7 – Ebmaj7 – Bbadd9: progresión original, lenta y espacial.
+  var musicChords=[[48,51,55,58,62],[44,48,51,55,58],[51,55,58,62,65],[46,50,53,57,60]];
+  var musicArp=[0,3,1,4,2,4,1,3,0,3,2,4,1,4,3,2];
+  var musicLead=[null,null,null,3,null,null,2,null,null,4,null,null,3,null,1,null];
   function midiFreq(m){return 440*Math.pow(2,(m-69)/12);}
-  function musicNote(note,start,dur,type,vol,cutoff){
+  function musicNote(note,start,dur,type,vol,cutoff,pan,glideFrom){
     var osc=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
-    osc.type=type;osc.frequency.value=midiFreq(note);
-    f.type='lowpass';f.Q.value=0.8;
+    osc.type=type;
+    if(glideFrom){
+      osc.frequency.setValueAtTime(midiFreq(glideFrom),start);
+      osc.frequency.exponentialRampToValueAtTime(midiFreq(note),start+0.16);
+    }else{
+      osc.frequency.value=midiFreq(note);
+    }
+    f.type='lowpass';f.Q.value=7;
     f.frequency.setValueAtTime(cutoff,start);
-    f.frequency.exponentialRampToValueAtTime(Math.max(300,cutoff*0.35),start+dur);
+    f.frequency.exponentialRampToValueAtTime(Math.max(320,cutoff*0.28),start+dur);
     g.gain.setValueAtTime(0.0001,start);
-    g.gain.exponentialRampToValueAtTime(vol,start+0.03);
+    g.gain.exponentialRampToValueAtTime(vol,start+0.018);
     g.gain.exponentialRampToValueAtTime(0.0001,start+dur);
-    osc.connect(f);f.connect(g);g.connect(musicNodes.gain);g.connect(musicNodes.delay);
+    osc.connect(f);f.connect(g);
+    var out=g;
+    if(ctx.createStereoPanner&&typeof pan==='number'){
+      var p=ctx.createStereoPanner();p.pan.value=pan;g.connect(p);out=p;
+    }
+    out.connect(musicNodes.gain);out.connect(musicNodes.delay);
     osc.start(start);osc.stop(start+dur+0.05);
   }
   function musicPad(chord,start,dur){
-    chord.slice(0,3).forEach(function(note,i){
-      [-6,5].forEach(function(detune){
+    chord.slice(0,4).forEach(function(note,i){
+      [-9,0,8].forEach(function(detune){
         var osc=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
-        osc.type=i===0?'triangle':'sawtooth';
+        var lfo=ctx.createOscillator(),lfoGain=ctx.createGain();
+        osc.type='sawtooth';
         osc.frequency.value=midiFreq(note);osc.detune.value=detune;
-        f.type='lowpass';f.Q.value=0.6;
-        f.frequency.setValueAtTime(500,start);
-        f.frequency.linearRampToValueAtTime(1400,start+dur*0.55);
-        f.frequency.linearRampToValueAtTime(600,start+dur);
+        f.type='lowpass';f.Q.value=2.2;
+        f.frequency.setValueAtTime(420,start);
+        f.frequency.linearRampToValueAtTime(1900,start+dur*0.58);
+        f.frequency.linearRampToValueAtTime(520,start+dur);
+        // Barrido lento tipo phaser sobre el pad.
+        lfo.type='sine';lfo.frequency.value=0.13+i*0.035;
+        lfoGain.gain.value=330;lfo.connect(lfoGain);lfoGain.connect(f.frequency);
         g.gain.setValueAtTime(0.0001,start);
-        g.gain.exponentialRampToValueAtTime(0.028,start+0.8);
-        g.gain.setValueAtTime(0.028,start+Math.max(0.85,dur-0.7));
+        g.gain.exponentialRampToValueAtTime(0.027,start+1.25);
+        g.gain.setValueAtTime(0.027,start+Math.max(1.3,dur-0.95));
         g.gain.exponentialRampToValueAtTime(0.0001,start+dur);
-        osc.connect(f);f.connect(g);g.connect(musicNodes.gain);
+        osc.connect(f);f.connect(g);g.connect(musicNodes.gain);g.connect(musicNodes.delay);
         osc.start(start);osc.stop(start+dur+0.05);
+        lfo.start(start);lfo.stop(start+dur+0.05);
       });
     });
   }
   function musicStep(){
     if(!ctx||!active.music||!musicNodes||ctx.state!=='running')return;
     var step=musicStepCount++;
-    var chord=musicChords[Math.floor(step/8)%musicChords.length];
-    var pos=step%8,t=ctx.currentTime+0.05;
-    if(pos===0)musicPad(chord,t,3.7);
-    if(pos===0||pos===4)musicNote(chord[0]-12,t,0.75,'triangle',0.16,700);
-    musicNote(chord[musicPattern[pos]]+12,t,0.42,pos%2?'square':'triangle',0.075,2600);
-    if(pos===7)musicNote(chord[3]+24,t,0.65,'sine',0.035,4200);
+    var bar=Math.floor(step/16),pos=step%16,t=ctx.currentTime+0.05;
+    var chord=musicChords[bar%musicChords.length];
+    if(pos===0)musicPad(chord,t,4.38);
+    // Bajo hipnótico de secuenciador: raíz, octava y quinta.
+    var bassOffsets=[0,0,12,0,7,0,12,10,0,0,12,0,7,5,3,2];
+    var bassNote=chord[0]-12+bassOffsets[pos];
+    musicNote(bassNote,t,0.23,'sawtooth',pos%4===0?0.13:0.09,820,0);
+    // Arpegio secuenciado con filtro resonante y paneo alterno.
+    var arpNote=chord[musicArp[pos]]+12;
+    musicNote(arpNote,t,0.34,pos%2?'square':'triangle',0.058,3600,pos%2?0.48:-0.48);
+    if(pos%4===0)musicNote(arpNote+12,t,0.44,'sine',0.022,5200,pos%8?0.3:-0.3);
+    // Línea solista escasa, con portamento, solo en compases pares.
+    if(bar%2===1&&musicLead[pos]!==null){
+      var leadNote=chord[musicLead[pos]]+24;
+      musicNote(leadNote,t,0.92,'triangle',0.044,4200,0,leadNote-3);
+    }
   }
   function startMusic(){
     var g=ctx.createGain();
     g.gain.setValueAtTime(0.0001,ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.55,ctx.currentTime+1.4); // volumen bajo
+    g.gain.exponentialRampToValueAtTime(2.45,ctx.currentTime+1.6); // música Oxygene a volumen alto, con compresor en el master para no saturar
     g.connect(master);
+    // Eco rítmico de corchea con puntillo, muy presente en el estilo.
     var delay=ctx.createDelay(1.5),fb=ctx.createGain(),wet=ctx.createGain(),lp=ctx.createBiquadFilter();
-    delay.delayTime.value=0.39;fb.gain.value=0.34;wet.gain.value=0.22;
-    lp.type='lowpass';lp.frequency.value=2400;
+    delay.delayTime.value=0.390;fb.gain.value=0.48;wet.gain.value=0.36;
+    lp.type='lowpass';lp.frequency.value=3000;
     delay.connect(lp);lp.connect(fb);fb.connect(delay);lp.connect(wet);wet.connect(g);
     musicNodes={gain:g,delay:delay};
     musicStepCount=0;musicStep();
-    timers.music=setInterval(musicStep,430);
+    timers.music=setInterval(musicStep,260);
   }
   function stopMusic(){
     if(timers.music)clearInterval(timers.music);
