@@ -38,13 +38,11 @@ footer{text-align:center;color:#cfd8e6;padding:10px}.scroll{overflow-x:auto}
 @media(max-width:640px){.langsel{border-radius:16px;width:100%}.langsel select{flex:1}}
 </style><meta name="google-site-verification" content="7JE6ROau887BrJmif0APwaTr67aoiGc_xrVCLufYZ6A" />
 </head>
-<body class="root"><nav aria-label="Idioma / Language" style="position:sticky;top:0;background:rgba(6,18,38,.96);border-bottom:2px solid #ff8c1a;padding:10px;z-index:50;text-align:center"><span class="langsel" role="group" aria-label="Escoger idioma: español e inglés son las versiones completas verificadas; el resto es traducción automática de Google"><span class="langlabel">🌐 Idioma:</span><a data-lang-link="es" href="es/" hreflang="es" lang="es" class="" aria-current="false">Español</a><a data-lang-link="en" href="en/" hreflang="en" lang="en" class="" aria-current="false">English</a><select id="langSelect" data-current="root" aria-label="Escoger idioma: español e inglés son las versiones completas verificadas; el resto es traducción automática de Google"><option value="">🌐 Más idiomas…</option><optgroup label="Versiones completas verificadas"><option value="es">Español — versión completa</option><option value="en">English — versión completa</option></optgroup><optgroup label="Traducción automática (Google Translate)"><option value="fr">Français (automático)</option><option value="de">Deutsch (automático)</option><option value="it">Italiano (automático)</option><option value="pt">Português (automático)</option><option value="nl">Nederlands (automático)</option><option value="pl">Polski (automático)</option><option value="ru">Русский (automático)</option><option value="uk">Українська (automático)</option><option value="ja">日本語 (automático)</option><option value="zh-CN">中文（简体） (automático)</option><option value="ko">한국어 (automático)</option><option value="ar">العربية (automático)</option><option value="tr">Türkçe (automático)</option><option value="sv">Svenska (automático)</option><option value="no">Norsk (automático)</option><option value="da">Dansk (automático)</option><option value="fi">Suomi (automático)</option><option value="cs">Čeština (automático)</option><option value="el">Ελληνικά (automático)</option><option value="ro">Română (automático)</option><option value="hu">Magyar (automático)</option><option value="ca">Català (automático)</option><option value="gl">Galego (automático)</option><option value="eu">Euskara (automático)</option></optgroup></select></span></nav>
+<body class="root"><nav aria-label="🌐" style="position:sticky;top:0;background:rgba(6,18,38,.96);border-bottom:2px solid #ff8c1a;padding:10px;z-index:50;text-align:center"><span class="langsel"><span class="langlabel" aria-hidden="true">🌐</span><select id="langSelect" data-current="root" aria-label="🌐"><option value="" selected>🌐</option><option value="es" lang="es">Español</option><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option><option value="it" lang="it">Italiano</option><option value="pt" lang="pt">Português</option><option value="nl" lang="nl">Nederlands</option><option value="pl" lang="pl">Polski</option><option value="ru" lang="ru">Русский</option><option value="uk" lang="uk">Українська</option><option value="ja" lang="ja">日本語</option><option value="zh-CN" lang="zh-CN">中文（简体）</option><option value="ko" lang="ko">한국어</option><option value="ar" lang="ar">العربية</option><option value="tr" lang="tr">Türkçe</option><option value="sv" lang="sv">Svenska</option><option value="no" lang="no">Norsk</option><option value="da" lang="da">Dansk</option><option value="fi" lang="fi">Suomi</option><option value="cs" lang="cs">Čeština</option><option value="el" lang="el">Ελληνικά</option><option value="ro" lang="ro">Română</option><option value="hu" lang="hu">Magyar</option><option value="ca" lang="ca">Català</option><option value="gl" lang="gl">Galego</option><option value="eu" lang="eu">Euskara</option></select></span></nav>
 <div class="wrap">
 <header class="hero"><h1>EB1F – Alex</h1>
 <p class="sub">⭐ EB-1-F ⭐ · Spanish amateur radio station · Estación española de radioaficionado</p>
 <p class="badges"><span>IN52MO</span><span>160 m – 432 MHz</span><span>DX &amp; Contesting</span><span>All modes · Todos los modos</span></p>
-<p><a class="btn" href="es/" hreflang="es" lang="es">🇪🇸 Español</a><a class="btn" href="en/" hreflang="en" lang="en">🇬🇧 English</a></p>
-<p class="langnote">🌐 <strong>Español</strong> e <strong>English</strong> son las versiones completas verificadas. / <strong>Español</strong> and <strong>English</strong> are the complete verified versions.<br>En el selector superior puedes elegir además francés, alemán, italiano, portugués, neerlandés, polaco, ruso, japonés y muchos idiomas más mediante traducción automática de Google. / In the selector above you can also choose French, German, Italian, Portuguese, Dutch, Polish, Russian, Japanese and many more languages via Google automatic translation.</p>
 <p>Puebla del Caramiñal, A Coruña, España · <a href="https://www.qrz.com/db/EB1F">QRZ</a> · <a href="https://www.youtube.com/@EB1Fox">YouTube</a> · <a href="https://www.facebook.com/EB1Fox">Facebook</a> · <a href="https://www.instagram.com/eb1fox">Instagram</a></p>
 </header>
 <img class="photo" src="assets/eb1f-alex-torres-yagi-meteoros.jpg" alt="EB1F – Alex · Torres con antenas Yagi · Towers with Yagi antennas">
@@ -265,25 +263,16 @@ footer{text-align:center;color:#cfd8e6;padding:10px}.scroll{overflow-x:auto}
     if(current==='en'&&lang==='es')return en2es[section]||section;
     return section;
   }
-  function paint(){
-    document.querySelectorAll('[data-lang-link]').forEach(function(a){
-      var lang=a.getAttribute('data-lang-link');
-      var prefix=(current==='root')?'':'../';
-      var id=idFor(lang);
-      a.href=prefix+lang+'/'+(id?'#'+id:'');
-    });
-  }
-  paint();
-  window.addEventListener('hashchange',function(){section=(location.hash||'').replace('#','');paint();});
+  window.addEventListener('hashchange',function(){section=(location.hash||'').replace('#','');});
   if('IntersectionObserver' in window && current!=='root'){
     var obs=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting){section=e.target.id;paint();} });
+      entries.forEach(function(e){ if(e.isIntersecting){section=e.target.id;} });
     },{rootMargin:'-35% 0px -55% 0px'});
     document.querySelectorAll('section[id]').forEach(function(s){obs.observe(s);});
   }
   sel.addEventListener('change',function(){
     var v=sel.value; if(!v)return;
-    if(v===current){sel.value='';return;}
+    if(v===current){return;}
     if(v==='es'||v==='en'){
       var prefix=(current==='root')?'':'../'; var id=idFor(v);
       location.href=prefix+v+'/'+(id?'#'+id:''); return;
