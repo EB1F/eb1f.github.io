@@ -18,7 +18,7 @@ body.root{background-image:url('assets/eb1f-alex-torres-yagi.jpg')}
 h1{margin:0;font-size:clamp(2.4rem,8vw,4.6rem);letter-spacing:.08em;color:#ffb347;text-shadow:0 0 18px rgba(255,140,26,.8)}
 .sub{font-size:1.15rem;margin:.4em 0}.badges span{display:inline-block;background:#12325e;border:1px solid #ff8c1a;border-radius:999px;padding:5px 14px;margin:4px;font-weight:bold}
 nav{position:sticky;top:0;background:rgba(6,18,38,.94);border-bottom:2px solid #ff8c1a;padding:10px;z-index:5;text-align:center}
-nav a{color:#ffb347;text-decoration:none;font-weight:bold;margin:0 10px;white-space:nowrap}nav a:hover{text-decoration:underline}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px}nav a{color:#ffb347;text-decoration:none;font-weight:bold;white-space:normal;text-align:center}nav a:hover{text-decoration:underline}
 section{background:rgba(8,24,48,.90);border:1px solid #2b5ea7;border-top:4px solid #ff8c1a;border-radius:14px;padding:22px 20px;margin:22px 0;text-align:left;line-height:1.55}
 section h2{color:#ffb347;text-align:center;margin-top:0;letter-spacing:.05em}
 section h3{color:#ffd9a0;border-left:5px solid #ff8c1a;padding-left:10px}
@@ -33,7 +33,7 @@ footer{text-align:center;color:#cfd8e6;padding:10px}.scroll{overflow-x:auto}
 </style>
 </head>
 <body>
-<nav><a href="#informe">Informe técnico</a><a href="#solar">Propagación solar</a><a href="#sobre-mi">Sobre mí</a><a href="#logbook">Libros de guardia</a><a href="#qsl">QSL</a><a href="#enlaces">Enlaces</a><a href="../en/">English</a></nav>
+<nav><a href="#informe">Informe técnico</a><a href="#solar">Propagación solar</a><a href="#meteor-scatter">Meteor Scatter</a><a href="#sobre-mi">Sobre mí</a><a href="#logbook">Libros de guardia</a><a href="#qsl">QSL</a><a href="#enlaces">Enlaces</a><a href="../en/">English</a></nav>
 <div class="wrap">
 <header class="hero">
 <h1>EB1F – Alex</h1>
@@ -75,6 +75,70 @@ footer{text-align:center;color:#cfd8e6;padding:10px}.scroll{overflow-x:auto}
 
 <section id="solar"><h2>PROPAGACIÓN SOLAR</h2>
 <p style="text-align:center"><a href="https://www.hamqsl.com/solar.html" target="_blank" rel="noopener"><img class="photo" src="https://www.hamqsl.com/solar101vhf.php" alt="Panel de propagación solar" loading="lazy"></a></p>
+</section>
+
+
+<section id="meteor-scatter"><h2>METEOR SCATTER</h2>
+<p>El <strong>meteor scatter</strong> (dispersión meteórica) es un modo de propagación VHF que aprovecha las estelas ionizadas que dejan los meteoroides al desintegrarse en la alta atmósfera, entre unos 80 y 120 km de altura. Cada meteoroide, a menudo del tamaño de un grano de arena y entrando a velocidades de 11 a 72 km/s, crea por ablación una columna cilíndrica de electrones libres. Esa columna refleja y dispersa las señales de radio hacia estaciones situadas mucho más allá del horizonte, típicamente entre <strong>500 y 2.300 km</strong>, sin necesidad de que la ionosfera esté «abierta» como en HF.</p>
+<h3>Estelas: pings y bursts</h3>
+<ul>
+<li><strong>Estelas subdensas («pings»):</strong> las más frecuentes. Reflejan durante una fracción de segundo, típicamente de 50 ms a 0,5 s. Suenan como un breve «ping» y son la materia prima del meteor scatter diario.</li>
+<li><strong>Estelas sobredensas («bursts» o «burns»):</strong> meteoros mayores producen columnas muy densas que pueden reflejar durante varios segundos, e incluso decenas de segundos en los casos excepcionales, permitiendo incluso QSO en SSB o CW.</li>
+<li>La reflexión es especular: solo funciona cuando la geometría de la estela es la adecuada entre ambas estaciones, por lo que la señal aparece y desaparece de forma impredecible. La duración útil cae rápidamente al subir de frecuencia: un ping en 144 MHz dura aproximadamente una octava parte que en 50 MHz.</li>
+</ul>
+<h3>Bandas útiles</h3>
+<div class="scroll"><table><tr><th>Banda</th><th>Uso en meteor scatter</th><th>Frecuencia de llamada MSK144 (Europa / Región 1)</th></tr>
+<tr><td>50 MHz (6 m)</td><td>La más sensible: pings más largos y frecuentes. Ideal para empezar y para distancias largas.</td><td>50.380 MHz (también actividad en 50.260 MHz)</td></tr>
+<tr><td>70 MHz (4 m)</td><td>Muy buena donde está autorizada, entre 6 m y 2 m en comportamiento.</td><td>70.230 MHz</td></tr>
+<tr><td>144 MHz (2 m)</td><td>La banda clásica y con más actividad en Europa; exige más antena y potencia que 6 m.</td><td><strong>144.360 MHz</strong></td></tr>
+<tr><td>432 MHz (70 cm)</td><td>Posible pero difícil: solo estelas muy densas, sobre todo en lluvias importantes, con antenas grandes y mucha potencia.</td><td>432.360 MHz</td></tr>
+</table></div>
+<p>En América (Región 2) las frecuencias de llamada habituales son 50.260 MHz y 144.150 MHz. Todas en USB, con el tono de audio centrado en 1.500 Hz en WSJT-X.</p>
+<h3>Modos digitales: MSK144 y FSK441</h3>
+<ul>
+<li><strong>MSK144</strong> es hoy el modo estándar, incluido en WSJT-X. Envía el mensaje completo (ambos indicativos y reporte o locator) en tramas de solo 72 ms repetidas sin pausa, con corrección de errores: o decodifica entero o no decodifica. Aprovecha pings de unos 70 ms o más y permite completar un QSO en pocos periodos.</li>
+<li><strong>FSK441</strong> fue el modo clásico del WSJT original, con cuatro tonos a 441 baudios. Admite decodificaciones parciales de pings muy cortos, pero es menos sensible y hoy está en gran parte sustituido por MSK144.</li>
+<li>También son posibles QSO en <strong>SSB y CW</strong> durante bursts largos de lluvias importantes, con el procedimiento y reportes tradicionales.</li>
+</ul>
+<h3>Procedimiento de QSO y reportes</h3>
+<p>La operación es sincronizada por reloj: en Europa, en la frecuencia de llamada se usan <strong>periodos de 30 segundos</strong> (una estación transmite en el primer periodo y la otra en el segundo; por acuerdo, las estaciones del oeste y centro de Europa suelen transmitir en el segundo periodo al llamar CQ). En otras regiones y en citas (skeds) se usan también periodos de 15 segundos. El reloj del ordenador debe estar sincronizado por internet o GPS con precisión de un segundo o mejor.</p>
+<p>El intercambio mínimo completo es: ambos indicativos, reporte y confirmación. Los reportes tradicionales de meteor scatter describen la duración máxima de las reflexiones recibidas:</p>
+<div class="scroll"><table><tr><th>Reporte</th><th>Significado</th></tr>
+<tr><td>26</td><td>Reflexiones de hasta 0,5 s (pings cortos)</td></tr>
+<tr><td>27</td><td>Reflexiones de 0,5 a 1 s</td></tr>
+<tr><td>28</td><td>Reflexiones de más de 1 s (bursts)</td></tr>
+<tr><td>29</td><td>Reflexiones de más de 5 s</td></tr>
+</table></div>
+<p>Cuando una estación ya ha recibido los indicativos y envía su reporte, lo precede con <strong>R</strong> (por ejemplo <strong>R26</strong>, <strong>R27</strong> o <strong>R28</strong>). La secuencia típica en MSK144 es: CQ con locator → respuesta con locator → reporte con R → <strong>RRR</strong> → <strong>73</strong>. En lluvias fuertes la frecuencia de llamada se satura: lo correcto es llamar allí y desplazarse unos kHz para completar el QSO. Los contactos por debajo de unos 800 km no suelen ser meteor scatter, sino troposfera o retrodispersión, y no deben trabajarse como MS en la frecuencia de llamada.</p>
+<h3>Antenas, polarización y potencia</h3>
+<ul>
+<li><strong>Antena:</strong> Yagi direccional apuntando al corresponsal (o al punto medio del trayecto). En 144 MHz, una Yagi de 9 o más elementos con buena ganancia marca la diferencia; en 50 MHz bastan antenas más modestas.</li>
+<li><strong>Polarización:</strong> en Europa la actividad MS en 144 MHz es mayoritariamente en <strong>polarización horizontal</strong>, como el resto del DX en VHF. La polarización puede rotar en la estela, pero trabajar en la misma que el corresponsal es lo práctico.</li>
+<li><strong>Potencia:</strong> con 100 W y una buena Yagi ya se trabaja MSK144 en 6 m y 2 m; más potencia y ganancia acortan los QSO y abren los trayectos largos, siempre dentro de los límites de la licencia.</li>
+<li><strong>Recepción:</strong> previo de bajo ruido, cable de bajas pérdidas y un receptor que no se sature; en MSK144 importa tanto escuchar pings débiles como transmitir fuerte.</li>
+</ul>
+<h3>Lluvias de meteoros principales</h3>
+<p>Además de los meteoros esporádicos de cada día, las lluvias anuales multiplican la actividad. Fechas de máximo aproximadas (varían unas horas según el año) y tasa cenital horaria (ZHR) orientativa:</p>
+<div class="scroll"><table><tr><th>Lluvia</th><th>Máximo aprox.</th><th>ZHR</th><th>Notas</th></tr>
+<tr><td>Cuadrántidas</td><td>3–4 de enero</td><td>80</td><td>Máximo muy agudo, de pocas horas.</td></tr>
+<tr><td>Líridas</td><td>22 de abril</td><td>18</td><td>Modesta pero fiable.</td></tr>
+<tr><td>Perseidas</td><td>12–13 de agosto</td><td>100</td><td>La gran cita del verano en el hemisferio norte.</td></tr>
+<tr><td>Oriónidas</td><td>21 de octubre</td><td>20</td><td>Meteoros rápidos, estelas persistentes.</td></tr>
+<tr><td>Leónidas</td><td>17 de noviembre</td><td>15</td><td>Meteoros muy rápidos; actividad variable.</td></tr>
+<tr><td>Gemínidas</td><td>13–14 de diciembre</td><td>150</td><td>La lluvia más intensa del año.</td></tr>
+</table></div>
+<h3>Actividad esporádica diaria</h3>
+<p>Sin lluvia, los meteoros esporádicos permiten QSO a diario, sobre todo en 50 MHz y con paciencia en 144 MHz. La tasa es máxima en las horas previas al amanecer local (aproximadamente de 04:00 a 08:00), cuando nuestro lado de la Tierra avanza «de frente» contra el flujo de polvo cósmico, y mínima al atardecer. También hay variación estacional, con más actividad en la segunda mitad del año.</p>
+<h3>Consejos prácticos</h3>
+<ul>
+<li>Sincroniza el reloj y comprueba la frecuencia: en MSK144 la sintonía debe estar dentro de unos 200 Hz.</li>
+<li>Escucha primero: en la frecuencia de llamada se aprende el ritmo de periodos y quién está activo. Anúnciate en los chats de VHF (por ejemplo MMMonVHF) y concierta skeds para trayectos largos.</li>
+<li>Apunta la antena al corresponsal; para CQ, hacia las zonas con más actividad y distancias de 800–2.000 km.</li>
+<li>Paciencia: un QSO esporádico en 144 MHz puede llevar muchos periodos. No cambies de periodo ni de frecuencia a mitad de QSO sin avisar.</li>
+<li>Seguridad: trabaja siempre dentro de tu licencia y de los límites de potencia y exposición; en el tejado y las torres, la seguridad manda sobre cualquier lluvia de meteoros.</li>
+</ul>
+<h3>Meteor scatter en EB-1-F</h3>
+<p>La propagación en bandas altas, especialmente en 144 MHz, es uno de los intereses principales de esta estación. La remodelación incluye una Yagi de 14 elementos para 144 MHz a 17 m alimentada con Heliax de 7/8" de bajas pérdidas, una Yagi de 6 elementos para 50 MHz y un par VHF enfasado de 2 × 7 elementos, un conjunto pensado también para trabajar meteor scatter en 6 m y 2 m cuando la estación vuelva al aire. El indicativo EB-1-F aún está sin estrenar, así que esta sección es, de momento, el cuaderno de ruta: frecuencias, procedimiento y calendario para las primeras lluvias.</p>
 </section>
 
 <section id="logbook"><h2>LIBROS DE GUARDIA</h2>
