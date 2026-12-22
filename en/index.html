@@ -2625,4 +2625,27 @@ apply();
   });
 })();
 </script>
+<!-- Botón flotante: volver al índice -->
+<style>
+#indice,#index{scroll-margin-top:84px}
+#eb1fBackIndex{position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:10000;display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:calc(100vw - 28px);padding:10px 14px;border:2px solid #ffb347;border-radius:999px;background:#ff8c1a;color:#061226;font:700 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(8px);pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility .2s}
+#eb1fBackIndex.is-visible{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+#eb1fBackIndex:hover,#eb1fBackIndex:focus-visible{background:#ffb347;color:#061226;text-decoration:none}
+#eb1fBackIndex:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(min-width:640px){#eb1fBackIndex{bottom:calc(64px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:380px){#eb1fBackIndex{right:10px;padding:9px 12px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){#eb1fBackIndex{transition:none;transform:none}}
+</style>
+<a id="eb1fBackIndex" href="../#index" aria-label="↑ Back to index">↑ Back to index</a>
+<noscript><style>#eb1fBackIndex{opacity:1;visibility:visible;transform:none;pointer-events:auto}</style></noscript>
+<script>
+(function(){
+  var btn=document.getElementById('eb1fBackIndex');
+  if(!btn)return;
+  function toggle(){btn.classList.toggle('is-visible',(window.scrollY||document.documentElement.scrollTop||0)>300);}
+  window.addEventListener('scroll',toggle,{passive:true});
+  window.addEventListener('resize',toggle);
+  toggle();
+})();
+</script>
 </body></html>
