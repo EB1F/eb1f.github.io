@@ -31,17 +31,25 @@ a{color:#ffb347}.btn{display:inline-block;background:#ff8c1a;color:#14100a!impor
 footer{text-align:center;color:#cfd8e6;padding:10px}.scroll{overflow-x:auto}
 @media(max-width:640px){nav a{margin:0 5px;font-size:.9rem}table{font-size:.85rem}}
 section[id]{scroll-margin-top:120px}
+
+.langsel{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;background:#12325e;border:2px solid #ff8c1a;border-radius:999px;padding:6px 10px;margin:2px;box-shadow:0 0 12px rgba(255,140,26,.35)}
+.langsel .langlabel{color:#fff;font-weight:bold}
+.langsel a{color:#ffb347;text-decoration:none;font-weight:bold;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.langsel a.active{background:#ff8c1a;color:#14100a!important}
+.langsel select{max-width:min(240px,72vw);background:#0b1626;color:#ffd9a0;border:1px solid #ff8c1a;border-radius:999px;padding:5px 8px;font-weight:bold}
+.langnote{font-size:.85rem;color:#cfd8e6;text-align:center}
+@media(max-width:640px){.langsel{border-radius:16px;width:100%}.langsel select{flex:1}}
 </style>
 </head>
 <body>
-<nav><a href="#sobre-mi">Sobre mí</a><a href="#informe">Informe técnico</a><a href="#historia">Historia</a><a href="#transceptores">Transceptores</a><a href="#solar">Propagación solar</a><a href="#meteor-scatter">Meteor Scatter</a><a href="#tropo">Tropo marino</a><a href="#sporadic-e">Esporádica E</a><a href="#tep">TEP</a><a href="#hf">HF</a><a href="#aurora">Aurora/EME</a><a href="#satelites">Satélites/EME</a><a href="#fonia">Fonía</a><a href="#cw">CW</a><a href="#digitales">Digitales</a><a href="#essb">ESSB</a><a href="#concursos">Concursos</a><a href="#expediciones">Expediciones</a><a href="#diplomas">Diplomas</a><a href="#antenas">Antenas</a><a href="#construccion">Construcción</a><a href="#amplificadores">Amplificadores</a><a href="#preamplificadores">Preamplificadores</a><a href="#sdr">SDR</a><a href="#calculadoras">Calculadoras</a><a href="#logbook">Libros de guardia</a><a href="#qsl">QSL</a><a href="#enlaces">Enlaces</a><a href="../en/">English</a></nav>
+<nav><span class="langsel" role="group" aria-label="Escoger idioma: español e inglés son las versiones completas verificadas; el resto es traducción automática de Google"><span class="langlabel">🌐 Idioma:</span><a data-lang-link="es" href="../es/" hreflang="es" lang="es" class="active" aria-current="page">Español</a><a data-lang-link="en" href="../en/" hreflang="en" lang="en" class="" aria-current="false">English</a><select id="langSelect" data-current="es" aria-label="Escoger idioma: español e inglés son las versiones completas verificadas; el resto es traducción automática de Google"><option value="">🌐 Más idiomas…</option><optgroup label="Versiones completas verificadas"><option value="es" selected>Español — versión completa</option><option value="en">English — versión completa</option></optgroup><optgroup label="Traducción automática (Google Translate)"><option value="fr">Français (automático)</option><option value="de">Deutsch (automático)</option><option value="it">Italiano (automático)</option><option value="pt">Português (automático)</option><option value="nl">Nederlands (automático)</option><option value="pl">Polski (automático)</option><option value="ru">Русский (automático)</option><option value="uk">Українська (automático)</option><option value="ja">日本語 (automático)</option><option value="zh-CN">中文（简体） (automático)</option><option value="ko">한국어 (automático)</option><option value="ar">العربية (automático)</option><option value="tr">Türkçe (automático)</option><option value="sv">Svenska (automático)</option><option value="no">Norsk (automático)</option><option value="da">Dansk (automático)</option><option value="fi">Suomi (automático)</option><option value="cs">Čeština (automático)</option><option value="el">Ελληνικά (automático)</option><option value="ro">Română (automático)</option><option value="hu">Magyar (automático)</option><option value="ca">Català (automático)</option><option value="gl">Galego (automático)</option><option value="eu">Euskara (automático)</option></optgroup></select></span><a href="#sobre-mi">Sobre mí</a><a href="#informe">Informe técnico</a><a href="#historia">Historia</a><a href="#transceptores">Transceptores</a><a href="#solar">Propagación solar</a><a href="#meteor-scatter">Meteor Scatter</a><a href="#tropo">Tropo marino</a><a href="#sporadic-e">Esporádica E</a><a href="#tep">TEP</a><a href="#hf">HF</a><a href="#aurora">Aurora/EME</a><a href="#satelites">Satélites/EME</a><a href="#fonia">Fonía</a><a href="#cw">CW</a><a href="#digitales">Digitales</a><a href="#essb">ESSB</a><a href="#concursos">Concursos</a><a href="#expediciones">Expediciones</a><a href="#diplomas">Diplomas</a><a href="#antenas">Antenas</a><a href="#construccion">Construcción</a><a href="#amplificadores">Amplificadores</a><a href="#preamplificadores">Preamplificadores</a><a href="#sdr">SDR</a><a href="#calculadoras">Calculadoras</a><a href="#seguridad">Seguridad</a><a href="#logbook">Libros de guardia</a><a href="#qsl">QSL</a><a href="#enlaces">Enlaces</a></nav>
 <div class="wrap">
 <header class="hero">
 <h1>EB1F – Alex</h1>
 <p class="sub">⭐ EB-1-F ⭐ · Estación española de radioaficionado</p>
 <p class="badges"><span>IN52MO</span><span>160 m – 432 MHz</span><span>DX &amp; Contesting</span><span>Todos los modos</span></p>
 <p>Puebla del Caramiñal, A Coruña, España</p>
-</header>
+<p class="langnote">🌐 <strong>Español</strong> e <strong>English</strong> son las versiones completas verificadas de esta web. En el selector del menú puedes elegir además muchos otros idiomas mediante traducción automática de Google.</p></header>
 
 <section id="sobre-mi"><h2>SOBRE MÍ</h2>
 <p>Hola a todos, bienvenidos. Soy Alex, radioaficionado desde 1992, con licencia avanzada. Me interesan el DX, los concursos, los QSO conversacionales, la propagación en bandas altas —especialmente 144 MHz—, la electrónica y las telecomunicaciones, y diseñar y construir antenas.</p>
@@ -1727,6 +1735,52 @@ coax();swr();azdist();dipole();dbmw();wdbm();
 })();
 </script>
 </section>
+<section id="seguridad"><h2>SEGURIDAD EN LA ESTACIÓN</h2>
+<img class="photo" src="../assets/eb1f-ilustracion-seguridad.jpg" alt="Ilustración de seguridad en la estación: torre con Yagi, arnés, puesta a tierra y tormenta lejana" loading="lazy" style="max-width:100%">
+<figure style="margin:14px auto;max-width:820px"><svg viewBox="0 0 820 320" role="img" style="width:100%;height:auto;display:block;background:#0d2138;border:2px solid #ff8c1a;border-radius:12px"><text x="410" y="38" text-anchor="middle" style="font-family:Verdana,sans-serif;font-size:17px;font-weight:bold;fill:#ffb347">Seguridad de la estación: capas de protección</text><path d="M92 58 l-22 48 h20 l-26 52 58-66 h-24 l22-34 z" fill="#ffe45e" stroke="#ff8c1a" stroke-width="2"/><rect x="28" y="150" width="138" height="82" rx="12" fill="#12365e" stroke="#ff8c1a" stroke-width="2"/><text x="97" y="184" text-anchor="middle" style="font-family:Verdana,sans-serif;font-size:13px;font-weight:bold;fill:#ffd9a0">Antena / torre</text><text x="97" y="210" text-anchor="middle" style="font-family:Verdana,sans-serif;font-size:11px;fill:#9fd8ff">altura · viento</text><path d="M166 191 H188" stroke="#7CFC9A" stroke-width="3"/><path d="M188 191 l-8 -5 v10 z" fill="#7CFC9A"/><rect x="188" y="150" width="138" height="82" rx="12" fill="#12365e" stroke="#ff8c1a" stroke-width="2"/><text x="257" y="184" text-anchor="middle" style="font-family:Verdana,sans-serif;font-size:13px;font-weight:bold;fill:#ffd9a0">Descargador</text><text x="257" y="210" text-anchor="middle" style="font-family:Verdana,sans-serif;font-size:11px;fill:#9fd8ff">rayos · RF</text><path d="M326 191 H348" stroke="#7CFC9A" stroke-width="3"/><path d="M348 191 l-8 -5 v10 z" fill="#7CFC9A"/><rect x="348" y="150" width="138" height="82" rx="12" fill="#12365e" stroke="#ff8c1a" stroke-width="2"/><text x="417" y="184" text-anchor="middle" style="font-family:Verdana,sans-serif;font-size:13px;font-weight:bold;fill:#ffd9a0">Tierra única</text><text x="417" y="210" text-anchor="middle" style="font-family:Verdana,sans-serif;font-size:11px;fill:#9fd8ff">picas · cobre</text><path d="M486 191 H508" stroke="#7CFC9A" stroke-width="3"/><path d="M508 191 l-8 -5 v10 z" fill="#7CFC9A"/><rect x="508" y="150" width="138" height="82" rx="12" fill="#12365e" stroke="#ff8c1a" stroke-width="2"/><text x="577" y="184" text-anchor="middle" style="font-family:Verdana,sans-serif;font-size:13px;font-weight:bold;fill:#ffd9a0">Equipos</text><text x="577" y="210" text-anchor="middle" style="font-family:Verdana,sans-serif;font-size:11px;fill:#9fd8ff">fusibles · ALC</text><path d="M646 191 H668" stroke="#7CFC9A" stroke-width="3"/><path d="M668 191 l-8 -5 v10 z" fill="#7CFC9A"/><rect x="668" y="150" width="138" height="82" rx="12" fill="#12365e" stroke="#ff8c1a" stroke-width="2"/><text x="737" y="184" text-anchor="middle" style="font-family:Verdana,sans-serif;font-size:13px;font-weight:bold;fill:#ffd9a0">Operador</text><text x="737" y="210" text-anchor="middle" style="font-family:Verdana,sans-serif;font-size:11px;fill:#9fd8ff">distancia · EPI</text><text x="410" y="282" text-anchor="middle" style="font-family:Verdana,sans-serif;font-size:12px;fill:#cfd8e6">Desconectar ante tormenta · nunca trabajar solo en altura · verificar ausencia de tensión</text></svg></figure>
+<p>La radio es segura cuando se trabaja con método. En una estación como EB-1-F conviven <strong>alta tensión en amplificadores de válvulas, potencia de RF, torres y antenas en altura, tormentas atlánticas, baterías capaces de entregar cientos de amperios y un cuarto de radio lleno de cables</strong>. Esta sección reúne las reglas prácticas que protegen al operador, a la familia, a los vecinos y a los equipos. No sustituye a la normativa eléctrica ni al trabajo de un profesional: ante la duda, se para y se consulta.</p>
+
+<h3>Electricidad y alta tensión en amplificadores</h3>
+<p>Un amplificador de válvulas puede guardar <strong>2.000–4.000 V de continua</strong> en sus condensadores incluso desenchufado, y un LDMOS trabaja con 50 V y corrientes muy altas. Reglas de oro: desenchufar, esperar, <strong>descargar los condensadores con una resistencia adecuada</strong> y verificar ausencia de tensión con un multímetro antes de tocar; trabajar con una sola mano cuando sea posible; quitarse anillos, pulseras y reloj metálico; no puentear nunca los enclavamientos de la tapa; fusibles del valor correcto y cables con sección suficiente. Si un equipo huele a quemado, echa humo o salta el diferencial, se corta la alimentación y no se rearma hasta encontrar la causa.</p>
+
+<h3>RF y exposición</h3>
+<p>La RF quema sin avisar: tocar una antena o un coaxial dañado transmitiendo puede producir quemaduras profundas, y cerca de antenas con potencia el campo puede superar los límites de exposición. Mantén distancia de las antenas en transmisión —especialmente en 144/432 MHz con Yagis y en EME—, no transmitas con personas en la torre ni en el tejado, usa solo la <strong>potencia estrictamente necesaria</strong>, comprueba la ROE antes de subir potencia y revisa conectores y latiguillos que se calienten. Los marcapasos y otros implantes exigen consultar al médico y extremar la distancia.</p>
+
+<h3>Antenas, torres y trabajo en altura</h3>
+<p>La mayoría de los accidentes graves de radioaficionados ocurren en altura. <strong>Nunca subas solo</strong>: otra persona en tierra, con teléfono y sabiendo qué vas a hacer. Arnés homologado con doble cabo o línea de vida, casco con barbuquejo, herramientas atadas y bolsa de izado —nada de subir cargado—. No se trabaja con viento, lluvia, hielo ni de noche; se revisan riostras, tornillería, corrosión y el estado del mástil antes de cargar peso; y se respeta la distancia a líneas eléctricas: una antena que cae sobre una línea puede matar a quien la sostiene. Al bajar una antena, zona despejada debajo y nadie bajo la carga.</p>
+
+<h3>Tormentas y rayos</h3>
+<p>En Galicia las tormentas atlánticas llegan rápido. Si se oyen truenos, <strong>ya es tarde para subir a desconectar fuera</strong>: la desconexión se hace antes, desde dentro, con conmutadores y descargadores accesibles. Lo ideal: al terminar, antenas a tierra o desconectadas, equipos desenchufados en tormentas fuertes y nunca tocar equipos, micrófono ni cables durante la tormenta. Un rayo cercano induce sobretensiones por coaxial, red eléctrica y línea telefónica; los descargadores de gas y varistores ayudan, pero no hacen milagros frente a un impacto directo.</p>
+
+<h3>Puesta a tierra</h3>
+<p>Toda la estación debe compartir <strong>una única tierra</strong>: torres, mástiles, descargadores coaxiales, chasis y la tierra de protección de la vivienda unidas con conductores cortos, rectos y de buena sección, para que en un rayo todo suba de potencial a la vez y no circulen corrientes por los equipos. Picas en terreno húmedo, conexiones protegidas contra la corrosión y revisión periódica. Una «tierra de RF» separada y sin unir a la de protección es peligrosa, no una mejora.</p>
+
+<h3>Baterías y alimentación</h3>
+<p>Una batería de plomo o LiFePO<sub>4</sub> entrega corrientes de cortocircuito enormes: fusible junto al borne, terminales aislados, cables protegidos contra rozaduras y nunca herramientas metálicas sueltas sobre la batería. Cargar en zona ventilada —el plomo desprende hidrógeno—, lejos de chispas y con cargador adecuado a la química. Las fuentes de 13,8 V con mucha corriente exigen ventilación y no tapar sus rejillas.</p>
+
+<h3>Soldadura y herramientas</h3>
+<p>Soldador en su soporte, nunca sobre la mesa; extracción o ventilación de humos; gafas al cortar patillas, que salen disparadas; cuidado con condensadores cargados al reparar. Taladro, radial y sierra: gafas, guantes adecuados —sin guantes con herramientas rotativas que puedan engancharlos— y piezas sujetas con mordaza, no con la mano. Al terminar, taller recogido: un cable por el suelo es una caída esperando.</p>
+
+<h3>Seguridad en el cuarto de radio</h3>
+<ul>
+<li><strong>Extintor</strong> accesible y revisado, adecuado para fuegos eléctricos (CO<sub>2</sub> o polvo ABC), y saber usarlo.</li>
+<li>Detector de humo, salidas despejadas y nada de líquidos sobre los equipos.</li>
+<li>Regletas sin sobrecargar, cables ordenados y etiquetados, diferenciales y magnetotérmicos correctos.</li>
+<li>Ventilación para amplificadores y fuentes; no dejar la estación transmitiendo sin vigilancia.</li>
+<li>Niños y visitas lejos de mandos, amplificadores y baterías; puerta o tapa cuando no se opera.</li>
+<li>Plan simple ante un accidente: cortar alimentación, llamar al 112 y no tocar a una persona electrocutada sin aislarla antes de la fuente.</li>
+</ul>
+
+<table><tr><th>Riesgo</th><th>Antes de operar / trabajar</th><th>Durante</th></tr>
+<tr><td>Alta tensión</td><td>Desenchufar, descargar, verificar</td><td>Una mano, sin joyas, sin puentes</td></tr>
+<tr><td>RF</td><td>ROE y conectores revisados</td><td>Distancia a antenas, potencia necesaria</td></tr>
+<tr><td>Altura</td><td>Arnés, casco, acompañante, meteo</td><td>Doble anclaje, herramientas atadas</td></tr>
+<tr><td>Tormenta</td><td>Desconectar y poner a tierra</td><td>No tocar equipos ni cables</td></tr>
+<tr><td>Baterías</td><td>Fusible en borne, terminales aislados</td><td>Ventilación al cargar</td></tr></table>
+
+<img class="photo" src="../assets/eb1f-foto-seguridad.jpg" alt="Fotografía de material de seguridad: extintor, guantes aislantes, arnés, casco, barra de tierra y descargadores coaxiales" loading="lazy" style="max-width:100%">
+<p><strong>En EB-1-F</strong> la seguridad forma parte del diseño: feedlines y descargadores en el armario final, una sola entrada de cables al cuarto de radio, torres y mástil revisados antes de la instalación de primavera y la regla de no trabajar nunca solo ni con mal tiempo. La mejor estación es la que se puede disfrutar durante décadas: <strong>primero seguridad, después DX</strong>.</p>
+</section>
 <section id="logbook"><h2>LIBROS DE GUARDIA</h2>
 <div class="cards">
 <div class="card"><b>314</b>DXCC trabajados</div>
@@ -1949,6 +2003,50 @@ coax();swr();azdist();dipole();dbmw();wdbm();
     };
     document.addEventListener('pointerdown',kick);
   }
+})();
+</script>
+
+<script>
+/* Selector de idioma EB1F: ES/EN nativos completos; resto, traducción automática de Google */
+(function(){
+  var sel=document.getElementById('langSelect'); if(!sel)return;
+  var current=sel.getAttribute('data-current')||'root';
+  var es2en={'sobre-mi':'sobre-mi','informe':'informe','historia':'history','transceptores':'transceivers','solar':'solar','meteor-scatter':'meteor-scatter','tropo':'tropo','sporadic-e':'sporadic-e','tep':'tep','hf':'hf','aurora':'aurora','satelites':'satellites','fonia':'phone','cw':'cw','digitales':'digital','essb':'essb','concursos':'contests','expediciones':'dxpeditions','diplomas':'awards','antenas':'antennas','construccion':'construction','amplificadores':'amplifiers','preamplificadores':'preamplifiers','sdr':'sdr','calculadoras':'calculators','seguridad':'safety','logbook':'logbook','qsl':'qsl','enlaces':'enlaces'};
+  var en2es={}; Object.keys(es2en).forEach(function(k){en2es[es2en[k]]=k;});
+  var section=(location.hash||'').replace('#','');
+  function idFor(lang){
+    if(!section)return '';
+    if(current==='es'&&lang==='en')return es2en[section]||section;
+    if(current==='en'&&lang==='es')return en2es[section]||section;
+    return section;
+  }
+  function paint(){
+    document.querySelectorAll('[data-lang-link]').forEach(function(a){
+      var lang=a.getAttribute('data-lang-link');
+      var prefix=(current==='root')?'':'../';
+      var id=idFor(lang);
+      a.href=prefix+lang+'/'+(id?'#'+id:'');
+    });
+  }
+  paint();
+  window.addEventListener('hashchange',function(){section=(location.hash||'').replace('#','');paint();});
+  if('IntersectionObserver' in window && current!=='root'){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){section=e.target.id;paint();} });
+    },{rootMargin:'-35% 0px -55% 0px'});
+    document.querySelectorAll('section[id]').forEach(function(s){obs.observe(s);});
+  }
+  sel.addEventListener('change',function(){
+    var v=sel.value; if(!v)return;
+    if(v===current){sel.value='';return;}
+    if(v==='es'||v==='en'){
+      var prefix=(current==='root')?'':'../'; var id=idFor(v);
+      location.href=prefix+v+'/'+(id?'#'+id:''); return;
+    }
+    var source=(current==='en')?'en':'es';
+    var id2=idFor(source);
+    location.href='https://eb1f-github-io.translate.goog/'+source+'/?_x_tr_sl='+source+'&_x_tr_tl='+encodeURIComponent(v)+'&_x_tr_hl='+encodeURIComponent(v)+(id2?'#'+id2:'');
+  });
 })();
 </script>
 </body></html>
