@@ -34,7 +34,7 @@ section[id]{scroll-margin-top:120px}
 </style>
 </head>
 <body>
-<nav><a href="#informe">Informe técnico</a><a href="#solar">Propagación solar</a><a href="#meteor-scatter">Meteor Scatter</a><a href="#tropo">Tropo marino</a><a href="#sporadic-e">Esporádica E</a><a href="#tep">TEP</a><a href="#sobre-mi">Sobre mí</a><a href="#logbook">Libros de guardia</a><a href="#qsl">QSL</a><a href="#enlaces">Enlaces</a><a href="../en/">English</a></nav>
+<nav><a href="#informe">Informe técnico</a><a href="#solar">Propagación solar</a><a href="#meteor-scatter">Meteor Scatter</a><a href="#tropo">Tropo marino</a><a href="#sporadic-e">Esporádica E</a><a href="#tep">TEP</a><a href="#hf">HF</a><a href="#sobre-mi">Sobre mí</a><a href="#logbook">Libros de guardia</a><a href="#qsl">QSL</a><a href="#enlaces">Enlaces</a><a href="../en/">English</a></nav>
 <div class="wrap">
 <header class="hero">
 <h1>EB1F – Alex</h1>
@@ -443,6 +443,79 @@ section[id]{scroll-margin-top:120px}
 <li><a href="https://giro.uml.edu/didbase/scaled.php" target="_blank" rel="noopener">GIRO DIDBase</a> — datos de ionosondas (foF2) de la red mundial GIRO.</li>
 <li><a href="https://www.propquest.co.uk/map.php" target="_blank" rel="noopener">PROPquest</a> — mapas de propagación e índices casi en tiempo real para 28/50 MHz.</li>
 </ul>
+</section>
+
+<section id="hf"><h2>PROPAGACIÓN EN HF</h2>
+<p>La HF —de <strong>160 a 10 metros</strong> (1,8 a 28 MHz)— es el reino de la ionosfera: una envoltura de gas ionizado entre unos 60 y 400 km de altura que refracta las ondas y las devuelve a tierra a miles de kilómetros. Entender <strong>qué capa hace qué, a qué hora y en qué banda</strong> es la diferencia entre llamar al vacío y trabajar el DX. Esta sección resume los tipos de propagación capa a capa, el paso corto y el paso largo, el carácter de cada banda y cómo cambia todo a lo largo del año desde Galicia (IN52MO).</p>
+
+<h3>Las capas de la ionosfera, una a una</h3>
+<div class="scroll"><table>
+<tr><th>Capa</th><th>Altura aprox.</th><th>Cuándo existe</th><th>Qué hace en la práctica</th></tr>
+<tr><td><strong>D</strong></td><td>60–90 km</td><td>Solo de día; desaparece al anochecer</td><td><strong>Absorbe</strong>, no refleja: es la enemiga de las bandas bajas de día. En 160/80/40 m la señal diurna se pierde en ella y solo queda la onda de tierra local. Al ponerse el sol se deshace en minutos y las bandas bajas «se abren».</td></tr>
+<tr><td><strong>E</strong> (regular)</td><td>90–120 km</td><td>De día, máxima al mediodía</td><td>Refleja frecuencias bajas con ángulos altos: útil para saltos cortos y medios en 80/40 m de día y para NVIS en 40 m. Su frecuencia crítica ronda 3–4 MHz al mediodía.</td></tr>
+<tr><td><strong>Esporádica E (Es)</strong></td><td>100–120 km</td><td>Nubes irregulares, sobre todo mayo–agosto</td><td>Capa fina y densísima que aparece sin avisar: refleja 28 y 50 MHz y hasta 144 MHz a 800–2.500 km. En HF alto (10 m) da aperturas europeas fortísimas en verano. Tiene su propia sección en esta página.</td></tr>
+<tr><td><strong>F1</strong></td><td>150–200 km</td><td>De día, sobre todo en verano</td><td>Capa intermedia diurna: puede dar saltos de 1.000–2.000 km en bandas medias y a veces «tapa» a la F2 absorbiendo parte de la señal que sube. En invierno suele fundirse con la F2.</td></tr>
+<tr><td><strong>F2</strong></td><td>250–400 km</td><td>Día y noche; la capa del DX</td><td>La protagonista: su altura permite saltos de hasta ~4.000 km por reflexión y encadenar varios para dar la vuelta al mundo. Su frecuencia crítica (foF2) y la MUF de cada trayecto mandan en 20–10 m.</td></tr>
+<tr><td><strong>F dispersa (spread-F)</strong></td><td>250–400 km</td><td>Noche, latitudes bajas y ecuatoriales</td><td>Irregularidades en la F2 que dispersan la señal: flutter, eco y desvanecimientos rápidos, típicos de la TEP nocturna y de trayectos ecuatoriales en 10/6 m. Señal «sucia» pero a veces la única vía.</td></tr>
+</table></div>
+
+<h3>Cómo utilizar cada capa en la práctica</h3>
+<ul>
+<li><strong>Capa D — evitarla o esperarla:</strong> de día, en 160/80 m no busques DX: trabaja local por onda de tierra o sube a 40/20 m. La apertura de las bandas bajas llega con el atardecer, cuando la D se deshace: ese es el momento de la <strong>línea gris</strong> (ver más abajo). En erupciones solares (SID), la D se ioniza de golpe y apaga toda la HF del lado diurno durante minutos u horas; tras tormentas de protones, la absorción polar (PCA) cierra los trayectos polares en bandas bajas durante días.</li>
+<li><strong>Capa E regular — cobertura regional diurna:</strong> saltos de 300–1.500 km en 80/40 m con antenas de ángulo alto (dipolos bajos). Ideal para contactos peninsulares y europeos cercanos de día, cuando la F2 «salta por encima» y deja zona de silencio.</li>
+<li><strong>Esporádica E — estar atento en verano:</strong> en 10 m, señales europeas fortísimas a 1.000–2.000 km en mayo–agosto, a cualquier hora diurna, delatan Es; la MUF puede subir a 50 MHz y más. Ángulos bajos, antena direccional hacia la nube. Detalle completo en la sección Esporádica E.</li>
+<li><strong>Capa F1 — saltos medios diurnos:</strong> en verano, 20/17 m pueden dar saltos F1 de 1.500–2.000 km al mediodía; si el DX lejano «no llega» pese a buena MUF, a veces la F1 está absorbiendo. No se busca: se reconoce.</li>
+<li><strong>Capa F2 — el DX de verdad:</strong> un salto F2 cubre hasta ~4.000 km con ángulo de salida bajo (5–15°); dos o tres saltos cruzan océanos. De día manda en 20–10 m; de noche la MUF baja y el DX pasa a 40/30/20 m, y en 80/160 m con la D ausente. Antena direccional con buen ángulo bajo y seguir la MUF del trayecto: trabajar cerca de la MUF (la <strong>FOT</strong>, frecuencia óptima, ≈ 85 % de la MUF) da la señal más fuerte y estable; por debajo de la <strong>LUF</strong> manda la absorción y el ruido.</li>
+<li><strong>Spread-F — reconocer la señal:</strong> flutter rápido, distorsión y eco hueco en trayectos que cruzan el ecuador magnético de noche (TEP) o en latitudes bajas; en CW/FT8 se copia mejor que en SSB. No se puede «usar» a voluntad: se aprovecha cuando aparece, en equinoccios al atardecer.</li>
+<li><strong>Otras vías:</strong> <strong>onda de tierra</strong> (160/80 m, decenas a pocos cientos de km, mejor sobre mar); <strong>NVIS</strong> (ángulo casi vertical en 80/40 m para cobertura de 0–500 km sin zona muerta, dipolo bajo); <strong>backscatter</strong> (retrodispersión F2: señales débiles con eco desde la dirección contraria al DX, típica en 10/6 m); <strong>aurora</strong> (reflexión en cortinas aurorales en tormentas geomagnéticas: señal rasposa, mejor en CW, hacia el norte en bandas altas); <strong>conducto F / salto cordal (chordal hop)</strong> (la onda queda guiada dentro de la F2 sin tocar tierra entre saltos: DX muy lejano con señal sorprendentemente fuerte y poco desvanecimiento, una de las vías del paso largo).</li>
+</ul>
+
+<h3>Paso corto y paso largo: cómo utilizarlos</h3>
+<p>Entre dos puntos de la Tierra hay dos caminos por círculo máximo: el <strong>paso corto</strong> (short path, el arco menor, la dirección «normal» de la antena) y el <strong>paso largo</strong> (long path, el arco mayor, apuntando justo al contrario, 180° opuestos). El paso largo recorre más kilómetros pero a veces atraviesa ionosfera diurna favorable mientras el corto cruza la noche, el polo o una zona auroral absorbente.</p>
+<ul>
+<li><strong>Paso corto:</strong> la vía habitual. Azimut directo al corresponsal; funciona cuando todo el trayecto tiene MUF suficiente en la banda elegida. Desde IN52MO: Norteamérica al oeste/noroeste, Asia al noreste, Oceanía al noreste/eeste… en el papel; en la práctica el trayecto a Oceanía por paso corto cruza Asia y suele ser difícil en bandas altas.</li>
+<li><strong>Paso largo:</strong> la vía de los cazadores de DX en <strong>10, 12, 15, 17 y 20 m</strong>. Claves: gran parte del trayecto debe estar en luz diurna o en línea gris, con MUF alta; por eso funciona mejor <strong>al amanecer y al atardecer locales</strong> y en <strong>equinoccios</strong> y años de actividad solar alta. La señal llega con un retardo apreciable (eco si se oye también el corto) y a menudo con desvanecimiento lento.</li>
+<li><strong>Ejemplos desde IN52MO (azimuts orientativos):</strong> Japón está a unos 10.700 km por paso corto a ~25° (noreste), pero su paso largo (~205°, suroeste, sobre el Atlántico y Sudamérica) abre en 15/12/10 m al atardecer en buenos años. Sídney está casi en las antípodas: ~18.000 km por paso corto a ~67° y ~22.000 km por paso largo a ~247° (oeste-suroeste); el paso largo a Oceanía al amanecer, apuntando al Atlántico, es un clásico europeo en 20/17/15 m. Nueva Zelanda, ~19.300 km a ~333° por el corto y ~20.800 km a ~153° por el largo: ambos son «largos» y manda la ionosfera de cada momento.</li>
+<li><strong>Cómo trabajarlo:</strong> gira la Yagi 180° respecto al paso corto, escucha primero (balizas NCDXF y clúster delatan la apertura), llama CQ indicando «long path» si buscas respuesta por esa vía, y ten paciencia: las aperturas de paso largo duran de minutos a un par de horas alrededor del amanecer/atardecer.</li>
+<li><strong>Línea gris (greyline):</strong> la franja del terminador amanecer/atardecer, donde la D aún no existe (o ya se deshizo) pero la F2 sigue ionizada: absorción mínima y MUF útil. Es la hora mágica de 160/80/40 m para DX intercontinental y refuerza muchos pasos largos. Planifica sesiones al amanecer y atardecer locales y de la zona buscada.</li>
+</ul>
+
+<h3>Banda a banda, de 160 a 10 metros</h3>
+<div class="scroll"><table>
+<tr><th>Banda</th><th>Carácter</th><th>Día / noche</th><th>DX típico desde Galicia</th></tr>
+<tr><td>160 m</td><td>La banda de la noche y el invierno; mucho ruido atmosférico en verano</td><td>Solo noche; de día, onda de tierra local</td><td> Europa y, en línea gris invernal, Norteamérica y Asia</td></tr>
+<tr><td>80 m</td><td>Regional de día, DX de noche</td><td>NVIS/E de día; F2 de noche</td><td>Europa de noche; intercontinental en invierno al amanecer</td></tr>
+<tr><td>60 m</td><td>Puente entre 80 y 40, NVIS y DX moderado</td><td>Día regional, noche DX</td><td>Europa y Atlántico</td></tr>
+<tr><td>40 m</td><td>La banda que casi siempre está abierta a algún sitio</td><td>Día: Europa; noche: mundial</td><td>DX mundial nocturno todo el año</td></tr>
+<tr><td>30 m</td><td>Solo CW/digitales, tranquila y fiable</td><td>Día y noche, muy estable</td><td>DX mundial con poca potencia</td></tr>
+<tr><td>20 m</td><td>La banda reina del DX</td><td>Día mundial; noche según ciclo solar</td><td>Todos los continentes; paso largo a Oceanía</td></tr>
+<tr><td>17 m</td><td>Como 20 m pero más tranquila; gran paso largo</td><td>Día y atardecer</td><td>DX mundial, excelente long path</td></tr>
+<tr><td>15 m</td><td>DX diurno en años buenos; Es en verano</td><td>Día; cierra al anochecer</td><td>Asia, América, Oceanía por paso largo</td></tr>
+<tr><td>12 m</td><td>La primera que abre y la última que cierra de las altas</td><td>Día</td><td>DX diurno con poca competencia</td></tr>
+<tr><td>10 m</td><td>La banda de los extremos: muerta o mundial</td><td>Día; Es estival aunque el ciclo esté bajo</td><td>DX mundial en máximos solares; Europa por Es en verano</td></tr>
+</table></div>
+
+<h3>El año según las fechas: calendario estacional</h3>
+<div class="scroll"><table>
+<tr><th>Época</th><th>De día desde Galicia</th><th>De noche</th><th>Notas</th></tr>
+<tr><td>Equinoccios (mar–abr, sep–oct)</td><td>20–10 m abiertos a casi todo el mundo</td><td>40/30/20 m DX; 80 m mejora</td><td>La mejor época DX del año: ambos hemisferios iluminados por igual, paso largo y TEP en su punto</td></tr>
+<tr><td>Verano (may–ago)</td><td>Bandas altas largas y Es en 10 m (y 6 m); 20 m hasta tarde</td><td>Noches cortas: 40/30 m; 160/80 m ruidosas por tormentas</td><td>Temporada Es; la F2 nocturna se mantiene y 20 m puede no cerrar</td></tr>
+<tr><td>Solsticio de invierno (nov–feb)</td><td>Días cortos: 20/17/15 m en ventana diurna breve</td><td>160/80/40 m en su mejor momento, ruido bajo</td><td>La temporada de las bandas bajas y la línea gris; hemisferio sur en verano ayuda a trayectos australes</td></tr>
+<tr><td>Todo el año</td><td>Seguir la MUF: subir de banda por la mañana, bajar al atardecer</td><td>Amanecer/atardecer: línea gris</td><td>El ciclo solar de 11 años manda en las bandas altas: en máximo, 10 m mundial a diario; en mínimo, refugio en 40–20 m y Es estival</td></tr>
+</table></div>
+<p>Índices que hay que mirar: <strong>flujo solar (SFI)</strong> y manchas —cuanto más altos, más MUF y mejores bandas altas—; índices <strong>K/A</strong> —cuanto más bajos, más tranquila la ionosfera y mejores los trayectos polares y las bandas bajas—; y las alertas de tormentas geomagnéticas, que degradan primero los trayectos que cruzan cerca de los polos.</p>
+
+<h3>Planificar y comprobar en vivo</h3>
+<ul>
+<li><a href="https://voacap.com/hf/" target="_blank" rel="noopener">VOACAP Online</a> — predicciones punto a punto y mapas de cobertura por banda y hora, con motor VOACAP e ITURHFProp (Rec. ITU-R P.533) integrados.</li>
+<li><a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a> — flujo solar, índices K/A, tormentas y alertas de apagones de radio (SID) en tiempo real.</li>
+<li><a href="https://ncdxf.org/beacon/index.html" target="_blank" rel="noopener">Balizas NCDXF/IARU</a> — 18 balizas mundiales en 14.100, 18.110, 21.150, 24.930 y 28.200 MHz, ciclo de 3 minutos: escucharlas dice qué trayectos están abiertos, incluido el paso largo.</li>
+<li><a href="https://www.dxmaps.com" target="_blank" rel="noopener">DXMaps</a> — actividad real por banda en vivo, complemento perfecto de la predicción.</li>
+</ul>
+<p>Consejo práctico: predice con VOACAP el mes y la hora, confirma con balizas y DXMaps, y recuerda que la predicción es estadística: la ionosfera de hoy manda.</p>
+
+<h3>HF en la estación EB-1-F</h3>
+<p>La remodelación cubre toda la HF: Yagis LZA 10-3 y Cushcraft A3S (10/15/20 m) en dos torres para trabajar direcciones distintas sin girar tanto, Yagi bibanda 12/17 m, monobanda de 10 m de 5 elementos, dipolo rígido Prosistel RD40 y vertical de 40 m, delta loop de 80 m y L invertida de 160 m. Con esa panoplia, paso corto y paso largo, línea gris y bandas bajas invernales quedan al alcance cuando la estación vuelva al aire; el indicativo EB-1-F aún está sin estrenar, así que de momento esta sección es el cuaderno de ruta.</p>
 </section>
 
 <section id="logbook"><h2>LIBROS DE GUARDIA</h2>
