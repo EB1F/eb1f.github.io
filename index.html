@@ -40,15 +40,73 @@ footer{text-align:center;color:#cfd8e6;padding:10px}.scroll{overflow-x:auto}
 <img class="photo" src="assets/eb1f-alex-torres-yagi-meteoros.jpg" alt="EB1F – Alex · Torres con antenas Yagi · Towers with Yagi antennas">
 <footer>EB1F – Alex · IN52MO · 73 &amp; Good DX!</footer>
 </div>
-<!-- Duga-3: sonido de fondo generado con WebAudio, sin archivos externos -->
-<button id="dugaBtn" type="button" aria-pressed="false" title="Sonido de fondo tipo radar Duga-3 (pájaro carpintero)" style="position:fixed;right:14px;bottom:14px;z-index:9999;background:rgba(6,24,54,.92);color:#ffb347;border:1px solid #ff8c1a;border-radius:999px;padding:8px 14px;font:600 14px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)">▶ Duga-3</button>
+<!-- Sonidos de fondo generados con WebAudio, sin archivos externos -->
+<div id="eb1fSoundPanel" role="group" aria-label="Sonidos de fondo / Background sounds" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100vw - 28px)">
+  <button id="dugaBtn" type="button" aria-pressed="false" title="Sonido de fondo tipo radar Duga-3 (pájaro carpintero) / Duga-3 radar background sound (Russian Woodpecker)" style="background:rgba(6,24,54,.92);color:#ffb347;border:1px solid #ff8c1a;border-radius:999px;padding:7px 11px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)">▶ Duga-3</button>
+  <button id="sputnikBtn" type="button" aria-pressed="false" title="Pitidos tipo baliza Sputnik / Sputnik beacon beeps" style="background:rgba(6,24,54,.92);color:#ffb347;border:1px solid #ff8c1a;border-radius:999px;padding:7px 11px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)">▶ Sputnik</button>
+  <button id="noiseBtn" type="button" aria-pressed="false" title="Ruido estático suave de banda y QRN / Soft band static and QRN" style="background:rgba(6,24,54,.92);color:#ffb347;border:1px solid #ff8c1a;border-radius:999px;padding:7px 11px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)">▶ Ruido / Noise</button>
+</div>
 <script>
 (function(){
-  var btn=document.getElementById('dugaBtn'),ctx=null,master=null,timer=null,playing=false,count=0;
-  function pulse(){
-    if(!ctx||!playing)return;
-    count++;
-    if(count%48>=40)return; // breve pausa entre ráfagas
+  var panel=document.getElementById('eb1fSoundPanel');
+  var buttons={
+    duga:document.getElementById('dugaBtn'),
+    sputnik:document.getElementById('sputnikBtn'),
+    noise:document.getElementById('noiseBtn')
+  };
+  var labels={duga:'Duga-3',sputnik:'Sputnik',noise:'Ruido / Noise'};
+  var active={duga:false,sputnik:false,noise:false};
+  var timers={duga:null,sputnik:null,crackle:null};
+  var ctx=null,master=null,dugaCount=0,noiseNodes=null;
+
+  function ensureContext(){
+    if(!ctx){
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return false;
+      ctx=new AC();
+      master=ctx.createGain();
+      master.gain.value=0.06;
+      if(ctx.createDynamicsCompressor){
+        var comp=ctx.createDynamicsCompressor();
+        comp.threshold.value=-24;comp.knee.value=18;comp.ratio.value=4;
+        comp.attack.value=0.003;comp.release.value=0.25;
+        master.connect(comp);comp.connect(ctx.destination);
+      }else{
+        master.connect(ctx.destination);
+      }
+    }
+    if(ctx.state==='suspended')ctx.resume();
+    return true;
+  }
+
+  function savePrefs(){
+    try{
+      localStorage.setItem('eb1f-sounds-v1',JSON.stringify(active));
+      localStorage.setItem('eb1f-duga',active.duga?'1':'0');
+    }catch(e){}
+  }
+  function loadPrefs(){
+    var prefs={duga:false,sputnik:false,noise:false};
+    try{
+      var saved=localStorage.getItem('eb1f-sounds-v1');
+      if(saved){
+        var parsed=JSON.parse(saved);
+        prefs.duga=!!parsed.duga;prefs.sputnik=!!parsed.sputnik;prefs.noise=!!parsed.noise;
+      }else if(localStorage.getItem('eb1f-duga')==='1'){
+        prefs.duga=true;
+      }
+    }catch(e){}
+    return prefs;
+  }
+  function paint(name){
+    buttons[name].textContent=(active[name]?'⏸ ':'▶ ')+labels[name];
+    buttons[name].setAttribute('aria-pressed',active[name]?'true':'false');
+  }
+
+  function dugaPulse(){
+    if(!ctx||!active.duga)return;
+    dugaCount++;
+    if(dugaCount%48>=40)return; // breve pausa entre ráfagas
     var t=ctx.currentTime,dur=0.028;
     var len=Math.max(1,Math.floor(ctx.sampleRate*dur));
     var buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
@@ -62,29 +120,124 @@ footer{text-align:center;color:#cfd8e6;padding:10px}.scroll{overflow-x:auto}
     var og=ctx.createGain();og.gain.setValueAtTime(0.35,t);og.gain.exponentialRampToValueAtTime(0.001,t+dur);
     osc.connect(og);og.connect(master);osc.start(t);osc.stop(t+dur+0.01);
   }
-  function start(){
-    if(playing)return;
-    if(!ctx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();
-      master=ctx.createGain();master.gain.value=0.055;master.connect(ctx.destination);}
-    if(ctx.state==='suspended')ctx.resume();
-    playing=true;count=0;pulse();timer=setInterval(pulse,100); // ~10 pulsaciones por segundo
-    btn.textContent='⏸ Duga-3';btn.setAttribute('aria-pressed','true');
-    try{localStorage.setItem('eb1f-duga','1');}catch(e){}
+
+  function sputnikBeep(start,frequency){
+    var osc=ctx.createOscillator(),g=ctx.createGain(),bp=ctx.createBiquadFilter();
+    osc.type='sine';osc.frequency.value=frequency;
+    bp.type='bandpass';bp.frequency.value=frequency;bp.Q.value=5;
+    g.gain.setValueAtTime(0.0001,start);
+    g.gain.exponentialRampToValueAtTime(0.34,start+0.018);
+    g.gain.setValueAtTime(0.34,start+0.15);
+    g.gain.exponentialRampToValueAtTime(0.0001,start+0.2);
+    osc.connect(bp);bp.connect(g);g.connect(master);
+    osc.start(start);osc.stop(start+0.22);
   }
-  function stop(){
-    playing=false;if(timer)clearInterval(timer);timer=null;
-    btn.textContent='▶ Duga-3';btn.setAttribute('aria-pressed','false');
-    try{localStorage.setItem('eb1f-duga','0');}catch(e){}
+  function sputnikPair(){
+    if(!ctx||!active.sputnik)return;
+    var t=ctx.currentTime+0.02;
+    sputnikBeep(t,920);
+    sputnikBeep(t+0.31,920); // «bip-bip» periódico tipo baliza
   }
-  btn.addEventListener('click',function(){playing?stop():start();});
-  // Los navegadores bloquean el autoplay con sonido: si el visitante lo activó antes,
-  // arranca en su primer clic o toque en la página.
-  try{
-    if(localStorage.getItem('eb1f-duga')==='1'){
-      var kick=function(e){if(e.target!==btn)start();document.removeEventListener('pointerdown',kick);};
-      document.addEventListener('pointerdown',kick);
+
+  function makeNoiseBuffer(){
+    var seconds=4,len=ctx.sampleRate*seconds;
+    var buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+    var last=0;
+    for(var i=0;i<len;i++){
+      var white=Math.random()*2-1;
+      last=(last+(0.035*white))/1.035; // suaviza el blanco hacia un fondo más rosado
+      d[i]=last*3.2;
     }
-  }catch(e){}
+    // Fundido en los extremos para que el bucle no haga clic.
+    var fade=Math.floor(ctx.sampleRate*0.08);
+    for(var j=0;j<fade;j++){
+      var k=j/fade;
+      d[j]*=k;d[len-1-j]*=k;
+    }
+    return buf;
+  }
+  function crackle(){
+    if(!ctx||!active.noise)return;
+    var t=ctx.currentTime,dur=0.018+Math.random()*0.035;
+    var len=Math.max(1,Math.floor(ctx.sampleRate*dur));
+    var buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+    for(var i=0;i<len;i++){d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.2);}
+    var src=ctx.createBufferSource();src.buffer=buf;
+    var hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=1300;
+    var g=ctx.createGain();g.gain.value=0.12+Math.random()*0.16;
+    src.connect(hp);hp.connect(g);g.connect(master);src.start(t);
+    timers.crackle=setTimeout(crackle,450+Math.random()*2400); // QRN ocasional y suave
+  }
+  function startNoise(){
+    var src=ctx.createBufferSource();src.buffer=makeNoiseBuffer();src.loop=true;
+    var bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=950;bp.Q.value=0.42;
+    var lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;
+    var g=ctx.createGain();g.gain.setValueAtTime(0.0001,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.22,ctx.currentTime+0.7);
+    var lfo=ctx.createOscillator(),lfoGain=ctx.createGain();
+    lfo.type='sine';lfo.frequency.value=0.07;lfoGain.gain.value=0.045;
+    lfo.connect(lfoGain);lfoGain.connect(g.gain);
+    src.connect(bp);bp.connect(lp);lp.connect(g);g.connect(master);
+    src.start();lfo.start();
+    noiseNodes={src:src,gain:g,lfo:lfo};
+    timers.crackle=setTimeout(crackle,700+Math.random()*1200);
+  }
+  function stopNoise(){
+    if(timers.crackle)clearTimeout(timers.crackle);
+    timers.crackle=null;
+    if(!noiseNodes)return;
+    var nodes=noiseNodes,t=ctx.currentTime;
+    noiseNodes=null;
+    try{
+      nodes.gain.gain.cancelScheduledValues(t);
+      nodes.gain.gain.setValueAtTime(Math.max(nodes.gain.gain.value,0.0001),t);
+      nodes.gain.gain.exponentialRampToValueAtTime(0.0001,t+0.25);
+      nodes.src.stop(t+0.3);nodes.lfo.stop(t+0.3);
+    }catch(e){}
+  }
+
+  function start(name,remember){
+    if(active[name])return;
+    if(!ensureContext())return;
+    active[name]=true;
+    if(name==='duga'){
+      dugaCount=0;dugaPulse();timers.duga=setInterval(dugaPulse,100); // ~10 pulsaciones por segundo
+    }else if(name==='sputnik'){
+      sputnikPair();timers.sputnik=setInterval(sputnikPair,1500);
+    }else if(name==='noise'){
+      startNoise();
+    }
+    paint(name);
+    if(remember!==false)savePrefs();
+  }
+  function stop(name,remember){
+    if(!active[name])return;
+    active[name]=false;
+    if(name==='duga'&&timers.duga){clearInterval(timers.duga);timers.duga=null;}
+    if(name==='sputnik'&&timers.sputnik){clearInterval(timers.sputnik);timers.sputnik=null;}
+    if(name==='noise')stopNoise();
+    paint(name);
+    if(remember!==false)savePrefs();
+  }
+
+  Object.keys(buttons).forEach(function(name){
+    buttons[name].addEventListener('click',function(){
+      active[name]?stop(name):start(name);
+    });
+    paint(name);
+  });
+
+  // Los navegadores bloquean el autoplay con sonido: si el visitante dejó
+  // sonidos activados, arrancan en su primer clic o toque fuera del panel.
+  var prefs=loadPrefs();
+  if(prefs.duga||prefs.sputnik||prefs.noise){
+    var kick=function(e){
+      if(panel.contains(e.target))return;
+      document.removeEventListener('pointerdown',kick);
+      Object.keys(prefs).forEach(function(name){if(prefs[name])start(name,false);});
+    };
+    document.addEventListener('pointerdown',kick);
+  }
 })();
 </script>
 </body></html>
