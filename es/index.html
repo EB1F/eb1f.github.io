@@ -34,7 +34,7 @@ section[id]{scroll-margin-top:120px}
 </style>
 </head>
 <body>
-<nav><a href="#informe">Informe técnico</a><a href="#solar">Propagación solar</a><a href="#meteor-scatter">Meteor Scatter</a><a href="#tropo">Tropo marino</a><a href="#sporadic-e">Esporádica E</a><a href="#tep">TEP</a><a href="#hf">HF</a><a href="#concursos">Concursos</a><a href="#expediciones">Expediciones</a><a href="#sobre-mi">Sobre mí</a><a href="#logbook">Libros de guardia</a><a href="#qsl">QSL</a><a href="#enlaces">Enlaces</a><a href="../en/">English</a></nav>
+<nav><a href="#informe">Informe técnico</a><a href="#solar">Propagación solar</a><a href="#meteor-scatter">Meteor Scatter</a><a href="#tropo">Tropo marino</a><a href="#sporadic-e">Esporádica E</a><a href="#tep">TEP</a><a href="#hf">HF</a><a href="#concursos">Concursos</a><a href="#expediciones">Expediciones</a><a href="#satelites">Satélites/EME</a><a href="#diplomas">Diplomas</a><a href="#digitales">Digitales</a><a href="#sobre-mi">Sobre mí</a><a href="#logbook">Libros de guardia</a><a href="#qsl">QSL</a><a href="#enlaces">Enlaces</a><a href="../en/">English</a></nav>
 <div class="wrap">
 <header class="hero">
 <h1>EB1F – Alex</h1>
@@ -651,6 +651,141 @@ section[id]{scroll-margin-top:120px}
 <p>Desde Galicia, el Atlántico abierto ayuda hacia América y el sur, y Europa está bien situada para África y gran parte de Asia. Para Oceanía y el Pacífico —Peter I queda en el sector antártico americano, Georgia del Sur en el Atlántico sur— conviene estudiar el <strong>paso corto y el paso largo</strong> según la hora, aprovechar la <strong>línea gris</strong> en bandas bajas y los amaneceres/atardeceres en bandas altas. La receta práctica: sigue el livestream y los spots para detectar cuándo trabaja Europa, elige banda y modo con menos pileup, escucha su patrón de escucha en el split y llama poco y bien. Ética de pileup: no llames si no lo copias, no hagas QRM deliberado, no te anuncies a ti mismo en el clúster y da las gracias con un 73 breve; el siguiente de la cola te lo agradecerá.</p>
 <h3>Expediciones en EB-1-F</h3>
 <p>La estación suma <strong>314 entidades DXCC trabajadas y 310 confirmadas</strong>, así que las grandes citas de 2027 —Peter I y Georgia del Sur a la cabeza— son objetivos naturales cuando la estación vuelva al aire tras la remodelación, con Yagis de HF y de 6 m y líneas de bajas pérdidas. Esta sección se revisará cada año con las expediciones anunciadas de la temporada.</p>
+</section>
+
+<section id="satelites"><h2>SATÉLITES Y REBOTE LUNAR (EME)</h2>
+<p>Los satélites de radioaficionado y el rebote lunar comparten la misma idea: usar el espacio como repetidor. En un satélite hay electrónica activa que recibe en una frecuencia (<em>uplink</em>, subida) y retransmite en otra (<em>downlink</em>, bajada); en EME (<em>Earth-Moon-Earth</em>) la Luna es un reflector pasivo de roca que devuelve una fracción ínfima de la señal. Ambos exigen lo mismo: saber dónde está el objetivo en cada momento, corregir el efecto Doppler y cuidar antenas, polarización y pérdidas en la línea.</p>
+<h3>Satélites LEO: pases de minutos</h3>
+<p>La mayoría de satélites de aficionado vuelan en órbita baja (LEO, unos 400–1.500 km): dan una vuelta a la Tierra en unos 90–110 minutos y desde un QTH se les ve pasar durante 5–15 minutos, con una huella de cobertura de miles de kilómetros. Hay dos familias. Los <strong>FM</strong> son repetidores de un solo canal: una estación cada vez, QSOs breves con indicativo y locator. Los de <strong>transpondedor lineal</strong> retransmiten una porción de espectro (decenas de kHz) donde conviven muchas señales SSB y CW a la vez, normalmente con inversión de banda lateral: se sube en LSB y se baja en USB, o al revés según el satélite.</p>
+<div class="scroll"><table><tr><th>Satélite</th><th>Tipo</th><th>Subida (uplink)</th><th>Bajada (downlink)</th><th>Notas</th></tr>
+<tr><td>SO-50</td><td>FM</td><td>145,850 MHz, tono 67,0 Hz</td><td>436,795 MHz</td><td>Hay que «armarlo» con un tono de 74,4 Hz; temporizador de 10 min.</td></tr>
+<tr><td>AO-91</td><td>FM</td><td>435,250 MHz, tono 67,0 Hz</td><td>145,960 MHz</td><td>Comprobar estado: su batería sufre en eclipse.</td></tr>
+<tr><td>ISS (repetidor)</td><td>FM</td><td>145,990 MHz, tono 67,0 Hz</td><td>437,800 MHz</td><td>Se apaga en paseos espaciales y acoplamientos; APRS en 145,825 MHz.</td></tr>
+<tr><td>RS-44</td><td>Lineal V/u inversor</td><td>145,935–145,995 MHz LSB</td><td>435,610–435,670 MHz USB</td><td>Órbita alta: pases largos; baliza CW en 435,605 MHz.</td></tr>
+<tr><td>AO-73 (FUNcube-1)</td><td>Lineal U/v inversor</td><td>435,130–435,150 MHz LSB</td><td>145,950–145,970 MHz USB</td><td>Transpondedor activo en eclipse; telemetría en 145,935 MHz.</td></tr>
+<tr><td>FO-29</td><td>Lineal V/u inversor</td><td>145,900–146,000 MHz LSB</td><td>435,800–435,900 MHz USB</td><td>Se activa por horario según su batería; baliza en 435,795 MHz.</td></tr>
+<tr><td>QO-100 (Es'hail-2)</td><td>Lineal S/x geoestacionario</td><td>2.400,000–2.400,500 MHz USB</td><td>10.489,500–10.490,000 MHz USB</td><td>Fijo a 25,9° E: sin pases ni Doppler; cobertura Europa–África–Asia.</td></tr>
+</table></div>
+<p>El estado y las frecuencias cambian con los años: antes de transmitir, confirma en la lista viva de AMSAT qué satélites están operativos y con qué frecuencias y tonos.</p>
+<h3>QO-100: el satélite que nunca se mueve</h3>
+<p>QO-100 es el primer transpondedor de aficionado en órbita geoestacionaria: está siempre en el mismo punto del cielo, visible desde España las 24 horas, y cubre de Brasil a Tailandia pasando por Europa y África. No hay pases que esperar ni Doppler que corregir; a cambio exige equipo de microondas: subida en 2,4 GHz y bajada en 10,489 GHz con una parabólica de 60–90 cm y un LNB estable. Su transpondedor estrecho (500 kHz) aloja SSB, CW y digitales; la regla de oro de AMSAT-DL es no superar nunca el nivel de las balizas en la bajada. En España el uso de 2,4 GHz está regulado por resolución específica: comprueba las condiciones vigentes antes de transmitir.</p>
+<h3>Doppler, seguimiento, antenas y polarización</h3>
+<ul>
+<li><strong>Efecto Doppler:</strong> un LEO se acerca y se aleja a unos 7,5 km/s, así que la frecuencia recibida se desplaza varios kHz en 144 MHz y hasta ±10 kHz en 432 MHz durante el pase: al principio se escucha alta y al final baja. Se corrige con el programa de seguimiento controlando el equipo por CAT, o a mano en pasos de 5 kHz programados en memorias.</li>
+<li><strong>Seguimiento:</strong> predicción de pases con los elementos orbitales (TLE) actualizados: AMSAT, Heavens-Above y N2YO en web; Gpredict, SatPC32 u OscarWatch en el ordenador; Look4Sat o ISS Detector en el móvil. El programa da azimut y elevación minuto a minuto y puede mover rotor y frecuencia automáticamente.</li>
+<li><strong>Antenas:</strong> para FM basta una Yagi bibanda de mano tipo Arrow apuntando al satélite; para lineal, Yagis cruzadas de 144/432 con rotor de azimut y elevación. La polarización de los LEO gira por el movimiento del satélite: la circular (o poder conmutar horizontal/vertical) evita desvanecimientos profundos.</li>
+<li><strong>Procedimiento:</strong> escucha tu propia bajada si el equipo es full-duplex, usa la mínima potencia que te devuelva señal limpia, QSOs cortos en FM (indicativo y locator) y, en lineal, busca un hueco libre, ajusta tu frecuencia hasta oírte en el sitio correcto y no satures el transpondedor: su potencia se reparte entre todos.</li>
+</ul>
+<h3>EME: rebote lunar en 144 y 432 MHz</h3>
+<p>En EME la señal viaja unos 384.400 km hasta la Luna y otros tantos de vuelta, con un retardo de unos 2,5 segundos: puedes oír tu propio eco. La Luna refleja solo una pequeña parte de la energía, así que las pérdidas totales rondan los <strong>252 dB en 144 MHz</strong> y <strong>261–262 dB en 432 MHz</strong>, variando ±1 dB entre perigeo y apogeo. Es el trayecto más débil que trabaja un radioaficionado, y por eso manda la estación completa: ganancia de antena, preamplificador de bajo ruido junto a la antena, línea de bajas pérdidas y potencia, todo sumado en dB.</p>
+<ul>
+<li><strong>Libración:</strong> la Luna «cabecea» ligeramente y su superficie rugosa devuelve reflexiones de puntos distintos que se suman y se cancelan: la señal parpadea (<em>libration fading</em>), despacio en 144 MHz y más rápido en 432 MHz. A eso se suma la <strong>rotación de Faraday</strong> en la ionosfera, que gira la polarización lineal —severa en 144 MHz— y puede hacer desaparecer la señal durante minutos; por eso las estaciones serias usan polarización circular o conmutable.</li>
+<li><strong>Modos:</strong> hoy manda <strong>Q65</strong> (periodos de 60 s, submodos A en 144 MHz y B/C en 432 MHz por la mayor dispersión), heredero de <strong>JT65</strong> (JT65B en 2 m); ambos decodifican muy por debajo del ruido audible. La CW y la SSB quedan para las estaciones más grandes. Frecuencias habituales: 144,115–144,135 MHz en digital (144,120 MHz como referencia) y en torno a 432,065–432,100 MHz en 70 cm, siempre comprobando la actividad del momento.</li>
+<li><strong>Ventanas lunares:</strong> solo se trabaja cuando la Luna está sobre el horizonte en ambos extremos, mejor con elevación suficiente para escapar del ruido terrestre y con la Luna cerca del perigeo y lejos del Sol y del plano galáctico (menos ruido de cielo). Los programas calculan la «degradación» EME de cada día para elegir las mejores fechas; los concursos EME de la ARRL concentran la actividad en otoño.</li>
+<li><strong>Software y coordinación:</strong> WSJT-X para Q65/JT65 (con su ventana de datos astronómicos y modo Echo para oír tu propio rebote) y MSHV también trabaja Q65. Como las señales no se oyen, la actividad se coordina en chats: el logger de HB9Q para 432 MHz y superiores y el de N0UK para 144 MHz, además del chat EME de ON4KST. El chat concierta y anuncia; el QSO se completa solo con lo copiado por radio, igual que en Meteor Scatter.</li>
+</ul>
+<h3>Satélites y EME en EB-1-F</h3>
+<p>La remodelación deja la estación bien situada para intentarlo: Yagi de 14 elementos para 144 MHz a 17 m y Yagi de 23 elementos para 432 MHz a 18,5 m, ambas con Heliax de 7/8", son una base razonable para escuchar EME y trabajar a las estaciones grandes en Q65, y de sobra para los satélites lineales si se añade control de elevación. De momento es un objetivo de la nueva etapa: el indicativo EB-1-F aún está sin estrenar y no hay QSOs vía satélite ni EME que contar.</p>
+<h3>Enlaces verificados</h3>
+<ul>
+<li><a href="https://www.amsat.org/live-linear-satellites-2/" target="_blank" rel="noopener">AMSAT · Live Linear Satellites</a> — frecuencias vivas de los transpondedores lineales y QO-100.</li>
+<li><a href="https://www.amsat.org/software/" target="_blank" rel="noopener">AMSAT · Software</a> — lista curada de programas de seguimiento: Heavens-Above, N2YO, Gpredict, SatPC32, Look4Sat y más.</li>
+<li><a href="https://amsat-dl.org/en/neuer-qo-100-bandplan/" target="_blank" rel="noopener">AMSAT-DL · Plan de banda QO-100</a> — segmentos y normas de uso del transpondedor geoestacionario.</li>
+<li><a href="https://logger.hb9q.ch/" target="_blank" rel="noopener">HB9Q EME Logger</a> — chat de coordinación EME por bandas, imprescindible en 432 MHz y superiores.</li>
+</ul>
+</section>
+
+<section id="diplomas"><h2>DIPLOMAS</h2>
+<p>Los diplomas son el marcador a largo plazo del DX: convierten años de QSOs en objetivos medibles. Cada uno colecciona algo distinto —entidades, estados, zonas, prefijos, islas, cuadrículas o municipios— y todos exigen lo mismo: contactos confirmados. La confirmación moderna es electrónica (LoTW, Club Log) y la clásica, la tarjeta QSL de papel verificada por un comprobador.</p>
+<h3>Los grandes diplomas internacionales</h3>
+<div class="scroll"><table><tr><th>Diploma</th><th>Organiza</th><th>Qué colecciona</th><th>Meta básica</th></tr>
+<tr><td><strong>DXCC</strong></td><td>ARRL</td><td>Entidades DXCC (países y territorios de su lista, 340 en total)</td><td>100 entidades confirmadas; endosos por banda y modo, 5-Band DXCC, Challenge y Honor Roll (330+)</td></tr>
+<tr><td><strong>WAS</strong></td><td>ARRL</td><td>Estados de EE. UU.</td><td>Los 50 estados; por banda, modo y Triple Play (fonía+CW+digital vía LoTW)</td></tr>
+<tr><td><strong>WAZ</strong></td><td>CQ</td><td>Zonas CQ del mundo</td><td>Las 40 zonas; endosos por banda (5-Band WAZ)</td></tr>
+<tr><td><strong>WPX</strong></td><td>CQ</td><td>Prefijos de indicativo</td><td>400 prefijos mixto o 300 en CW, SSB o digital; endosos por banda/modo/continente</td></tr>
+<tr><td><strong>VUCC</strong></td><td>ARRL</td><td>Cuadrículas Maidenhead en 50 MHz y superiores</td><td>100 cuadrículas en 50/144 MHz y satélite; menos en bandas más altas</td></tr>
+<tr><td><strong>IOTA</strong></td><td>IOTA Ltd / RSGB</td><td>Grupos de islas (unas 1.200 referencias)</td><td>100 grupos (IOTA 100) con al menos uno por continente; niveles hasta 1.000+</td></tr>
+<tr><td><strong>WAC</strong></td><td>IARU vía ARRL</td><td>Continentes</td><td>Los 6 continentes, por banda y modo</td></tr>
+</table></div>
+<h3>Diplomas españoles (URE / EA)</h3>
+<p>En España la URE gestiona sus diplomas desde la plataforma <strong>GDURE</strong>. El más popular es el <strong>DME (Diploma Municipios de España)</strong>: contactos con municipios del censo oficial, desde 300 para el diploma básico hasta placas de 8.000, con categorías monobanda, Plus (1.000 referencias en un solo modo) y Máster. Junto a él están el <strong>TPEA</strong> (las 52 provincias EA), el <strong>EADX100</strong>, el diploma de <strong>locators EA</strong> y otros programas de referencias (castillos, ermitas, vértices, faros) que mantienen muy viva la actividad nacional en HF y VHF.</p>
+<h3>Cómo se solicitan: LoTW, Club Log y papel</h3>
+<ul>
+<li><strong>LoTW (Logbook of The World, ARRL):</strong> subes tu log firmado con TQSL; cuando la otra estación sube el suyo, el QSO queda confirmado y puedes aplicar el crédito a DXCC, WAS y VUCC de la ARRL y a WAZ y WPX de CQ. Es la vía principal hoy: rápida y sin correo. Ojo: la ARRL no acepta eQSL ni coincidencias de Club Log para DXCC.</li>
+<li><strong>Club Log:</strong> no da crédito DXCC por sí mismo, pero es la herramienta de gestión: log en línea, búsqueda en logs de expediciones, OQRS para pedir la QSL, lista de entidades más buscadas y coincidencia de QSOs válida para IOTA (que también acepta LoTW).</li>
+<li><strong>QSL de papel:</strong> sigue valiendo para todo, verificada por un comprobador de tarjetas (<em>card checker</em>) o enviada a la organización. Es imprescindible para confirmaciones antiguas y para quien no usa LoTW; pide la tarjeta vía mánager, OQRS o buró, nunca con dinero suelto en sobre directo si puedes evitarlo.</li>
+<li><strong>eQSL.cc:</strong> útil para diplomas propios y algunos de CQ con estatus Authenticity Guaranteed, pero no para los de la ARRL.</li>
+</ul>
+<h3>Estrategia para completarlos</h3>
+<ul>
+<li><strong>Sube todo a LoTW y Club Log</strong> con regularidad, incluidos los indicativos antiguos: las confirmaciones llegan años después y cada una suma en varios diplomas a la vez.</li>
+<li><strong>Piensa en «slots»:</strong> un mismo QSO puede dar entidad nueva, banda nueva, modo nuevo, zona, prefijo, isla y cuadrícula. En expediciones y concursos, repetir en otra banda o modo multiplica el marcador.</li>
+<li><strong>Persigue lo raro cuando sale:</strong> las entidades e islas más buscadas se activan pocas veces por década (ver la sección de Expediciones); el resto se completa con actividad normal y concursos.</li>
+<li><strong>En VHF, colecciona cuadrículas:</strong> cada apertura de Es, tropo o Meteor Scatter y cada concurso de 144 MHz suma locators para el VUCC; anuncia y pide siempre el locator completo.</li>
+<li><strong>Revisa tu marcador</strong> en LoTW y Club Log antes de cada temporada para saber qué te falta y hacia dónde apuntar las antenas.</li>
+</ul>
+<h3>Diplomas en EB-1-F</h3>
+<p>La estación parte de una base seria: <strong>314 entidades DXCC trabajadas y 310 confirmadas</strong>, a las puertas del Honor Roll, con los logs de EB1DJ y EB1F enlazados en Club Log y certificados LoTW activos para ambos indicativos. El objetivo natural de la nueva etapa es cerrar las entidades que faltan con las grandes expediciones y seguir sumando bandas, modos y cuadrículas VHF con la estación remodelada.</p>
+<h3>Enlaces verificados</h3>
+<ul>
+<li><a href="https://www.arrl.org/dxcc" target="_blank" rel="noopener">ARRL · DXCC</a>, <a href="https://www.arrl.org/was" target="_blank" rel="noopener">WAS</a> y <a href="https://www.arrl.org/vucc" target="_blank" rel="noopener">VUCC</a> — reglas y solicitudes oficiales.</li>
+<li><a href="https://lotw.arrl.org/lotw-help/" target="_blank" rel="noopener">LoTW · Ayuda oficial</a> — certificados, TQSL y crédito para DXCC/WAS/VUCC/WAZ/WPX.</li>
+<li><a href="https://www.iota-world.org/" target="_blank" rel="noopener">IOTA · Islands On The Air</a> — referencias, reglas y solicitud en línea.</li>
+<li><a href="https://diplomas.ure.es/opciones/tus-diplomas/" target="_blank" rel="noopener">GDURE · Diplomas URE</a> — DME, TPEA, EADX100 y gestión en línea de diplomas españoles.</li>
+</ul>
+</section>
+
+<section id="digitales"><h2>MODOS DIGITALES</h2>
+<p>Los modos digitales de señal débil han cambiado la radio: decodifican señales muy por debajo del ruido audible, con mensajes estructurados y periodos de transmisión sincronizados con el reloj. Conviven con los clásicos de teclado a teclado —RTTY y PSK— y cada uno tiene su terreno: FT8 para DX diario, FT4 para concursos, Q65 para EME y dispersión, MSK144 para Meteor Scatter (desarrollado en su sección) y RTTY/PSK para conversación y concursos clásicos.</p>
+<h3>Los modos, uno a uno</h3>
+<div class="scroll"><table><tr><th>Modo</th><th>Periodo</th><th>Ancho aprox.</th><th>Uso típico</th></tr>
+<tr><td><strong>FT8</strong></td><td>15 s</td><td>50 Hz</td><td>DX en HF, 6 m y 2 m; el modo digital dominante. Mensajes cortos: indicativo, locator, reporte, 73.</td></tr>
+<tr><td><strong>FT4</strong></td><td>7,5 s</td><td>90 Hz</td><td>Concursos digitales y QSOs rápidos; algo menos sensible que FT8.</td></tr>
+<tr><td><strong>Q65</strong></td><td>15–300 s (60 s en EME)</td><td>Según submodo</td><td>EME, troposcatter, rain scatter e ionoscatter: pensado para señales con desvanecimiento rápido.</td></tr>
+<tr><td><strong>JT65</strong></td><td>60 s</td><td>~178 Hz</td><td>El pionero del rebote lunar; hoy en gran parte sustituido por Q65, aún vivo en 144 MHz.</td></tr>
+<tr><td><strong>MSK144</strong></td><td>15 s en 6 m · 30 s en 2 m</td><td>~2,4 kHz</td><td>Meteor Scatter: ver la sección dedicada, con la guía de MSHV.</td></tr>
+<tr><td><strong>RTTY</strong></td><td>Continuo</td><td>170 Hz de desplazamiento</td><td>Teletipo clásico de concursos y DX; 45,45 baudios, sin corrección de errores.</td></tr>
+<tr><td><strong>PSK31</strong></td><td>Continuo</td><td>31 Hz</td><td>Conversación teclado a teclado con muy poca potencia; hoy minoritario frente a FT8.</td></tr>
+</table></div>
+<h3>Frecuencias habituales (dial USB)</h3>
+<div class="scroll"><table><tr><th>Banda</th><th>FT8</th><th>FT4</th><th>Otros</th></tr>
+<tr><td>160 m</td><td>1,840</td><td>—</td><td>JT65 1,838 · WSPR 1,8366</td></tr>
+<tr><td>80 m</td><td>3,573</td><td>3,575</td><td>PSK31 3,580 · RTTY ~3,590</td></tr>
+<tr><td>40 m</td><td>7,074</td><td>7,0475</td><td>PSK31 7,070 · RTTY ~7,080</td></tr>
+<tr><td>30 m</td><td>10,136</td><td>10,140</td><td>PSK31 10,140</td></tr>
+<tr><td>20 m</td><td>14,074</td><td>14,080</td><td>PSK31 14,070 · RTTY 14,080–14,099</td></tr>
+<tr><td>17 m</td><td>18,100</td><td>18,104</td><td>PSK31 18,100</td></tr>
+<tr><td>15 m</td><td>21,074</td><td>21,140</td><td>PSK31 21,070 · RTTY ~21,080</td></tr>
+<tr><td>12 m</td><td>24,915</td><td>24,919</td><td>PSK31 24,920</td></tr>
+<tr><td>10 m</td><td>28,074</td><td>28,180</td><td>PSK31 28,120 · RTTY ~28,080</td></tr>
+<tr><td>6 m</td><td>50,313 (DX intercontinental 50,323)</td><td>50,318</td><td>Q65 50,275 · MSK144 50,280 en Europa</td></tr>
+<tr><td>2 m</td><td>144,174</td><td>144,170</td><td>Q65/JT65 EME 144,115–144,135 · MSK144 144,360</td></tr>
+<tr><td>70 cm</td><td>432,174</td><td>—</td><td>Q65 EME en torno a 432,065–432,100</td></tr>
+</table></div>
+<p>Todas son frecuencias de dial en USB: tu señal real sale por encima según el tono de audio elegido (dial 14,074 MHz + tono de 1.500 Hz = 14,0755 MHz en el aire). Son convenios de uso, no canales asignados: respeta siempre el plan de banda de tu región.</p>
+<h3>Software</h3>
+<ul>
+<li><strong>WSJT-X</strong> — el programa de referencia de K1JT y equipo: FT8, FT4, Q65, JT65, MSK144, WSPR y modo Echo para EME. Gratuito, Windows/Linux/macOS.</li>
+<li><strong>MSHV</strong> — el programa que usa esta estación para Meteor Scatter (MSK144) y también FT8/FT4, JT65 y Q65, con interfaz orientada a VHF y multi-stream para expediciones.</li>
+<li><strong>JTDX</strong> — derivado de WSJT-X con decodificador optimizado para bandas HF saturadas de FT8.</li>
+<li><strong>MMTTY</strong> — el clásico de RTTY por tarjeta de sonido, solo o integrado en programas de concursos; para PSK y otros modos de teclado, fldigi y similares.</li>
+</ul>
+<h3>Procedimiento y ética</h3>
+<ul>
+<li><strong>Reloj sincronizado:</strong> los modos por periodos exigen la hora del ordenador exacta a menos de un segundo (NTP o GPS); sin eso no decodificas ni te decodifican.</li>
+<li><strong>Secuencia FT8/FT4:</strong> CQ con locator → respuesta con locator → reporte → R+reporte → RR73 → 73. El programa automatiza los pasos, pero el operador decide: elige un tono libre en la cascada, no transmitas sobre otra estación y usa la potencia necesaria, no la máxima por defecto.</li>
+<li><strong>Fox/Hound:</strong> en expediciones, la estación rara es el «zorro» (Fox) y responde a varias a la vez; tú configuras tu programa como Hound, llamas por encima de 1.000 Hz de audio y el programa te mueve solo cuando te responde. Nunca llames en la frecuencia del zorro.</li>
+<li><strong>Audio limpio:</strong> sin compresor ni ecualizador de voz, nivel de ALC mínimo y ancho de filtro amplio; una señal sucia ocupa el hueco de varias estaciones.</li>
+<li><strong>Ética:</strong> nada de completar por chat, clúster o redes lo que no se ha copiado por radio; no llames a una estación que no decodificas; y en VHF, respeta los periodos y frecuencias de cada modo (15 s en 6 m y 30 s en 2 m para MSK144).</li>
+</ul>
+<h3>Modos digitales en EB-1-F</h3>
+<p>La estación remodelada, con Yagis de HF, 6 m, 144 y 432 MHz y líneas de bajas pérdidas, está pensada para sacar partido a estos modos en todas las bandas: FT8/FT4 para DX y concursos, MSK144 con MSHV para Meteor Scatter —su modo de propagación preferido— y Q65 como puerta de entrada al EME. Sin QSOs que contar todavía con el nuevo indicativo: la sección es la hoja de ruta para cuando vuelva al aire.</p>
+<h3>Enlaces verificados</h3>
+<ul>
+<li><a href="https://wsjt.sourceforge.io/wsjtx.html" target="_blank" rel="noopener">WSJT-X · Página oficial</a> — descarga y documentación de FT8, FT4, Q65, JT65 y MSK144.</li>
+<li><a href="http://lz2hv.org/mshv" target="_blank" rel="noopener">MSHV · LZ2HV</a> — descarga oficial del programa usado en esta estación para Meteor Scatter.</li>
+<li><a href="https://hamsoft.ca/pages/mmtty.php" target="_blank" rel="noopener">MMTTY · MM Hamsoft</a> — RTTY clásico por tarjeta de sonido.</li>
+</ul>
 </section>
 
 <section id="logbook"><h2>LIBROS DE GUARDIA</h2>
