@@ -18,7 +18,7 @@ body.root{background-image:url('assets/eb1f-alex-torres-yagi.jpg')}
 h1{margin:0;font-size:clamp(2.4rem,8vw,4.6rem);letter-spacing:.08em;color:#ffb347;text-shadow:0 0 18px rgba(255,140,26,.8)}
 .sub{font-size:1.15rem;margin:.4em 0}.badges span{display:inline-block;background:#12325e;border:1px solid #ff8c1a;border-radius:999px;padding:5px 14px;margin:4px;font-weight:bold}
 nav{position:sticky;top:0;background:rgba(6,18,38,.94);border-bottom:2px solid #ff8c1a;padding:10px;z-index:5;text-align:center}
-nav a{color:#ffb347;text-decoration:none;font-weight:bold;margin:0 10px;white-space:nowrap}nav a:hover{text-decoration:underline}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px}nav a{color:#ffb347;text-decoration:none;font-weight:bold;white-space:normal;text-align:center}nav a:hover{text-decoration:underline}
 section{background:rgba(8,24,48,.90);border:1px solid #2b5ea7;border-top:4px solid #ff8c1a;border-radius:14px;padding:22px 20px;margin:22px 0;text-align:left;line-height:1.55}
 section h2{color:#ffb347;text-align:center;margin-top:0;letter-spacing:.05em}
 section h3{color:#ffd9a0;border-left:5px solid #ff8c1a;padding-left:10px}
@@ -33,7 +33,7 @@ footer{text-align:center;color:#cfd8e6;padding:10px}.scroll{overflow-x:auto}
 </style>
 </head>
 <body>
-<nav><a href="#informe">Technical Report</a><a href="#solar">Solar Propagation</a><a href="#sobre-mi">About Me</a><a href="#logbook">Logbook</a><a href="#qsl">QSL</a><a href="#enlaces">Links</a><a href="../es/">Español</a></nav>
+<nav><a href="#informe">Technical Report</a><a href="#solar">Solar Propagation</a><a href="#meteor-scatter">Meteor Scatter</a><a href="#sobre-mi">About Me</a><a href="#logbook">Logbook</a><a href="#qsl">QSL</a><a href="#enlaces">Links</a><a href="../es/">Español</a></nav>
 <div class="wrap">
 <header class="hero">
 <h1>EB1F – Alex</h1>
@@ -75,6 +75,70 @@ footer{text-align:center;color:#cfd8e6;padding:10px}.scroll{overflow-x:auto}
 
 <section id="solar"><h2>SOLAR PROPAGATION</h2>
 <p style="text-align:center"><a href="https://www.hamqsl.com/solar.html" target="_blank" rel="noopener"><img class="photo" src="https://www.hamqsl.com/solar101vhf.php" alt="Solar propagation panel" loading="lazy"></a></p>
+</section>
+
+
+<section id="meteor-scatter"><h2>METEOR SCATTER</h2>
+<p><strong>Meteor scatter</strong> is a VHF propagation mode that uses the ionised trails left by meteoroids as they burn up in the upper atmosphere, at roughly 80 to 120 km altitude. Each meteoroid, often no bigger than a grain of sand and entering at 11 to 72 km/s, ablates and creates a cylindrical column of free electrons. That column reflects and scatters radio signals towards stations far beyond the horizon, typically over <strong>500 to 2,300 km</strong> paths, with no need for the ionosphere to be “open” as on HF.</p>
+<h3>Trails: pings and bursts</h3>
+<ul>
+<li><strong>Underdense trails (“pings”):</strong> the most common. They reflect for a fraction of a second, typically 50 ms to 0.5 s, sounding like a brief ping. They are the raw material of everyday meteor scatter.</li>
+<li><strong>Overdense trails (“bursts” or “burns”):</strong> larger meteors produce very dense columns that can reflect for several seconds, occasionally tens of seconds, sometimes even allowing SSB or CW contacts.</li>
+<li>Reflection is specular: it only works when the trail geometry is right between the two stations, so signals appear and vanish unpredictably. Useful duration falls quickly with frequency: a ping on 144 MHz lasts roughly one eighth as long as on 50 MHz.</li>
+</ul>
+<h3>Useful bands</h3>
+<div class="scroll"><table><tr><th>Band</th><th>Meteor scatter use</th><th>MSK144 calling frequency (Europe / Region 1)</th></tr>
+<tr><td>50 MHz (6 m)</td><td>The most sensitive: longer, more frequent pings. Ideal for starting out and for long paths.</td><td>50.380 MHz (activity also on 50.260 MHz)</td></tr>
+<tr><td>70 MHz (4 m)</td><td>Very good where authorised, behaving between 6 m and 2 m.</td><td>70.230 MHz</td></tr>
+<tr><td>144 MHz (2 m)</td><td>The classic band with most activity in Europe; needs more antenna and power than 6 m.</td><td><strong>144.360 MHz</strong></td></tr>
+<tr><td>432 MHz (70 cm)</td><td>Possible but hard: only very dense trails, mainly in major showers, with large antennas and high power.</td><td>432.360 MHz</td></tr>
+</table></div>
+<p>In the Americas (Region 2) the usual calling frequencies are 50.260 MHz and 144.150 MHz. All on USB, with the audio tone centred on 1,500 Hz in WSJT-X.</p>
+<h3>Digital modes: MSK144 and FSK441</h3>
+<ul>
+<li><strong>MSK144</strong> is today's standard mode, included in WSJT-X. It sends the complete message (both callsigns plus report or locator) in frames of just 72 ms repeated back to back, with forward error correction: it either decodes in full or not at all. It exploits pings of about 70 ms or longer and can complete a QSO in a few periods.</li>
+<li><strong>FSK441</strong> was the classic mode of the original WSJT, using four tones at 441 baud. It allows partial decodes from very short pings but is less sensitive, and has now largely been replaced by MSK144.</li>
+<li><strong>SSB and CW</strong> contacts are also possible during long bursts in major showers, using the traditional procedure and reports.</li>
+</ul>
+<h3>QSO procedure and reports</h3>
+<p>Operation is clock-synchronised: in Europe, <strong>30-second periods</strong> are used on the calling frequency (one station transmits in the first period, the other in the second; by agreement, stations in western and central Europe usually transmit in the second period when calling CQ). In other regions, and on skeds, 15-second periods are also used. The computer clock must be synchronised via the internet or GPS to within about a second.</p>
+<p>The minimum complete exchange is: both callsigns, a report, and a roger. Traditional meteor scatter reports describe the maximum duration of the reflections received:</p>
+<div class="scroll"><table><tr><th>Report</th><th>Meaning</th></tr>
+<tr><td>26</td><td>Reflections up to 0.5 s (short pings)</td></tr>
+<tr><td>27</td><td>Reflections of 0.5 to 1 s</td></tr>
+<tr><td>28</td><td>Reflections over 1 s (bursts)</td></tr>
+<tr><td>29</td><td>Reflections over 5 s</td></tr>
+</table></div>
+<p>Once a station has received both callsigns and sends its report, it prefixes it with <strong>R</strong> (for example <strong>R26</strong>, <strong>R27</strong> or <strong>R28</strong>). The typical MSK144 sequence is: CQ with locator → reply with locator → report with R → <strong>RRR</strong> → <strong>73</strong>. In strong showers the calling frequency gets crowded: call there, then move a few kHz to complete the QSO. Contacts below about 800 km are usually troposphere or backscatter rather than meteor scatter, and should not be worked as MS on the calling frequency.</p>
+<h3>Antennas, polarisation and power</h3>
+<ul>
+<li><strong>Antenna:</strong> a directional Yagi beamed at the other station (or at the path midpoint). On 144 MHz a Yagi of 9 or more elements with good gain makes the difference; on 50 MHz more modest antennas suffice.</li>
+<li><strong>Polarisation:</strong> European MS activity on 144 MHz is mostly <strong>horizontal</strong>, like the rest of VHF DX. Polarisation can rotate in the trail, but matching the other station is the practical choice.</li>
+<li><strong>Power:</strong> 100 W and a good Yagi already work MSK144 on 6 m and 2 m; more power and gain shorten QSOs and open the long paths, always within licence limits.</li>
+<li><strong>Receive side:</strong> a low-noise preamplifier, low-loss feeder and a receiver that does not overload; hearing weak pings matters as much as transmitting strongly.</li>
+</ul>
+<h3>Major meteor showers</h3>
+<p>On top of everyday sporadic meteors, the annual showers multiply activity. Approximate peak dates (they shift by a few hours from year to year) and indicative zenithal hourly rates (ZHR):</p>
+<div class="scroll"><table><tr><th>Shower</th><th>Approx. peak</th><th>ZHR</th><th>Notes</th></tr>
+<tr><td>Quadrantids</td><td>3–4 January</td><td>80</td><td>Very sharp peak lasting only hours.</td></tr>
+<tr><td>Lyrids</td><td>22 April</td><td>18</td><td>Modest but reliable.</td></tr>
+<tr><td>Perseids</td><td>12–13 August</td><td>100</td><td>The big summer event in the northern hemisphere.</td></tr>
+<tr><td>Orionids</td><td>21 October</td><td>20</td><td>Fast meteors, persistent trains.</td></tr>
+<tr><td>Leonids</td><td>17 November</td><td>15</td><td>Very fast meteors; variable activity.</td></tr>
+<tr><td>Geminids</td><td>13–14 December</td><td>150</td><td>The most intense shower of the year.</td></tr>
+</table></div>
+<h3>Everyday sporadic activity</h3>
+<p>Outside showers, sporadic meteors allow daily contacts, readily on 50 MHz and with patience on 144 MHz. Rates peak in the hours before local dawn (roughly 04:00 to 08:00), when our side of the Earth sweeps head-on into the cosmic dust stream, and are lowest in the evening. There is also a seasonal variation, with more activity in the second half of the year.</p>
+<h3>Practical tips</h3>
+<ul>
+<li>Synchronise your clock and check your frequency: MSK144 needs tuning within about 200 Hz.</li>
+<li>Listen first: the calling frequency teaches the period rhythm and who is active. Announce yourself on the VHF chats (for example MMMonVHF) and arrange skeds for long paths.</li>
+<li>Beam at the other station; for CQ, beam towards the busiest areas at 800–2,000 km range.</li>
+<li>Be patient: a sporadic 144 MHz QSO can take many periods. Do not change period or frequency mid-QSO without warning.</li>
+<li>Safety: always operate within your licence and power/exposure limits; on roofs and towers, safety comes before any meteor shower.</li>
+</ul>
+<h3>Meteor scatter at EB-1-F</h3>
+<p>High-band propagation, especially on 144 MHz, is one of this station's main interests. The rebuild includes a 14-element Yagi for 144 MHz at 17 m fed with low-loss 7/8" Heliax, a 6-element Yagi for 50 MHz and a phased pair of 2 × 7-element VHF Yagis, a set-up intended also for meteor scatter on 6 m and 2 m once the station is back on the air. The EB-1-F callsign has not yet been used on air, so for now this section is the roadmap: frequencies, procedure and calendar ready for the first showers.</p>
 </section>
 
 <section id="logbook"><h2>LOGBOOKS</h2>
