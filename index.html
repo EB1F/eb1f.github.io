@@ -179,7 +179,7 @@ section[id]{scroll-margin-top:24px}
 </div>
 <!-- Sonidos de fondo generados con WebAudio, sin archivos externos -->
 <div id="eb1fSoundPanel" role="group" aria-label="Sonidos de fondo / Background sounds" style="position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));box-sizing:border-box;z-index:2147483000;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100vw - 28px)">
-  <button id="musicBtn" type="button" aria-pressed="false" title="Música synthwave original estilo Miami Vice generada con WebAudio / Original Miami Vice-style synthwave music generated with WebAudio" style="background:rgba(6,24,54,.92);color:#ffb347;border:1px solid #ff8c1a;border-radius:999px;padding:7px 11px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)">▶ Música Miami Vice / Miami Vice Music</button>
+  <button id="musicBtn" type="button" aria-pressed="false" title="Música original generada con WebAudio en el tempo y ambiente del vídeo EB1F / Original WebAudio music in the tempo and mood of the EB1F video" style="background:rgba(6,24,54,.92);color:#ffb347;border:1px solid #ff8c1a;border-radius:999px;padding:7px 11px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)">▶ Música del vídeo EB1F / EB1F Video Music</button>
   <button id="dugaBtn" type="button" aria-pressed="false" title="Sonido de fondo tipo radar Duga-3 (pájaro carpintero) / Duga-3 radar background sound (Russian Woodpecker)" style="background:rgba(6,24,54,.92);color:#ffb347;border:1px solid #ff8c1a;border-radius:999px;padding:7px 11px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)">▶ Duga-3</button>
   <button id="sputnikBtn" type="button" aria-pressed="false" title="Pitidos tipo baliza Sputnik / Sputnik beacon beeps" style="background:rgba(6,24,54,.92);color:#ffb347;border:1px solid #ff8c1a;border-radius:999px;padding:7px 11px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)">▶ Sputnik</button>
   <button id="noiseBtn" type="button" aria-pressed="false" title="Ruido estático suave de banda y QRN / Soft band static and QRN" style="background:rgba(6,24,54,.92);color:#ffb347;border:1px solid #ff8c1a;border-radius:999px;padding:7px 11px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)">▶ Ruido / Noise</button>
@@ -193,7 +193,7 @@ section[id]{scroll-margin-top:24px}
     sputnik:document.getElementById('sputnikBtn'),
     noise:document.getElementById('noiseBtn')
   };
-  var labels={music:'Música Miami Vice / Miami Vice Music',duga:'Duga-3',sputnik:'Sputnik',noise:'Ruido / Noise'};
+  var labels={music:'Música del vídeo EB1F / EB1F Video Music',duga:'Duga-3',sputnik:'Sputnik',noise:'Ruido / Noise'};
   var active={music:false,duga:false,sputnik:false,noise:false};
   var timers={music:null,duga:null,sputnik:null,crackle:null};
   var ctx=null,master=null,dugaCount=0,noiseNodes=null;
@@ -343,10 +343,10 @@ section[id]{scroll-margin-top:24px}
   // tecno. Composición propia, sin copiar ninguna obra protegida.
   var musicNodes=null,musicStepCount=0;
   // Progresión menor de neón: Am – F – Dm – E (raíces MIDI graves).
-  var musicRoots=[33,29,38,40];
-  var musicChords=[[57,60,64],[53,57,60],[50,53,57],[52,56,59]];
+  var musicRoots=[38,34,41,36]; // Dm - Bb - F - C, Re menor detectado en el vídeo
+  var musicChords=[[50,53,57],[46,50,53],[53,57,60],[48,52,55]];
   var musicArp=[0,1,2,1,0,2,1,2,0,1,2,1,2,1,0,1];
-  var musicLead=[69,null,null,72,null,null,76,null,74,null,null,72,null,71,null,null];
+  var musicLead=[74,null,null,77,null,null,81,null,79,null,null,77,null,76,null,null];
   function midiFreq(m){return 440*Math.pow(2,(m-69)/12);}
   function musicNote(note,start,dur,type,vol,cutoff,pan,glideFrom){
     var osc=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
@@ -441,9 +441,9 @@ section[id]{scroll-margin-top:24px}
     }
     // Pad de neón al inicio de cada compás.
     if(pos===0){
-      musicPad(chord[0],t,2.05,-0.3);
-      musicPad(chord[1],t,2.05,0);
-      musicPad(chord[2],t,2.05,0.3);
+      musicPad(chord[0],t,1.68,-0.3);
+      musicPad(chord[1],t,1.68,0);
+      musicPad(chord[2],t,1.68,0.3);
     }
     // Arpegio brillante con eco, paneo alterno.
     var arpNote=chord[musicArp[pos]]+12;
@@ -451,7 +451,7 @@ section[id]{scroll-margin-top:24px}
     // Solista escasa con portamento, tipo sintetizador solista 80s.
     if(!techno&&bar%2===1&&musicLead[pos]){
       var prev=pos>0?musicLead[pos-1]:null;
-      musicNote(musicLead[pos]+(ci===3?-1:0),t,0.55,'sawtooth',0.075,3400,0,prev||undefined);
+      musicNote(musicLead[pos],t,0.45,'sawtooth',0.075,3400,0,prev||undefined);
     }
     if(techno&&(pos===3||pos===7||pos===11||pos===15)){
       musicNote(root+36,t,0.12,'square',0.06,4200,pos%8?0.4:-0.4);
@@ -464,12 +464,12 @@ section[id]{scroll-margin-top:24px}
     g.connect(master);
     // Eco amplio de corchea con puntillo, clave del ambiente.
     var delay=ctx.createDelay(1.5),fb=ctx.createGain(),wet=ctx.createGain(),lp=ctx.createBiquadFilter();
-    delay.delayTime.value=0.381;fb.gain.value=0.46;wet.gain.value=0.36;
+    delay.delayTime.value=0.308; // corchea con puntillo a 146 BPMfb.gain.value=0.46;wet.gain.value=0.36;
     lp.type='lowpass';lp.frequency.value=4600;
     delay.connect(lp);lp.connect(fb);fb.connect(delay);lp.connect(wet);wet.connect(g);
     musicNodes={gain:g,delay:delay};
     musicStepCount=0;musicStep();
-    timers.music=setInterval(musicStep,127); // semicorcheas a ~118 BPM
+    timers.music=setInterval(musicStep,103); // semicorcheas a ~146 BPM, tempo detectado en el vídeo
   }
   function stopMusic(){
     if(timers.music)clearInterval(timers.music);
