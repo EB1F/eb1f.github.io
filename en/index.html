@@ -33,7 +33,7 @@ footer{text-align:center;color:#cfd8e6;padding:10px}.scroll{overflow-x:auto}
 </style>
 </head>
 <body>
-<nav><a href="#informe">Technical Report</a><a href="#solar">Solar Propagation</a><a href="#meteor-scatter">Meteor Scatter</a><a href="#sobre-mi">About Me</a><a href="#logbook">Logbook</a><a href="#qsl">QSL</a><a href="#enlaces">Links</a><a href="../es/">Español</a></nav>
+<nav><a href="#informe">Technical Report</a><a href="#solar">Solar Propagation</a><a href="#meteor-scatter">Meteor Scatter</a><a href="#tropo">Marine Tropo</a><a href="#sporadic-e">Sporadic E</a><a href="#sobre-mi">About Me</a><a href="#logbook">Logbook</a><a href="#qsl">QSL</a><a href="#enlaces">Links</a><a href="../es/">Español</a></nav>
 <div class="wrap">
 <header class="hero">
 <h1>EB1F – Alex</h1>
@@ -210,6 +210,122 @@ footer{text-align:center;color:#cfd8e6;padding:10px}.scroll{overflow-x:auto}
 <li><a href="https://www.imo.net/calendar/" target="_blank" rel="noopener"><strong>IMO – meteor shower calendar</strong></a>: which shower is active now, peak nights, expected rates and Moon phase, from the International Meteor Organization.</li>
 <li><a href="https://www.amsmeteors.org/fireballs/viewer/" target="_blank" rel="noopener"><strong>AMS – fireball viewer</strong></a>: interactive day-by-day map of fireballs reported by eyewitnesses worldwide, with time, brightness and estimated ground path.</li>
 <li><a href="https://fireballs.ndc.nasa.gov/Site/Welcome.html" target="_blank" rel="noopener"><strong>NASA – All Sky Fireball Network</strong></a>: fireballs caught by NASA's all-sky cameras in the USA, with images, movies and data for each night; updated every morning.</li>
+</ul>
+</section>
+
+<section id="tropo"><h2>MARINE TROPOSPHERIC DUCTING</h2>
+<p><strong>Marine tropospheric ducting</strong> is the mode that turns <strong>144 MHz and 432 MHz</strong>, for hours or even days, into something like an HF band with strong, steady signals: stations hundreds or thousands of kilometres away, very often over the sea, arrive at S9 or better, without the flutter typical of other VHF modes. Neither the ionosphere nor the Sun is involved: it is pure weather. The signal is trapped in a low layer of the troposphere —the first few hundred metres, sometimes up to 1–3 km high— and travels guided between that layer and the sea surface, following the Earth's curvature far beyond the normal radio horizon.</p>
+<h3>What a duct is and how it forms over the sea</h3>
+<p>In a normal atmosphere, temperature falls with height and so does the refractive index, bending VHF/UHF waves slightly downwards: that is why the radio horizon is a little beyond the visual one. When a <strong>temperature inversion</strong> appears —a layer where temperature <em>rises</em> with height, usually with a sharp drop in humidity— the refractive index falls so fast that the ray curvature can match or exceed the Earth's. The signal no longer escapes into space: it bounces between the inversion and the ground or sea, or is guided inside the layer, like light in an optical fibre. That is the duct.</p>
+<ul>
+<li><strong>Anticyclonic subsidence:</strong> in a high-pressure system, air slowly descends, is compressed and warms aloft, forming an inversion above a cooler, moister surface layer. This is the classic mechanism behind the great European events of late summer and autumn, with stationary highs over the Atlantic, the British Isles or Scandinavia.</li>
+<li><strong>Warm air over cold sea:</strong> when a warm, dry air mass moves over colder water, the layer in contact with the sea cools and moistens while warm air remains above it: a surface-based inversion, ideal for long sea paths.</li>
+<li><strong>Marine evaporation layer:</strong> just above the sea there is almost always a very humid sheet of air a few tens of metres thick, above which humidity drops quickly. That sheet alone can form a low, persistent duct, especially over warm seas with light winds. It is a “built-in” duct on many coasts, although how well an antenna couples into it depends greatly on antenna height.</li>
+<li><strong>Sea breezes and fronts:</strong> the contrast between hot land and cold sea, and some warm fronts, also create local inversions that open coastal paths for hours.</li>
+</ul>
+<h3>Enhanced tropo, ducting and other mechanisms</h3>
+<div class="scroll"><table><tr><th>Mechanism</th><th>What happens</th><th>Typical distances</th><th>Signal character</th></tr>
+<tr><td>Normal troposcatter</td><td>Scatter from tropospheric turbulence; always present.</td><td>Up to ~500–800 km with good antennas</td><td>Weak, slow fading</td></tr>
+<tr><td>Enhanced tropo / super-refraction</td><td>The inversion bends rays more, but does not yet fully trap the signal.</td><td>~500–1,200 km</td><td>Medium to strong, variable</td></tr>
+<tr><td>Tropospheric duct</td><td>The signal is trapped and guided in the layer, bouncing off the surface.</td><td>1,000–2,500 km; exceptionally &gt;3,000 km over sea</td><td>Strong and very stable, hours or days</td></tr>
+<tr><td>Elevated inversion reflection</td><td>The layer partly acts as a partial mirror.</td><td>Variable, sometimes very long</td><td>Irregular, with shadow zones</td></tr></table></div>
+<p>European tropo records on 144 MHz exceed 3,000 km, almost always on sea paths —for example between the British Isles and the Canaries— because water keeps the inversion uniform over thousands of kilometres, without the terrain and uneven heating of land that break a duct up.</p>
+<h3>Why 432 MHz can beat 144 MHz</h3>
+<p>A duct has a thickness: the thinner it is, the higher the minimum frequency it can guide well. Many marine ducts, especially the evaporation duct, are too thin to trap 144 MHz efficiently, but they do guide 432 MHz and higher bands. That is why, in a serious tropo opening, both bands should always be checked: some days 144 MHz is unremarkable while 432 MHz is booming, and the signal ratio between bands says a lot about the duct's thickness and height. In addition, background noise on 432 MHz is usually lower and a manageable Yagi offers plenty of gain.</p>
+<h3>Antenna height and coupling into the duct</h3>
+<p>For tropo, higher is not always better. If the duct is low —the evaporation duct lives in the first tens of metres— a very high antenna may sit <em>above</em> the layer and couple worse than a lower one, while an elevated anticyclonic inversion duct may couple better from a tall tower or a hill. In practice: a clear horizon towards the sea, an antenna with a good low take-off angle, and comparing heights or antennas if possible. The usual polarisation for tropo DX on SSB/CW is horizontal, as in the rest of European VHF/UHF DX.</p>
+<h3>When it happens: season, hours and warning signs</h3>
+<ul>
+<li><strong>Season:</strong> in Europe the peak is late summer to autumn (August–October), with events also in spring and in winter anticyclones. On subtropical Atlantic paths it can occur almost all year.</li>
+<li><strong>Hours:</strong> over land, the nocturnal radiation inversion usually gives the best moment around sunrise; over the sea, the duct can hold all day and often improves in the afternoon and evening. Major events last several days, with ups and downs.</li>
+<li><strong>Warning signs:</strong> a stationary high, light winds, clear nights with fog or dew, anomalous temperatures aloft, and above all distant beacons appearing where normally there is nothing.</li>
+</ul>
+<h3>Atlantic paths from IN52MO</h3>
+<p>From a Galician coastal QTH such as IN52MO, with the open Atlantic to the west and south-west, the natural tropo paths are sea paths (approximate distances): the Atlantic coast of Portugal and the Gulf of Cádiz (~500–800 km), Madeira (~1,300 km), the Canaries (~1,800–2,000 km) and the Azores (~1,500 km) to the south-west and west; and to the north, the Celtic Sea, Ireland and southern England (~900–1,200 km), then along the French Atlantic coast. These paths need a well-formed, continuous duct over water, but when it opens, signals can be surprisingly strong and stable for hours.</p>
+<h3>How to detect and follow it</h3>
+<ul>
+<li><strong>144/432 MHz beacons:</strong> the beacon segment (144.400–144.490 MHz on 2 m) is the daily thermometer: beacons from Ireland, France or Portugal appearing or rising announce the opening before the cluster does.</li>
+<li><strong>Hepburn forecast:</strong> William Hepburn's tropo-index map, 6 days ahead and updated daily, is the classic reference for planning a session.</li>
+<li><strong>F5LEN forecast:</strong> refractive-index maps computed from weather models, updated several times a day, very useful for Europe and the Atlantic.</li>
+<li><strong>DXMaps and cluster:</strong> real-time spots filtered by band and “Tropo” mode, to see which paths are open and in which direction.</li>
+<li><strong>APRS:</strong> VHF propagation maps based on APRS show live how far 144.800 MHz stations are being heard; anomalous range over the sea betrays the duct. Ship AIS receptions at great distance tell a similar story.</li>
+</ul>
+<h3>Frequencies and modes</h3>
+<div class="scroll"><table><tr><th>Band</th><th>SSB (European centre of activity)</th><th>CW</th><th>Digital</th></tr>
+<tr><td>144 MHz</td><td>144.300 MHz</td><td>144.050 MHz</td><td>FT8 144.174 MHz</td></tr>
+<tr><td>432 MHz</td><td>432.200 MHz</td><td>432.050 MHz</td><td>FT8 432.174 MHz</td></tr></table></div>
+<p>Ducting is worked mainly on SSB and CW, with full conversational QSOs when signals are strong, and FT8 as a sensitive detector of weak or forming openings. It pays to call and listen away from the centre of activity when many stations are on, and to give your locator in every call: in tropo, distance is part of the QSO.</p>
+<h3>Practical tips</h3>
+<ul>
+<li>Check the Hepburn/F5LEN forecast when a stationary high is in place and plan the session for sunrise or afternoon/evening, depending on the path.</li>
+<li>Start by listening to beacons on 144 and 432 MHz; if a distant beacon is strong, turn the antenna slowly for the peak: the duct may have a narrow preferred direction.</li>
+<li>Always check 432 MHz even if 144 MHz looks flat, and vice versa.</li>
+<li>Do not write the opening off after a momentary dip: ducts breathe, improving and fading within minutes, and can last for days.</li>
+<li>Log UTC time, path, locator and levels: a tropo-opening diary helps you recognise the weather pattern that works from your QTH.</li>
+</ul>
+<h3>Marine ducting and the EB-1-F station</h3>
+<p>EB-1-F is in Puebla del Caramiñal (IN52MO), on the Galician Atlantic coast, a natural position for marine ducting. The station remodel includes a 14-element Yagi for 144 MHz at 17 m and a 23-element Yagi for 432 MHz at 18.5 m, both fed with 7/8" Heliax to minimise losses —especially important on 432 MHz— plus the phased VHF pair. It is a set-up designed to exploit both meteor scatter and these Atlantic tropo openings once the station is on the air; the EB-1-F callsign has not yet been used on air.</p>
+<h3>Live tracking and forecasts</h3>
+<ul>
+<li><a href="https://www.dxinfocentre.com/tropo.html" target="_blank" rel="noopener">Hepburn Tropospheric Ducting Forecast</a> — 6-day ducting forecast with tropo index, updated daily.</li>
+<li><a href="https://tropo.f5len.org/WW/" target="_blank" rel="noopener">F5LEN Tropospheric Propagation Forecast</a> — worldwide VHF refractive-index maps, updated several times a day.</li>
+<li><a href="https://www.dxmaps.com" target="_blank" rel="noopener">DXMaps</a> — real-time contacts and spots by band (144/432 MHz) and propagation mode, including Tropo.</li>
+<li><a href="https://vhf.dxview.org/" target="_blank" rel="noopener">VHF Real Time Propagation (APRS)</a> — live map of real 144 MHz range from APRS data.</li>
+</ul>
+</section>
+
+<section id="sporadic-e"><h2>SPORADIC E</h2>
+<p><strong>Sporadic E</strong> (the Es layer) is the great summer surprise of the high bands: a thin, intense layer of ionisation at about <strong>100–120 km</strong> altitude, in the E region of the ionosphere, which suddenly reflects <strong>28 MHz (10 m), 50 MHz (6 m) and, in the most intense events, 144 MHz (2 m)</strong> over distances of 800 to 2,500 km, often with very strong signals. It does not follow the solar cycle like the F2 layer: it appears “sporadically”, in clouds or patches that form, drift and dissolve within minutes or hours. When the Es MUF rises above 50 MHz, the 6 m band —the “magic band”— fills with European stations as if it were HF in a full opening.</p>
+<h3>What the Es layer is and why it forms</h3>
+<p>Meteoroids burning up in the upper atmosphere deposit metallic ions (iron, magnesium, calcium) that persist far longer than ordinary ionisation. <strong>Wind shear</strong> —horizontal winds changing direction or speed with height, linked to atmospheric tides and gravity waves— compresses those ions into very thin sheets, sometimes only 1–2 km thick, with electron density high enough to reflect frequencies far above those of the normal E layer. High-altitude jet streams, especially where they cross mountain ranges, are often associated with Es areas. The result is not a uniform layer but irregular clouds tens to hundreds of kilometres across, drifting slowly.</p>
+<h3>Season and hours</h3>
+<ul>
+<li><strong>Main season:</strong> May to August in the northern hemisphere, peaking in June and July. Events still occur in April and September, increasingly spaced out.</li>
+<li><strong>Secondary season:</strong> a smaller resurgence in December–January, with shorter, weaker openings, mainly on 10 and 6 m.</li>
+<li><strong>Typical hours:</strong> two daily windows, mid-morning (approx. 08:00–12:00 UTC) and late afternoon (approx. 16:00–20:00 UTC), although in peak season it can open at any time, even at night.</li>
+<li>Activity varies greatly from day to day and year to year; there is no reliable days-ahead forecast as with tropo: it is detected in real time.</li>
+</ul>
+<h3>MUF: how it climbs from 10 m to 6 m to 2 m</h3>
+<p>The key is the <strong>maximum usable frequency (MUF)</strong> of the Es cloud for a given path. As the layer forms, the MUF climbs progressively: first 28 MHz opens, then 50 MHz and, only in the densest events, it can pass 70 MHz and reach 144 MHz. That is why 10 m is the sporadic-E “canary”: if 28 MHz fills with European stations at 1,000–2,000 km with strong signals and rapid fading, watch 50 MHz; and if 6 m is booming over short distances with the estimated MUF approaching 100 MHz or more, it is worth listening on 144.300 MHz. A 2 m Es opening is rare —a few days a year in Europe—, brief and much sought after.</p>
+<div class="scroll"><table><tr><th>Band</th><th>Frequency</th><th>Typical Es behaviour</th></tr>
+<tr><td>10 m</td><td>28 MHz</td><td>Opens almost daily in season; 600–2,500 km, strong signals.</td></tr>
+<tr><td>6 m</td><td>50 MHz</td><td>The Es band par excellence; openings from minutes to hours, continent-wide DX.</td></tr>
+<tr><td>2 m</td><td>144 MHz</td><td>Only with exceptional MUF; brief, very intense, localised events.</td></tr></table></div>
+<h3>Distances, double hop and signal character</h3>
+<ul>
+<li><strong>Single hop:</strong> typically 800–2,500 km, with an inner skip zone: nearby stations (under ~600 km) are not heard via Es, even though they sit “under” the cloud.</li>
+<li><strong>Double hop:</strong> two linked Es reflections allow 3,000–5,000 km, for example Europe–North America on 6 m in peak season, usually on FT8 or CW with weak signals.</li>
+<li><strong>Signals:</strong> often very strong, with rapid selective fading, distortion and abrupt changes as the cloud moves; the illuminated area can shift hundreds of kilometres in minutes, “sweeping” across whole countries.</li>
+<li><strong>Blanketing Es:</strong> when the layer is very dense and extensive, it screens the F2 layer and blocks normal HF propagation above it, while giving spectacular VHF openings.</li>
+</ul>
+<h3>How to detect it in real time</h3>
+<ul>
+<li><strong>Beacons:</strong> 28 MHz beacons (NCDXF/IARU network) and 50 MHz beacons announce the opening: strong European beacons on 10 m are the first sign.</li>
+<li><strong>DXMaps:</strong> the live map by band, with its sporadic-E MUF tab, is the reference for seeing where the cloud is and what MUF is estimated.</li>
+<li><strong>PROPquest:</strong> Es probability index (EPI) and ionosonde data (foEs) in near real time, with a season blog.</li>
+<li><strong>Cluster and FT8:</strong> activity on 50.313 MHz (FT8) and cluster spots show the opening as soon as it starts; a receiver monitoring 50.313 or the calling frequency warns you before anyone else.</li>
+</ul>
+<h3>Frequencies and modes</h3>
+<div class="scroll"><table><tr><th>Band</th><th>SSB</th><th>CW</th><th>FT8</th></tr>
+<tr><td>10 m</td><td>28.500 MHz (DX calling)</td><td>28.050 MHz</td><td>28.074 MHz</td></tr>
+<tr><td>6 m</td><td>50.110 MHz (intercontinental) · 50.150 MHz (international)</td><td>50.090 MHz</td><td>50.313 MHz</td></tr>
+<tr><td>2 m</td><td>144.300 MHz</td><td>144.050 MHz</td><td>144.174 MHz</td></tr></table></div>
+<p>Es is worked on SSB, CW and FT8. On 6 m, FT8 concentrates much of the activity and is the best opening detector; SSB remains the mode for conversational QSOs when signals are strong. In a full opening, move off the calling frequency after the first contact and give your full locator: the grid square is the trophy on these bands.</p>
+<h3>Procedure and practical tips</h3>
+<ul>
+<li>In season, keep a receiver monitoring 28.500 / 50.313 MHz or a DXMaps alert set: an opening can last minutes.</li>
+<li>If 10 m opens strongly towards an area, point the antenna that way and check 6 m; the cloud reflecting 28 MHz may be climbing in MUF.</li>
+<li>Call CQ with your locator and listen: on Es, a modest station with a small Yagi works half a continent.</li>
+<li>Do not trust the first dip: Es clouds come and go, and the opening may reopen towards another area minutes later.</li>
+<li>If the estimated MUF passes ~100 MHz, try 144.300 MHz SSB and 144.174 FT8: 2 m events are brief and you have to be there.</li>
+<li>Log UTC time, band, locator and direction: the pattern of openings from your QTH is learned season by season.</li>
+</ul>
+<h3>Sporadic E and the EB-1-F station</h3>
+<p>The EB-1-F station, in IN52MO, covers all three sporadic-E bands: 10 m Yagis (LZA 10-3, A3S and a 5-element monobander), a 6-element Yagi for 6 m at 15.5 m and a 14-element Yagi for 144 MHz at 17 m with 7/8" Heliax. From Galicia, Es clouds over France, the Bay of Biscay or the nearby Atlantic put much of Europe within reach on 6 m, and intense 2 m events are one of the classic goals of an Atlantic VHF station. The EB-1-F callsign has not yet been used on air.</p>
+<h3>Live tracking</h3>
+<ul>
+<li><a href="https://www.dxmaps.com" target="_blank" rel="noopener">DXMaps</a> — live maps by band (28/50/144 MHz) and sporadic-E MUF estimate.</li>
+<li><a href="https://www.propquest.co.uk/map.php" target="_blank" rel="noopener">PROPquest EPI</a> — sporadic-E probability index and near-real-time tracking.</li>
 </ul>
 </section>
 
