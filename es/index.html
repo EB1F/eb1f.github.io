@@ -34,7 +34,7 @@ section[id]{scroll-margin-top:120px}
 </style>
 </head>
 <body>
-<nav><a href="#informe">Informe técnico</a><a href="#solar">Propagación solar</a><a href="#meteor-scatter">Meteor Scatter</a><a href="#tropo">Tropo marino</a><a href="#sporadic-e">Esporádica E</a><a href="#sobre-mi">Sobre mí</a><a href="#logbook">Libros de guardia</a><a href="#qsl">QSL</a><a href="#enlaces">Enlaces</a><a href="../en/">English</a></nav>
+<nav><a href="#informe">Informe técnico</a><a href="#solar">Propagación solar</a><a href="#meteor-scatter">Meteor Scatter</a><a href="#tropo">Tropo marino</a><a href="#sporadic-e">Esporádica E</a><a href="#tep">TEP</a><a href="#sobre-mi">Sobre mí</a><a href="#logbook">Libros de guardia</a><a href="#qsl">QSL</a><a href="#enlaces">Enlaces</a><a href="../en/">English</a></nav>
 <div class="wrap">
 <header class="hero">
 <h1>EB1F – Alex</h1>
@@ -355,6 +355,59 @@ section[id]{scroll-margin-top:120px}
 <ul>
 <li><a href="https://www.dxmaps.com" target="_blank" rel="noopener">DXMaps</a> — mapas en vivo por banda (28/50/144 MHz) y estimación de MUF de esporádica E.</li>
 <li><a href="https://www.propquest.co.uk/map.php" target="_blank" rel="noopener">PROPquest EPI</a> — índice de probabilidad de esporádica E y seguimiento casi en tiempo real.</li>
+</ul>
+</section>
+
+<section id="tep"><h2>PROPAGACIÓN TRANSECUATORIAL (TEP)</h2>
+<p>La <strong>propagación transecuatorial</strong> (TEP, <em>Transequatorial Propagation</em>) es uno de los modos más fascinantes de las bandas altas: permite contactos de <strong>3.000 a 8.000 km</strong> en <strong>28 MHz (10 m)</strong> y <strong>50 MHz (6 m)</strong> —y en eventos excepcionales incluso en 144 MHz— entre estaciones situadas a ambos lados del <strong>ecuador magnético</strong>, a distancias aproximadamente simétricas de él. No es un salto F2 ordinario ni una reflexión en tierra a mitad de camino: la señal cruza el ecuador guiada por la estructura especial de la ionosfera ecuatorial, la <strong>anomalía ecuatorial de ionización</strong>. Cuando el mecanismo se activa, estaciones de África austral pueden aparecer en Europa en 6 m con señales sorprendentemente fuertes, como si la banda se hubiera convertido por unas horas en una autopista norte–sur.</p>
+<h3>La anomalía ecuatorial: dos crestas de ionización</h3>
+<p>Sobre el ecuador magnético, el campo magnético terrestre es casi horizontal. Durante el día, los campos eléctricos de la alta atmósfera empujan el plasma de la región F hacia arriba —la llamada <strong>fuente ecuatorial</strong> o deriva E×B— hasta alturas de 600 km o más. Una vez allí, el plasma desciende siguiendo las líneas del campo magnético, que se arquean hacia ambos hemisferios, y se acumula en dos <strong>crestas de ionización</strong> situadas a unos <strong>±15–20° de latitud magnética</strong>, una al norte y otra al sur del ecuador magnético, con un valle de menor densidad justo sobre el ecuador. Es la anomalía de Appleton. La clave para la radio es la <strong>cara interna de cada cresta</strong>, orientada hacia el ecuador: es una superficie inclinada de alta densidad electrónica capaz de refractar señales de 28 y 50 MHz hacia la cresta opuesta.</p>
+<p>El trayecto TEP clásico funciona así: la señal sale con un ángulo bajo, se refracta en la cara interna de la cresta de su hemisferio, cruza el ecuador magnético sin tocar tierra —un <strong>salto cordal</strong> o <em>chordal hop</em>, dos refracciones F sin reflexión intermedia en el suelo— y la cresta del otro hemisferio la devuelve a tierra a una latitud magnética parecida a la de partida, pero en el hemisferio contrario. Por eso la simetría importa tanto: la TEP une zonas conjugadas respecto al ecuador magnético, y el trayecto debe cruzarlo de forma razonablemente perpendicular, no demasiado oblicua.</p>
+<h3>Dos tipos: TEP de tarde y TEP de noche</h3>
+<div class="scroll"><table><tr><th>Tipo</th><th>Horario típico</th><th>Mecanismo</th><th>Bandas y señal</th></tr>
+<tr><td><strong>TEP de tarde (aTEP)</strong></td><td>Aprox. 15:00–19:00 hora local en el punto de cruce del ecuador</td><td>Salto cordal entre las dos crestas de la anomalía ecuatorial</td><td>28 MHz con facilidad y 50 MHz en buenas condiciones; señales fuertes y relativamente estables, con desvanecimientos lentos</td></tr>
+<tr><td><strong>TEP de noche (eTEP/nTEP)</strong></td><td>Tras la puesta de sol, aprox. 19:00–23:00 hora local</td><td>Burbujas y plumas de plasma ecuatoriales e irregularidades alineadas con el campo magnético que dispersan la señal</td><td>MUF más alta: 50 MHz con fuerza y, raramente, 144 MHz; señales intensas pero con flutter rápido, distorsión, eco hueco y centelleo</td></tr></table></div>
+<p>En la <strong>TEP de tarde</strong> las crestas están bien formadas tras horas de fuente ecuatorial y la MUF del trayecto suele situarse entre 40 y 55 MHz: por eso 10 m abre antes y con más facilidad, y 6 m solo cuando la ionización es alta, cerca de los máximos solares y en equinoccio. La señal suele ser limpia y estable, muy agradable en SSB, aunque con zonas de focalización donde unos pocos kilómetros cambian mucho la intensidad.</p>
+<p>Al caer el sol, la inversión del campo eléctrico ecuatorial levanta bruscamente la capa F y se forman <strong>burbujas de plasma</strong>: tubos de ionización empobrecida que ascienden a través de la región F siguiendo las líneas de campo, con paredes e irregularidades que actúan como espejos y dispersores para VHF. Es la <strong>TEP de noche</strong>: la MUF puede superar ampliamente 50 MHz y, en los eventos históricos más intensos, ha llegado a 144 MHz y más. El precio es la calidad de la señal: flutter rápido, desvanecimientos profundos, ensanchamiento Doppler de decenas de hercios, distorsión y ese sonido «hueco» o con eco tan característico. En SSB puede costar entender; CW y los modos digitales sufren menos, aunque el flutter también castiga a FT8.</p>
+<h3>Condiciones favorables</h3>
+<ul>
+<li><strong>Equinoccios:</strong> las mejores épocas son marzo–abril y septiembre–octubre, cuando el terminador solar se alinea con el ecuador magnético y las dos crestas quedan equilibradas y simétricas.</li>
+<li><strong>Actividad solar:</strong> un flujo solar alto refuerza las crestas y eleva la MUF; la TEP en 6 m es mucho más frecuente cerca del máximo del ciclo solar.</li>
+<li><strong>Geomagnetismo tranquilo:</strong> las tormentas geomagnéticas desordenan la anomalía ecuatorial y suelen cerrar o degradar el trayecto.</li>
+<li><strong>Hora local:</strong> manda la hora en el punto donde el trayecto cruza el ecuador magnético y, en la práctica, la tarde y el anochecer de ambos extremos; aperturas típicas de una a varias horas.</li>
+<li><strong>Simetría:</strong> ambos extremos a latitud magnética parecida, en hemisferios opuestos, y cruce del ecuador no demasiado oblicuo.</li>
+</ul>
+<h3>TEP desde IN52MO: hacia el sur</h3>
+<p>Desde Galicia (IN52MO, unos 42,6° N), el otro lado del ecuador magnético a distancia conjugada cae sobre <strong>África austral</strong>: Sudáfrica, Namibia, Botsuana y Zimbabue son los destinos clásicos de la TEP europea en 6 m, con azimuts orientativos hacia el <strong>sur y sureste</strong> (aprox. 150–180°, según el destino exacto). Hacia el suroeste, el Atlántico y Sudamérica quedan en geometría más oblicua respecto al ecuador magnético, menos favorable para TEP pura, aunque el trayecto atlántico puede combinarse con otros modos. Hay que ser realista: Galicia está a mayor latitud magnética que el Mediterráneo, donde la TEP en 50 MHz es más habitual, así que desde IN52MO las aperturas en 6 m serán más exigentes y probablemente más breves; en 10 m, en cambio, el trayecto transecuatorial hacia África austral es mucho más accesible en equinoccio y con buen flujo solar. La escucha paciente al atardecer, en las semanas de equinoccio, es la estrategia.</p>
+<h3>Bandas, frecuencias y modos</h3>
+<div class="scroll"><table><tr><th>Banda</th><th>SSB</th><th>CW</th><th>FT8</th><th>Comportamiento en TEP</th></tr>
+<tr><td>10 m</td><td>28,500 MHz (llamada DX)</td><td>28,050 MHz</td><td>28,074 MHz</td><td>La primera en abrir; TEP de tarde frecuente en equinoccio con flujo solar medio-alto.</td></tr>
+<tr><td>6 m</td><td>50,110 MHz (intercontinental) · 50,150 MHz (internacional)</td><td>50,090 MHz</td><td>50,313 MHz</td><td>El gran premio: aperturas de tarde con buena MUF y de noche con flutter; señales a veces fortísimas.</td></tr></table></div>
+<p>En 10 m, la TEP se confunde a veces con la propagación F2 ordinaria hacia el sur; la pista transecuatorial es la aparición de estaciones de África austral a horas y con distancias que el salto F2 simple no explica, a menudo con la banda cerrada hacia otras direcciones. En 6 m no hay confusión posible: si al atardecer de equinoccio aparecen Sudáfrica o Namibia en 50,110 o 50,313 MHz con flutter, es TEP. SSB y CW funcionan muy bien en la TEP de tarde; de noche, con distorsión y eco, conviene hablar despacio, repetir el indicativo y el locator, y valorar CW o FT8.</p>
+<h3>Cómo detectarla</h3>
+<ul>
+<li><strong>Balizas:</strong> las balizas de 28 MHz y las balizas africanas de 50 MHz anuncian la apertura antes que la actividad; escucha el segmento de balizas al atardecer.</li>
+<li><strong>DXMaps y cluster:</strong> el mapa en vivo de 28/50 MHz, con la capa del ecuador magnético activada, muestra de un vistazo los trayectos norte–sur que cruzan el ecuador; DXMaps además genera alertas de apertura TEP.</li>
+<li><strong>Mapas TEC:</strong> el contenido electrónico total (TEC) de NOAA GloTEC dibuja las dos crestas de la anomalía ecuatorial; crestas intensas y simétricas al atardecer son buena señal.</li>
+<li><strong>Ionosondas GIRO:</strong> los datos foF2 de ionosondas cercanas a las crestas ayudan a estimar si la MUF puede llegar a 50 MHz.</li>
+<li><strong>FT8 como sensor:</strong> dejar un receptor en 50,313 MHz decodificando al atardecer de equinoccio detecta aperturas débiles que en SSB pasarían inadvertidas.</li>
+</ul>
+<h3>Consejos prácticos</h3>
+<ul>
+<li>Marca en el calendario las semanas de equinoccio y escucha 10 y 6 m hacia el sur desde media tarde hasta unas horas tras la puesta de sol.</li>
+<li>Apunta las Yagis al sur/sureste, hacia África austral, y prueba también pequeños cambios de azimut: la focalización TEP puede ser muy selectiva.</li>
+<li>Si 28 MHz abre fuerte hacia el sur con señales estables, vigila 50 MHz: la MUF puede seguir subiendo hacia el anochecer.</li>
+<li>De noche, si la señal llega con flutter y eco, reduce velocidad en CW, repite datos en SSB y no te rindas al primer desvanecimiento: la TEP nocturna va por ráfagas.</li>
+<li>Registra hora UTC, banda, azimut y carácter de la señal (estable o con flutter): así se aprende el patrón TEP de tu propio QTH.</li>
+</ul>
+<h3>TEP y la estación EB-1-F</h3>
+<p>La estación EB-1-F, en IN52MO, está bien equipada para intentarlo: Yagis de 10 m (LZA 10-3, A3S y monobanda de 5 elementos) para la TEP de tarde en 28 MHz y Yagi de 6 elementos para 6 m a 15,5 m para las aperturas de 50 MHz, con el Atlántico abierto hacia el sur. Desde Galicia será un modo exigente, de paciencia y equinoccios, pero precisamente por eso un QSO transecuatorial en 6 m es uno de los trofeos clásicos de una estación VHF. El indicativo EB-1-F aún está sin estrenar en el aire.</p>
+<h3>Seguimiento en tiempo real</h3>
+<ul>
+<li><a href="https://www.dxmaps.com" target="_blank" rel="noopener">DXMaps</a> — mapas en vivo de 28/50 MHz con capa del ecuador magnético y alertas de apertura, incluida TEP.</li>
+<li><a href="https://www.swpc.noaa.gov/products/glotec" target="_blank" rel="noopener">NOAA GloTEC</a> — mapas mundiales de contenido electrónico total (TEC) para ver las crestas de la anomalía ecuatorial.</li>
+<li><a href="https://giro.uml.edu/didbase/scaled.php" target="_blank" rel="noopener">GIRO DIDBase</a> — datos de ionosondas (foF2) de la red mundial GIRO.</li>
+<li><a href="https://www.propquest.co.uk/map.php" target="_blank" rel="noopener">PROPquest</a> — mapas de propagación e índices casi en tiempo real para 28/50 MHz.</li>
 </ul>
 </section>
 
