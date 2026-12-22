@@ -2159,32 +2159,26 @@ coax();swr();azdist();dipole();dbmw();wdbm();
 <div class="card"><b>310</b>DXCC confirmed</div>
 </div>
 
-<!-- Mapa interactivo DX en Libros de guardia / Interactive DX map in Logbook -->
+<!-- Mapa interactivo DX navegable en Libros de guardia / Navigable interactive DX map in Logbook -->
 <div class="logdx" id="logdx-en">
 <style>
 .logdx{margin:18px 0}
-.logdx .logdx-filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
-.logdx .logdx-filters label{font-weight:700}
-.logdx select{min-height:44px;border-radius:8px;padding:6px 10px;font-size:1rem}
-.logdx .logdx-buttons{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
-.logdx .logdx-btn{min-height:44px;border:2px solid #ff8c1a;border-radius:999px;background:#12365f;color:#fff;padding:8px 14px;font-weight:700;cursor:pointer}
-.logdx .logdx-btn[aria-pressed="true"]{background:#ff8c1a;color:#081426}
+.logdx .logdx-zoom{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.logdx .logdx-zbtn{min-width:52px;min-height:48px;border:2px solid #ff8c1a;border-radius:10px;background:#12365f;color:#fff;padding:8px 16px;font-size:1.25rem;font-weight:800;cursor:pointer}
 .logdx .logdx-detail{background:#0d2138;border:2px solid #ff8c1a;border-radius:12px;padding:14px 16px;margin:12px auto;max-width:760px;text-align:center}
 .logdx .logdx-detail b{font-size:1.35rem;color:#ffb347}
-.logdx .logdx-bar{height:14px;background:#12365f;border-radius:7px;overflow:hidden;margin:10px 0}
-.logdx .logdx-bar span{display:block;height:100%;background:#ff8c1a;width:0;transition:width .35s}
-.logdx .logdx-point:focus circle{stroke:#fff;stroke-width:4}
+.logdx svg{touch-action:none;cursor:grab}
+.logdx svg:active{cursor:grabbing}
+.logdx .logdx-lab{opacity:0;transition:opacity .25s}
+.logdx.zoomed .logdx-lab{opacity:1}
+.logdx .logdx-ent:focus circle{stroke:#fff;stroke-width:3}
 </style>
 <h3>Interactive map of DX worked</h3>
-<p>Every continent, from IN52MO: tap a point on the map or a button to see the detail. Each circle’s area is proportional to the public QSOs by continent; the smallest circles have a minimum size so they can be tapped.</p>
-<div class="logdx-filters">
-<label>Band: <select class="logdx-band"><option value="">All</option><option value="160 m" data-qso="6" data-dxcc="2">160 m · 6 QSOs</option><option value="80 m" data-qso="5406" data-dxcc="118">80 m · 5,406 QSOs</option><option value="60 m" data-qso="1" data-dxcc="1">60 m · 1 QSOs</option><option value="40 m" data-qso="32855" data-dxcc="208">40 m · 32,855 QSOs</option><option value="30 m" data-qso="5" data-dxcc="3">30 m · 5 QSOs</option><option value="20 m" data-qso="88041" data-dxcc="269">20 m · 88,041 QSOs</option><option value="17 m" data-qso="2216" data-dxcc="126">17 m · 2,216 QSOs</option><option value="15 m" data-qso="9783" data-dxcc="225">15 m · 9,783 QSOs</option><option value="12 m" data-qso="55" data-dxcc="36">12 m · 55 QSOs</option><option value="10 m" data-qso="47195" data-dxcc="254">10 m · 47,195 QSOs</option><option value="6 m" data-qso="7098" data-dxcc="100">6 m · 7,098 QSOs</option><option value="144 MHz" data-qso="3223" data-dxcc="37">144 MHz · 3,223 QSOs</option><option value="432 MHz" data-qso="147" data-dxcc="6">432 MHz · 147 QSOs</option></select></label>
-<label>Mode: <select class="logdx-mode"><option value="">All</option><option value="SSB" data-qso="157605">SSB · 157,605 QSOs</option><option value="FT8" data-qso="30825">FT8 · 30,825 QSOs</option><option value="MFSK" data-qso="5348">MFSK · 5,348 QSOs</option><option value="FM" data-qso="1173">FM · 1,173 QSOs</option><option value="MSK144" data-qso="374">MSK144 · 374 QSOs</option><option value="CW" data-qso="289">CW · 289 QSOs</option><option value="FT4" data-qso="281">FT4 · 281 QSOs</option><option value="FSK441" data-qso="57">FSK441 · 57 QSOs</option><option value="PSK" data-qso="37">PSK · 37 QSOs</option><option value="AM" data-qso="20">AM · 20 QSOs</option><option value="SSTV" data-qso="17">SSTV · 17 QSOs</option><option value="RTTY" data-qso="3">RTTY · 3 QSOs</option></select></label>
-</div>
-<p><em>The filters show the public totals by band and by mode. HamQTH does not publish a continent × band/mode cross-tabulation, so the map is not recalculated by filter: that would mean inventing data.</em></p>
+<p>Navigate the map: drag to pan, use the +/− buttons, mouse wheel or pinch with two fingers to zoom in. As you zoom in, each DX entity worked appears as an individual named point; tap a point to see its QSOs. Point size grows with QSO count.</p>
+<div class="logdx-zoom"><button type="button" class="logdx-zbtn logdx-zin" aria-label="+">+</button><button type="button" class="logdx-zbtn logdx-zout" aria-label="−">−</button><button type="button" class="logdx-zbtn logdx-zreset" style="font-size:1rem">Reset</button></div>
 <figure style="margin:14px auto;max-width:900px">
-<svg viewBox="0 0 960 500" role="img" aria-label="Interactive world map of EB1F and EB1DJ DX contacts by continent" style="width:100%;height:auto;display:block;background:#081426;border:2px solid #ff8c1a;border-radius:12px">
-
+<svg class="logdx-svg" viewBox="0 0 960 500" role="img" aria-label="Navigable world map of DX entities worked by EB1F and EB1DJ" style="width:100%;height:auto;display:block;background:#081426;border:2px solid #ff8c1a;border-radius:12px;overflow:hidden">
+<g class="logdx-world">
 <g fill="#12365f" stroke="#2b5ea7" stroke-width="2" stroke-linejoin="round">
 <path d="M55 118 L105 82 L175 62 L255 58 L315 78 L335 112 L300 142 L318 168 L282 190 L250 178 L238 214 L205 232 L178 205 L150 218 L128 190 L92 178 L62 152 Z"/>
 <path d="M238 238 L292 226 L330 258 L322 318 L292 392 L262 420 L244 350 L228 282 Z"/>
@@ -2193,62 +2187,70 @@ coax();swr();azdist();dipole();dbmw();wdbm();
 <path d="M560 78 L660 48 L790 55 L875 92 L900 145 L835 178 L790 158 L748 205 L705 238 L678 198 L625 205 L590 160 L548 128 Z"/>
 <path d="M700 250 L760 232 L805 258 L790 300 L735 302 L705 282 Z"/>
 <path d="M742 322 L838 306 L890 338 L872 398 L790 410 L738 372 Z"/>
-<path d="M250 452 L710 442 L760 478 L210 484 Z"/>
-</g><g stroke="#ffb347" stroke-width="2.5" fill="none" opacity=".75">
-<path d="M456 132 Q330 42 190 158"/><path d="M456 132 Q370 250 292 338"/>
-<path d="M456 132 Q500 92 522 142"/><path d="M456 132 Q478 220 502 292"/>
-<path d="M456 132 Q590 62 682 168"/><path d="M456 132 Q680 250 800 356"/>
-<path d="M456 132 Q430 320 480 466"/></g>
-<circle cx="456" cy="132" r="7" fill="#fff" stroke="#ff8c1a" stroke-width="3"><title>IN52MO, EB-1-F station</title></circle>
-<text x="456" y="116" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">IN52MO</text>
-<g class="logdx-point" data-code="EU" data-name="Europe" data-qso="110954" tabindex="0" role="button" aria-label="Europe: 110,954 QSOs" style="cursor:pointer"><circle cx="522" cy="142" r="38" fill="#ff8c1a" fill-opacity=".78" stroke="#ffd35c" stroke-width="2.5"><title>Europe: 110,954 QSOs</title></circle><text x="522" y="147" text-anchor="middle" fill="#081426" font-weight="800" font-size="13" pointer-events="none">EU</text></g><g class="logdx-point" data-code="NA" data-name="North America" data-qso="61500" tabindex="0" role="button" aria-label="North America: 61,500 QSOs" style="cursor:pointer"><circle cx="190" cy="158" r="28" fill="#ff8c1a" fill-opacity=".78" stroke="#ffd35c" stroke-width="2.5"><title>North America: 61,500 QSOs</title></circle><text x="190" y="163" text-anchor="middle" fill="#081426" font-weight="800" font-size="13" pointer-events="none">NA</text></g><g class="logdx-point" data-code="SA" data-name="South America" data-qso="9120" tabindex="0" role="button" aria-label="South America: 9,120 QSOs" style="cursor:pointer"><circle cx="292" cy="338" r="11" fill="#ff8c1a" fill-opacity=".78" stroke="#ffd35c" stroke-width="2.5"><title>South America: 9,120 QSOs</title></circle><text x="292" y="342" text-anchor="middle" fill="#081426" font-weight="800" font-size="13" pointer-events="none">SA</text></g><g class="logdx-point" data-code="AS" data-name="Asia" data-qso="6841" tabindex="0" role="button" aria-label="Asia: 6,841 QSOs" style="cursor:pointer"><circle cx="682" cy="168" r="9" fill="#ff8c1a" fill-opacity=".78" stroke="#ffd35c" stroke-width="2.5"><title>Asia: 6,841 QSOs</title></circle><text x="682" y="172" text-anchor="middle" fill="#081426" font-weight="800" font-size="13" pointer-events="none">AS</text></g><g class="logdx-point" data-code="AF" data-name="Africa" data-qso="4265" tabindex="0" role="button" aria-label="Africa: 4,265 QSOs" style="cursor:pointer"><circle cx="502" cy="292" r="8" fill="#ff8c1a" fill-opacity=".78" stroke="#ffd35c" stroke-width="2.5"><title>Africa: 4,265 QSOs</title></circle><text x="502" y="296" text-anchor="middle" fill="#081426" font-weight="800" font-size="13" pointer-events="none">AF</text></g><g class="logdx-point" data-code="OC" data-name="Oceania" data-qso="3078" tabindex="0" role="button" aria-label="Oceania: 3,078 QSOs" style="cursor:pointer"><circle cx="800" cy="356" r="7" fill="#ff8c1a" fill-opacity=".78" stroke="#ffd35c" stroke-width="2.5"><title>Oceania: 3,078 QSOs</title></circle><text x="800" y="360" text-anchor="middle" fill="#081426" font-weight="800" font-size="13" pointer-events="none">OC</text></g><g class="logdx-point" data-code="AN" data-name="Antarctica" data-qso="29" tabindex="0" role="button" aria-label="Antarctica: 29 QSOs" style="cursor:pointer"><circle cx="480" cy="466" r="7" fill="#ff8c1a" fill-opacity=".78" stroke="#ffd35c" stroke-width="2.5"><title>Antarctica: 29 QSOs</title></circle><text x="480" y="470" text-anchor="middle" fill="#081426" font-weight="800" font-size="13" pointer-events="none">AN</text></g>
+<path d="M250 452 L710 442 L760 478 L210 484 Z"/></g>
+<circle cx="456" cy="132" r="6" fill="#fff" stroke="#ff8c1a" stroke-width="3"><title>IN52MO</title></circle>
+<text x="456" y="120" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">IN52MO</text>
+<g class="logdx-ent" data-name="United States" data-qso="54608" tabindex="0" role="button" aria-label="United States: 54,608 QSOs" style="cursor:pointer"><circle cx="219" cy="142" r="19" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>United States: 54,608 QSOs</title></circle><text class="logdx-lab" x="219" y="120" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">United States</text></g><g class="logdx-ent" data-name="Germany" data-qso="18232" tabindex="0" role="button" aria-label="Germany: 18,232 QSOs" style="cursor:pointer"><circle cx="507" cy="108" r="11.5" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>Germany: 18,232 QSOs</title></circle><text class="logdx-lab" x="507" y="94" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">Germany</text></g><g class="logdx-ent" data-name="England" data-qso="17420" tabindex="0" role="button" aria-label="England: 17,420 QSOs" style="cursor:pointer"><circle cx="476" cy="104" r="11.2" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>England: 17,420 QSOs</title></circle><text class="logdx-lab" x="476" y="90" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">England</text></g><g class="logdx-ent" data-name="Spain" data-qso="12795" tabindex="0" role="button" aria-label="Spain: 12,795 QSOs" style="cursor:pointer"><circle cx="470" cy="139" r="9.6" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>Spain: 12,795 QSOs</title></circle><text class="logdx-lab" x="470" y="126" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">Spain</text></g><g class="logdx-ent" data-name="Italy" data-qso="12208" tabindex="0" role="button" aria-label="Italy: 12,208 QSOs" style="cursor:pointer"><circle cx="514" cy="131" r="9.4" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>Italy: 12,208 QSOs</title></circle><text class="logdx-lab" x="514" y="119" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">Italy</text></g><g class="logdx-ent" data-name="Netherlands" data-qso="7468" tabindex="0" role="button" aria-label="Netherlands: 7,468 QSOs" style="cursor:pointer"><circle cx="494" cy="105" r="7.3" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>Netherlands: 7,468 QSOs</title></circle><text class="logdx-lab" x="494" y="95" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">Netherlands</text></g><g class="logdx-ent" data-name="Canada" data-qso="6092" tabindex="0" role="button" aria-label="Canada: 6,092 QSOs" style="cursor:pointer"><circle cx="197" cy="94" r="6.6" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>Canada: 6,092 QSOs</title></circle><text class="logdx-lab" x="197" y="85" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">Canada</text></g><g class="logdx-ent" data-name="Poland" data-qso="6043" tabindex="0" role="button" aria-label="Poland: 6,043 QSOs" style="cursor:pointer"><circle cx="531" cy="106" r="6.6" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>Poland: 6,043 QSOs</title></circle><text class="logdx-lab" x="531" y="96" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">Poland</text></g><g class="logdx-ent" data-name="European Russia" data-qso="5377" tabindex="0" role="button" aria-label="European Russia: 5,377 QSOs" style="cursor:pointer"><circle cx="581" cy="94" r="6.2" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>European Russia: 5,377 QSOs</title></circle><text class="logdx-lab" x="581" y="85" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">European Russia</text></g><g class="logdx-ent" data-name="France" data-qso="4731" tabindex="0" role="button" aria-label="France: 4,731 QSOs" style="cursor:pointer"><circle cx="487" cy="119" r="5.8" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>France: 4,731 QSOs</title></circle><text class="logdx-lab" x="487" y="111" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">France</text></g><g class="logdx-ent" data-name="Brazil" data-qso="3900" tabindex="0" role="button" aria-label="Brazil: 3,900 QSOs" style="cursor:pointer"><circle cx="341" cy="278" r="5.3" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>Brazil: 3,900 QSOs</title></circle><text class="logdx-lab" x="341" y="269" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">Brazil</text></g><g class="logdx-ent" data-name="Belgium" data-qso="3134" tabindex="0" role="button" aria-label="Belgium: 3,134 QSOs" style="cursor:pointer"><circle cx="492" cy="109" r="4.8" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>Belgium: 3,134 QSOs</title></circle><text class="logdx-lab" x="492" y="102" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">Belgium</text></g><g class="logdx-ent" data-name="Argentina" data-qso="2550" tabindex="0" role="button" aria-label="Argentina: 2,550 QSOs" style="cursor:pointer"><circle cx="307" cy="347" r="4.3" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>Argentina: 2,550 QSOs</title></circle><text class="logdx-lab" x="307" y="340" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">Argentina</text></g><g class="logdx-ent" data-name="Canary Islands" data-qso="2273" tabindex="0" role="button" aria-label="Canary Islands: 2,273 QSOs" style="cursor:pointer"><circle cx="436" cy="171" r="4.1" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>Canary Islands: 2,273 QSOs</title></circle><text class="logdx-lab" x="436" y="164" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">Canary Islands</text></g><g class="logdx-ent" data-name="Ukraine" data-qso="2114" tabindex="0" role="button" aria-label="Ukraine: 2,114 QSOs" style="cursor:pointer"><circle cx="565" cy="114" r="3.9" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>Ukraine: 2,114 QSOs</title></circle><text class="logdx-lab" x="565" y="107" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">Ukraine</text></g><g class="logdx-ent" data-name="American Samoa" data-qso="1" tabindex="0" role="button" aria-label="American Samoa: 1 QSOs" style="cursor:pointer"><circle cx="25" cy="290" r="3.5" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>American Samoa: 1 QSOs</title></circle><text class="logdx-lab" x="25" y="283" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">American Samoa</text></g><g class="logdx-ent" data-name="German Democratic Republic (deleted entity)" data-qso="1" tabindex="0" role="button" aria-label="German Democratic Republic (deleted entity): 1 QSOs" style="cursor:pointer"><circle cx="516" cy="104" r="3.5" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>German Democratic Republic (deleted entity): 1 QSOs</title></circle><text class="logdx-lab" x="516" y="98" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">German Democratic Republic (deleted entity)</text></g><g class="logdx-ent" data-name="Nauru" data-qso="1" tabindex="0" role="button" aria-label="Nauru: 1 QSOs" style="cursor:pointer"><circle cx="925" cy="251" r="3.5" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>Nauru: 1 QSOs</title></circle><text class="logdx-lab" x="925" y="245" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">Nauru</text></g><g class="logdx-ent" data-name="Samoa" data-qso="1" tabindex="0" role="button" aria-label="Samoa: 1 QSOs" style="cursor:pointer"><circle cx="21" cy="288" r="3.5" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>Samoa: 1 QSOs</title></circle><text class="logdx-lab" x="21" y="282" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">Samoa</text></g><g class="logdx-ent" data-name="Swains Island" data-qso="1" tabindex="0" role="button" aria-label="Swains Island: 1 QSOs" style="cursor:pointer"><circle cx="24" cy="281" r="3.5" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>Swains Island: 1 QSOs</title></circle><text class="logdx-lab" x="24" y="274" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">Swains Island</text></g><g class="logdx-ent" data-name="Bouvet Island" data-qso="1" tabindex="0" role="button" aria-label="Bouvet Island: 1 QSOs" style="cursor:pointer"><circle cx="489" cy="401" r="3.5" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>Bouvet Island: 1 QSOs</title></circle><text class="logdx-lab" x="489" y="395" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">Bouvet Island</text></g><g class="logdx-ent" data-name="Crozet Island" data-qso="1" tabindex="0" role="button" aria-label="Crozet Island: 1 QSOs" style="cursor:pointer"><circle cx="618" cy="379" r="3.5" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>Crozet Island: 1 QSOs</title></circle><text class="logdx-lab" x="618" y="372" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">Crozet Island</text></g><g class="logdx-ent" data-name="Agalega & St Brandon" data-qso="1" tabindex="0" role="button" aria-label="Agalega & St Brandon: 1 QSOs" style="cursor:pointer"><circle cx="631" cy="279" r="3.5" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>Agalega & St Brandon: 1 QSOs</title></circle><text class="logdx-lab" x="631" y="272" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">Agalega & St Brandon</text></g><g class="logdx-ent" data-name="Annobon" data-qso="1" tabindex="0" role="button" aria-label="Annobon: 1 QSOs" style="cursor:pointer"><circle cx="495" cy="254" r="3.5" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>Annobon: 1 QSOs</title></circle><text class="logdx-lab" x="495" y="247" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">Annobon</text></g><g class="logdx-ent" data-name="Rotuma" data-qso="1" tabindex="0" role="button" aria-label="Rotuma: 1 QSOs" style="cursor:pointer"><circle cx="952" cy="285" r="3.5" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>Rotuma: 1 QSOs</title></circle><text class="logdx-lab" x="952" y="278" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">Rotuma</text></g><g class="logdx-ent" data-name="Mellish Reef" data-qso="1" tabindex="0" role="button" aria-label="Mellish Reef: 1 QSOs" style="cursor:pointer"><circle cx="895" cy="298" r="3.5" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>Mellish Reef: 1 QSOs</title></circle><text class="logdx-lab" x="895" y="292" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">Mellish Reef</text></g><g class="logdx-ent" data-name="Desecheo Island" data-qso="1" tabindex="0" role="button" aria-label="Desecheo Island: 1 QSOs" style="cursor:pointer"><circle cx="300" cy="199" r="3.5" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>Desecheo Island: 1 QSOs</title></circle><text class="logdx-lab" x="300" y="192" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">Desecheo Island</text></g><g class="logdx-ent" data-name="Navassa Island" data-qso="1" tabindex="0" role="button" aria-label="Navassa Island: 1 QSOs" style="cursor:pointer"><circle cx="280" cy="199" r="3.5" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>Navassa Island: 1 QSOs</title></circle><text class="logdx-lab" x="280" y="192" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">Navassa Island</text></g><g class="logdx-ent" data-name="Micronesia" data-qso="1" tabindex="0" role="button" aria-label="Micronesia: 1 QSOs" style="cursor:pointer"><circle cx="880" cy="231" r="3.5" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>Micronesia: 1 QSOs</title></circle><text class="logdx-lab" x="880" y="224" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">Micronesia</text></g><g class="logdx-ent" data-name="New Zealand Subantarctic Islands" data-qso="1" tabindex="0" role="button" aria-label="New Zealand Subantarctic Islands: 1 QSOs" style="cursor:pointer"><circle cx="923" cy="389" r="3.5" fill="#ff8c1a" fill-opacity=".8" stroke="#ffd35c" stroke-width="1.6"><title>New Zealand Subantarctic Islands: 1 QSOs</title></circle><text class="logdx-lab" x="923" y="382" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" pointer-events="none">New Zealand Subantarctic Islands</text></g>
+</g>
 </svg>
-<figcaption style="text-align:center;margin-top:8px">EU 110,954 · NA 61,500 · SA 9,120 · AS 6,841 · AF 4,265 · OC 3,078 · AN 29 QSOs. A further 247 QSOs have no continent assigned in the source and are not plotted on the map.</figcaption>
 </figure>
-<div class="logdx-buttons"><button type="button" class="logdx-btn" data-code="EU">EU · Europe · 110,954</button><button type="button" class="logdx-btn" data-code="NA">NA · North America · 61,500</button><button type="button" class="logdx-btn" data-code="SA">SA · South America · 9,120</button><button type="button" class="logdx-btn" data-code="AS">AS · Asia · 6,841</button><button type="button" class="logdx-btn" data-code="AF">AF · Africa · 4,265</button><button type="button" class="logdx-btn" data-code="OC">OC · Oceania · 3,078</button><button type="button" class="logdx-btn" data-code="AN">AN · Antarctica · 29</button></div>
-<div class="logdx-detail" aria-live="polite">
-<div class="logdx-detail-main">Tap a continent to see its detail.</div>
-<div class="logdx-bar"><span></span></div>
-<div class="logdx-detail-extra"></div>
-</div>
-<p>Source: public HamQTH statistics for EB1DJ, checked on 22 Dec 2026 (196,034 QSOs). The DX history sits under EB1DJ; EB-1-F is the current callsign. The complete list of locators worked/confirmed is not public in the sources checked, so the map groups by continent rather than plotting individual locators.</p>
+<div class="logdx-detail" aria-live="polite">Tap an entity on the map to see its details.</div>
+<p>30 entities are shown: the 15 with most QSOs and the 15 with a single QSO from the public HRDLog list for EB1DJ (298 entities listed, checked 22-12-2026). The full entity-by-entity list could not be extracted in a verifiable public form, so the rest are not invented; declared DXCC totals are 314 worked / 310 confirmed. Positions are approximate, by capital or entity centre, on a schematic map. By continent (HamQTH EB1DJ, 196,034 QSOs): EU 110,954 · NA 61,500 · SA 9,120 · AS 6,841 · AF 4,265 · OC 3,078 · AN 29, with 247 QSOs unassigned. DX history is under EB1DJ; EB-1-F is the current callsign.</p>
 <p style="text-align:center"><strong>External maps:</strong>
 <a class="btn" href="https://www.hrdlog.net/Map2.aspx?user=EB1DJ" target="_blank" rel="noopener">HRDLog EB1DJ QSO map</a>
 <a class="btn" href="https://www.hrdlog.net/Map2.aspx?user=EB1F" target="_blank" rel="noopener">HRDLog EB1F QSO map</a>
 <a class="btn" href="https://www.dxmaps.com/" target="_blank" rel="noopener">DXMaps</a>
-<a class="btn" href="#dx-contacts">See the full breakdown in DX Contacts</a></p>
+<a class="btn" href="#dx-contacts">See full breakdown in DX Contacts</a></p>
 <script>
 (function(){
 var root=document.getElementById('logdx-en');if(!root)return;
-var total=196034;
-var main=root.querySelector('.logdx-detail-main'),extra=root.querySelector('.logdx-detail-extra'),bar=root.querySelector('.logdx-bar span');
-var band=root.querySelector('.logdx-band'),mode=root.querySelector('.logdx-mode');
-var current=null;
+var svg=root.querySelector('.logdx-svg'),world=root.querySelector('.logdx-world'),detail=root.querySelector('.logdx-detail');
+var scale=1,tx=0,ty=0;
 function fmt(n){return n.toLocaleString('en-GB');}
-function pct(n){var v=n/total*100;return (v<0.1?v.toFixed(2):v.toFixed(1)).replace('.', '.');}
-function renderExtra(){
- var parts=[];
- if(band.value){var bo=band.options[band.selectedIndex];parts.push('<strong>Selected band:</strong> '+band.value+' · '+fmt(+bo.dataset.qso)+' QSOs · '+bo.dataset.dxcc+' DXCC worked on the band (overall total, not this continent alone).');}
- if(mode.value){var mo=mode.options[mode.selectedIndex];parts.push('<strong>Selected mode:</strong> '+mode.value+' · '+fmt(+mo.dataset.qso)+' QSOs (overall total, not this continent alone).');}
- extra.innerHTML=parts.join('<br>');
+function apply(){
+ scale=Math.max(1,Math.min(10,scale));
+ tx=Math.min(0,Math.max(960-960*scale,tx));ty=Math.min(0,Math.max(500-500*scale,ty));
+ world.setAttribute('transform','translate('+tx+' '+ty+') scale('+scale+')');
+ root.classList.toggle('zoomed',scale>=1.8);
 }
-function select(code){
- var g=root.querySelector('.logdx-point[data-code="'+code+'"]');if(!g)return;current=code;
- root.querySelectorAll('.logdx-point circle').forEach(function(c){c.setAttribute('fill','#ff8c1a');c.setAttribute('stroke','#ffd35c');});
- var c=g.querySelector('circle');c.setAttribute('fill','#ffd35c');c.setAttribute('stroke','#ffffff');
- root.querySelectorAll('.logdx-btn').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.code===code?'true':'false');});
- var q=+g.dataset.qso;
- main.innerHTML='<b>'+code+' · '+g.dataset.name+'</b><br>'+fmt(q)+' QSOs · '+pct(q)+'% of the public total';
- bar.style.width=Math.max(1,q/total*100)+'%';
- renderExtra();
+function zoomAt(f,cx,cy){
+ var ns=Math.max(1,Math.min(10,scale*f));var k=ns/scale;
+ tx=cx-(cx-tx)*k;ty=cy-(cy-ty)*k;scale=ns;apply();
 }
-root.querySelectorAll('.logdx-point').forEach(function(g){
- g.addEventListener('click',function(){select(g.dataset.code);});
- g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();select(g.dataset.code);}});
+function toSvg(e){var r=svg.getBoundingClientRect();return [(e.clientX-r.left)/r.width*960,(e.clientY-r.top)/r.height*500];}
+root.querySelector('.logdx-zin').addEventListener('click',function(){zoomAt(1.5,480,250);});
+root.querySelector('.logdx-zout').addEventListener('click',function(){zoomAt(1/1.5,480,250);});
+root.querySelector('.logdx-zreset').addEventListener('click',function(){scale=1;tx=0;ty=0;apply();});
+svg.addEventListener('wheel',function(e){e.preventDefault();var p=toSvg(e);zoomAt(e.deltaY<0?1.2:1/1.2,p[0],p[1]);},{passive:false});
+var pointers={},lastPinch=0,moved=0;
+svg.addEventListener('pointerdown',function(e){svg.setPointerCapture(e.pointerId);pointers[e.pointerId]=[e.clientX,e.clientY];moved=0;});
+svg.addEventListener('pointermove',function(e){
+ if(!pointers[e.pointerId])return;
+ var prev=pointers[e.pointerId];pointers[e.pointerId]=[e.clientX,e.clientY];
+ var ids=Object.keys(pointers);
+ if(ids.length===2){
+  var a=pointers[ids[0]],b=pointers[ids[1]];
+  var d=Math.hypot(a[0]-b[0],a[1]-b[1]);
+  if(lastPinch){var r=svg.getBoundingClientRect();zoomAt(d/lastPinch,((a[0]+b[0])/2-r.left)/r.width*960,((a[1]+b[1])/2-r.top)/r.height*500);}
+  lastPinch=d;moved+=10;
+ }else{
+  var r2=svg.getBoundingClientRect();
+  tx+=(e.clientX-prev[0])/r2.width*960;ty+=(e.clientY-prev[1])/r2.height*500;
+  moved+=Math.abs(e.clientX-prev[0])+Math.abs(e.clientY-prev[1]);apply();
+ }
 });
-root.querySelectorAll('.logdx-btn').forEach(function(b){b.addEventListener('click',function(){select(b.dataset.code);});});
-band.addEventListener('change',renderExtra);mode.addEventListener('change',renderExtra);
-select('EU');
+function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastPinch=0;}
+svg.addEventListener('pointerup',endPointer);svg.addEventListener('pointercancel',endPointer);
+root.querySelectorAll('.logdx-ent').forEach(function(g){
+ function show(){
+  root.querySelectorAll('.logdx-ent circle').forEach(function(c){c.setAttribute('fill','#ff8c1a');});
+  g.querySelector('circle').setAttribute('fill','#ffd35c');
+  detail.innerHTML='<b>'+g.dataset.name+'</b><br>'+fmt(+g.dataset.qso)+' QSO';
+ }
+ g.addEventListener('click',function(){if(moved<6)show();});
+ g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show();}});
+});
+apply();
 })();
 </script>
 </div>
