@@ -179,6 +179,7 @@ section[id]{scroll-margin-top:24px}
 </div>
 <!-- Sonidos de fondo generados con WebAudio, sin archivos externos -->
 <div id="eb1fSoundPanel" role="group" aria-label="Sonidos de fondo / Background sounds" style="position:fixed;left:14px;right:14px;bottom:14px;box-sizing:border-box;z-index:9999;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100vw - 28px)">
+  <button id="musicBtn" type="button" aria-pressed="false" title="Música espacial original de sintetizadores, estilo Jean-Michel Jarre / Original space-synth music in the style of Jean-Michel Jarre" style="background:rgba(6,24,54,.92);color:#ffb347;border:1px solid #ff8c1a;border-radius:999px;padding:7px 11px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)">▶ Música / Music</button>
   <button id="dugaBtn" type="button" aria-pressed="false" title="Sonido de fondo tipo radar Duga-3 (pájaro carpintero) / Duga-3 radar background sound (Russian Woodpecker)" style="background:rgba(6,24,54,.92);color:#ffb347;border:1px solid #ff8c1a;border-radius:999px;padding:7px 11px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)">▶ Duga-3</button>
   <button id="sputnikBtn" type="button" aria-pressed="false" title="Pitidos tipo baliza Sputnik / Sputnik beacon beeps" style="background:rgba(6,24,54,.92);color:#ffb347;border:1px solid #ff8c1a;border-radius:999px;padding:7px 11px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)">▶ Sputnik</button>
   <button id="noiseBtn" type="button" aria-pressed="false" title="Ruido estático suave de banda y QRN / Soft band static and QRN" style="background:rgba(6,24,54,.92);color:#ffb347;border:1px solid #ff8c1a;border-radius:999px;padding:7px 11px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)">▶ Ruido / Noise</button>
@@ -187,13 +188,14 @@ section[id]{scroll-margin-top:24px}
 (function(){
   var panel=document.getElementById('eb1fSoundPanel');
   var buttons={
+    music:document.getElementById('musicBtn'),
     duga:document.getElementById('dugaBtn'),
     sputnik:document.getElementById('sputnikBtn'),
     noise:document.getElementById('noiseBtn')
   };
-  var labels={duga:'Duga-3',sputnik:'Sputnik',noise:'Ruido / Noise'};
-  var active={duga:false,sputnik:false,noise:false};
-  var timers={duga:null,sputnik:null,crackle:null};
+  var labels={music:'Música / Music',duga:'Duga-3',sputnik:'Sputnik',noise:'Ruido / Noise'};
+  var active={music:false,duga:false,sputnik:false,noise:false};
+  var timers={music:null,duga:null,sputnik:null,crackle:null};
   var ctx=null,master=null,dugaCount=0,noiseNodes=null;
 
   function ensureContext(){
@@ -212,7 +214,7 @@ section[id]{scroll-margin-top:24px}
         master.connect(ctx.destination);
       }
     }
-    if(ctx.state==='suspended')ctx.resume();
+    if(ctx.state==='suspended'){var rp=ctx.resume();if(rp&&rp.catch)rp.catch(function(){});}
     return true;
   }
 
@@ -223,12 +225,12 @@ section[id]{scroll-margin-top:24px}
     }catch(e){}
   }
   function loadPrefs(){
-    var prefs={duga:false,sputnik:false,noise:false};
+    var prefs={music:true,duga:false,sputnik:false,noise:false};
     try{
       var saved=localStorage.getItem('eb1f-sounds-v1');
       if(saved){
         var parsed=JSON.parse(saved);
-        prefs.duga=!!parsed.duga;prefs.sputnik=!!parsed.sputnik;prefs.noise=!!parsed.noise;
+        prefs.music=parsed.music!==false;prefs.duga=!!parsed.duga;prefs.sputnik=!!parsed.sputnik;prefs.noise=!!parsed.noise;
       }else if(localStorage.getItem('eb1f-duga')==='1'){
         prefs.duga=true;
       }
@@ -333,11 +335,88 @@ section[id]{scroll-margin-top:24px}
     }catch(e){}
   }
 
+
+  // Música espacial original estilo Jean-Michel Jarre: sintetizadores
+  // WebAudio (pads, arpegio y bajo con eco), sin copiar ninguna obra.
+  var musicNodes=null,musicStepCount=0;
+  var musicChords=[[57,60,64,69],[53,57,60,65],[50,53,57,62],[52,56,59,64]]; // Am–F–Dm–E
+  var musicPattern=[0,1,2,3,2,3,1,2];
+  function midiFreq(m){return 440*Math.pow(2,(m-69)/12);}
+  function musicNote(note,start,dur,type,vol,cutoff){
+    var osc=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
+    osc.type=type;osc.frequency.value=midiFreq(note);
+    f.type='lowpass';f.Q.value=0.8;
+    f.frequency.setValueAtTime(cutoff,start);
+    f.frequency.exponentialRampToValueAtTime(Math.max(300,cutoff*0.35),start+dur);
+    g.gain.setValueAtTime(0.0001,start);
+    g.gain.exponentialRampToValueAtTime(vol,start+0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001,start+dur);
+    osc.connect(f);f.connect(g);g.connect(musicNodes.gain);g.connect(musicNodes.delay);
+    osc.start(start);osc.stop(start+dur+0.05);
+  }
+  function musicPad(chord,start,dur){
+    chord.slice(0,3).forEach(function(note,i){
+      [-6,5].forEach(function(detune){
+        var osc=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
+        osc.type=i===0?'triangle':'sawtooth';
+        osc.frequency.value=midiFreq(note);osc.detune.value=detune;
+        f.type='lowpass';f.Q.value=0.6;
+        f.frequency.setValueAtTime(500,start);
+        f.frequency.linearRampToValueAtTime(1400,start+dur*0.55);
+        f.frequency.linearRampToValueAtTime(600,start+dur);
+        g.gain.setValueAtTime(0.0001,start);
+        g.gain.exponentialRampToValueAtTime(0.028,start+0.8);
+        g.gain.setValueAtTime(0.028,start+Math.max(0.85,dur-0.7));
+        g.gain.exponentialRampToValueAtTime(0.0001,start+dur);
+        osc.connect(f);f.connect(g);g.connect(musicNodes.gain);
+        osc.start(start);osc.stop(start+dur+0.05);
+      });
+    });
+  }
+  function musicStep(){
+    if(!ctx||!active.music||!musicNodes||ctx.state!=='running')return;
+    var step=musicStepCount++;
+    var chord=musicChords[Math.floor(step/8)%musicChords.length];
+    var pos=step%8,t=ctx.currentTime+0.05;
+    if(pos===0)musicPad(chord,t,3.7);
+    if(pos===0||pos===4)musicNote(chord[0]-12,t,0.75,'triangle',0.16,700);
+    musicNote(chord[musicPattern[pos]]+12,t,0.42,pos%2?'square':'triangle',0.075,2600);
+    if(pos===7)musicNote(chord[3]+24,t,0.65,'sine',0.035,4200);
+  }
+  function startMusic(){
+    var g=ctx.createGain();
+    g.gain.setValueAtTime(0.0001,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.55,ctx.currentTime+1.4); // volumen bajo
+    g.connect(master);
+    var delay=ctx.createDelay(1.5),fb=ctx.createGain(),wet=ctx.createGain(),lp=ctx.createBiquadFilter();
+    delay.delayTime.value=0.39;fb.gain.value=0.34;wet.gain.value=0.22;
+    lp.type='lowpass';lp.frequency.value=2400;
+    delay.connect(lp);lp.connect(fb);fb.connect(delay);lp.connect(wet);wet.connect(g);
+    musicNodes={gain:g,delay:delay};
+    musicStepCount=0;musicStep();
+    timers.music=setInterval(musicStep,430);
+  }
+  function stopMusic(){
+    if(timers.music)clearInterval(timers.music);
+    timers.music=null;
+    if(!musicNodes)return;
+    var nodes=musicNodes,t=ctx.currentTime;
+    musicNodes=null;
+    try{
+      nodes.gain.gain.cancelScheduledValues(t);
+      nodes.gain.gain.setValueAtTime(Math.max(nodes.gain.gain.value,0.0001),t);
+      nodes.gain.gain.exponentialRampToValueAtTime(0.0001,t+0.4);
+      setTimeout(function(){try{nodes.gain.disconnect();nodes.delay.disconnect();}catch(e){}},600);
+    }catch(e){}
+  }
+
   function start(name,remember){
     if(active[name])return;
     if(!ensureContext())return;
     active[name]=true;
-    if(name==='duga'){
+    if(name==='music'){
+      startMusic();
+    }else if(name==='duga'){
       dugaCount=0;dugaPulse();timers.duga=setInterval(dugaPulse,100); // ~10 pulsaciones por segundo
     }else if(name==='sputnik'){
       sputnikPair();timers.sputnik=setInterval(sputnikPair,1500);
@@ -350,6 +429,7 @@ section[id]{scroll-margin-top:24px}
   function stop(name,remember){
     if(!active[name])return;
     active[name]=false;
+    if(name==='music')stopMusic();
     if(name==='duga'&&timers.duga){clearInterval(timers.duga);timers.duga=null;}
     if(name==='sputnik'&&timers.sputnik){clearInterval(timers.sputnik);timers.sputnik=null;}
     if(name==='noise')stopNoise();
@@ -364,16 +444,22 @@ section[id]{scroll-margin-top:24px}
     paint(name);
   });
 
-  // Los navegadores bloquean el autoplay con sonido: si el visitante dejó
-  // sonidos activados, arrancan en su primer clic o toque fuera del panel.
+  // La música intenta sonar al abrir la página. Si el navegador bloquea
+  // el autoplay con sonido, empieza en el primer toque, clic o tecla;
+  // lo mismo vale para los demás sonidos que el visitante dejara activados.
   var prefs=loadPrefs();
-  if(prefs.duga||prefs.sputnik||prefs.noise){
+  if(prefs.music)start('music',false);
+  if(prefs.music||prefs.duga||prefs.sputnik||prefs.noise){
     var kick=function(e){
-      if(panel.contains(e.target))return;
+      if(e.target&&panel.contains(e.target))return;
       document.removeEventListener('pointerdown',kick);
-      Object.keys(prefs).forEach(function(name){if(prefs[name])start(name,false);});
+      document.removeEventListener('keydown',kick);
+      ensureContext();
+      var now=loadPrefs();
+      Object.keys(now).forEach(function(name){if(now[name]&&!active[name])start(name,false);});
     };
     document.addEventListener('pointerdown',kick);
+    document.addEventListener('keydown',kick);
   }
 })();
 </script>
