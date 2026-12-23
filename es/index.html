@@ -2287,17 +2287,19 @@ coax();swr();azdist();dipole();dbmw();wdbm();
 <link rel="stylesheet" href="../assets/hatch-maps.css">
 <style>
 .logdx{margin:18px 0}
-.logdx .logdx-map{width:100%;height:min(68vh,560px);min-height:380px;border:2px solid #ff8c1a;border-radius:12px;overflow:hidden;background:#081426}
+.logdx .logdx-map{width:100%;height:min(72vh,620px);min-height:420px;border:2px solid #315b7d;border-radius:8px;overflow:hidden;background:#050b14;box-shadow:0 0 0 1px #0b2239,0 10px 28px rgba(0,0,0,.45)}
+.logdx .logdx-legend{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;align-items:center;margin:10px auto 4px;padding:9px 12px;max-width:900px;background:#071525;border:1px solid #315b7d;border-radius:8px;color:#eaf6ff;font-size:.88rem}
+.logdx .logdx-legend span{display:inline-flex;align-items:center;gap:6px}.logdx .logdx-legend i{display:inline-block;width:22px;height:4px;border-radius:99px;box-shadow:0 0 7px currentColor}.logdx .logdx-legend i.home-dot{width:11px;height:11px;background:#fff;border:3px solid #ff4040;border-radius:50%}
 .logdx .logdx-detail{background:#0d2138;border:2px solid #ff8c1a;border-radius:12px;padding:14px 16px;margin:12px auto;max-width:760px;text-align:center}
 .logdx .logdx-detail b{font-size:1.35rem;color:#ffb347}
 .logdx .logdx-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px auto;max-width:900px}
 .logdx .logdx-chip{border:1px solid #ff8c1a;border-radius:999px;background:#12365f;color:#fff;padding:6px 10px;cursor:pointer;font-size:.85rem}
-.logdx .logdx-home{font-size:26px;line-height:1;color:#ffd35c;text-shadow:0 0 4px #000,0 0 8px #ff8c1a;transform:translateY(8px)}
+.logdx .logdx-home{width:18px;height:18px;border:4px solid #fff;border-radius:50%;background:#ff2020;box-shadow:0 0 0 2px #ff2020,0 0 16px #ff4040;transform:translateY(9px);cursor:pointer}
 .logdx .logdx-attr{text-align:center;font-size:.8rem;opacity:.85}
 </style>
-<h3>Mapa interactivo de DX logrados</h3>
-<p>Mapa mundial realista, con costas y fronteras reales: arrastra para desplazar, usa la rueda del ratón, los controles del mapa o pellizca con dos dedos para acercar. Al acercarte aparecen los nombres de cada entidad DX; toca un punto para ver sus QSO. El tamaño del punto crece con los QSO y la estrella marca IN52MO.</p>
-<figure style="margin:14px auto;max-width:960px"><div class="logdx-map" role="img" aria-label="Mapa mundial realista navegable de entidades DX trabajadas por EB1F y EB1DJ"></div></figure>
+<h3>Mapa interactivo de DX logrados · estilo PSK Reporter</h3>
+<p>Mapa mundi político oscuro y realista, estilo PSK Reporter: cada línea une IN52MO con una entidad DX representada y su color indica el volumen de QSO. Arrastra para desplazar; usa la rueda del ratón, los controles o pellizca con dos dedos para ampliar y ver países y nombres con definición. Toca un marcador o una línea para ver el detalle; la estrella marca IN52MO.</p><div class="logdx-legend" aria-label="Leyenda de colores por QSO"><span><i style="background:#ff4040"></i>≥10.000 QSO</span><span><i style="background:#ff9500"></i>4.000–9.999</span><span><i style="background:#ffd60a"></i>2.000–3.999</span><span><i style="background:#00e5ff"></i>1 QSO</span><span><i class="home-dot"></i>IN52MO</span></div>
+<figure style="margin:14px auto;max-width:960px"><div class="logdx-map" role="img" aria-label="Mapa mundi oscuro estilo PSK Reporter con líneas desde IN52MO a entidades DX trabajadas por EB1F y EB1DJ"></div></figure>
 <div class="logdx-detail" aria-live="polite">Toca una entidad del mapa para ver su detalle.</div>
 <div class="logdx-fallback" hidden><p>El mapa no se pudo cargar; aquí está la lista de entidades representadas:</p></div>
 <div class="logdx-chips"><button type="button" class="logdx-chip" data-name="Estados Unidos" data-qso="54608">Estados Unidos · 54.608</button><button type="button" class="logdx-chip" data-name="Alemania" data-qso="18232">Alemania · 18.232</button><button type="button" class="logdx-chip" data-name="Inglaterra" data-qso="17420">Inglaterra · 17.420</button><button type="button" class="logdx-chip" data-name="España" data-qso="12795">España · 12.795</button><button type="button" class="logdx-chip" data-name="Italia" data-qso="12208">Italia · 12.208</button><button type="button" class="logdx-chip" data-name="Países Bajos" data-qso="7468">Países Bajos · 7.468</button><button type="button" class="logdx-chip" data-name="Canadá" data-qso="6092">Canadá · 6.092</button><button type="button" class="logdx-chip" data-name="Polonia" data-qso="6043">Polonia · 6.043</button><button type="button" class="logdx-chip" data-name="Rusia europea" data-qso="5377">Rusia europea · 5.377</button><button type="button" class="logdx-chip" data-name="Francia" data-qso="4731">Francia · 4.731</button><button type="button" class="logdx-chip" data-name="Brasil" data-qso="3900">Brasil · 3.900</button><button type="button" class="logdx-chip" data-name="Bélgica" data-qso="3134">Bélgica · 3.134</button><button type="button" class="logdx-chip" data-name="Argentina" data-qso="2550">Argentina · 2.550</button><button type="button" class="logdx-chip" data-name="Islas Canarias" data-qso="2273">Islas Canarias · 2.273</button><button type="button" class="logdx-chip" data-name="Ucrania" data-qso="2114">Ucrania · 2.114</button><button type="button" class="logdx-chip" data-name="Samoa Americana" data-qso="1">Samoa Americana · 1</button><button type="button" class="logdx-chip" data-name="República Democrática Alemana (entidad suprimida)" data-qso="1">República Democrática Alemana (entidad suprimida) · 1</button><button type="button" class="logdx-chip" data-name="Nauru" data-qso="1">Nauru · 1</button><button type="button" class="logdx-chip" data-name="Samoa" data-qso="1">Samoa · 1</button><button type="button" class="logdx-chip" data-name="Isla Swains" data-qso="1">Isla Swains · 1</button><button type="button" class="logdx-chip" data-name="Isla Bouvet" data-qso="1">Isla Bouvet · 1</button><button type="button" class="logdx-chip" data-name="Islas Crozet" data-qso="1">Islas Crozet · 1</button><button type="button" class="logdx-chip" data-name="Agalega y San Brandón" data-qso="1">Agalega y San Brandón · 1</button><button type="button" class="logdx-chip" data-name="Annobón" data-qso="1">Annobón · 1</button><button type="button" class="logdx-chip" data-name="Rotuma" data-qso="1">Rotuma · 1</button><button type="button" class="logdx-chip" data-name="Arrecife Mellish" data-qso="1">Arrecife Mellish · 1</button><button type="button" class="logdx-chip" data-name="Isla Desecheo" data-qso="1">Isla Desecheo · 1</button><button type="button" class="logdx-chip" data-name="Isla Navassa" data-qso="1">Isla Navassa · 1</button><button type="button" class="logdx-chip" data-name="Micronesia" data-qso="1">Micronesia · 1</button><button type="button" class="logdx-chip" data-name="Islas Subantárticas de Nueva Zelanda" data-qso="1">Islas Subantárticas de Nueva Zelanda · 1</button></div>
@@ -2318,17 +2320,51 @@ function fmt(n){return n.toLocaleString('es-ES');}
 function show(name,qso){detail.innerHTML='<b>'+name+'</b><br>'+fmt(+qso)+' QSO';}
 root.querySelectorAll('.logdx-chip').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.name,b.dataset.qso);});});
 var data={"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-98.6, 39.8]}, "properties": {"name": "Estados Unidos", "qso": 54608, "radius": 20}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [10.4, 51.1]}, "properties": {"name": "Alemania", "qso": 18232, "radius": 15.3}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-1.5, 52.5]}, "properties": {"name": "Inglaterra", "qso": 17420, "radius": 15.0}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-3.6, 40.2]}, "properties": {"name": "España", "qso": 12795, "radius": 13.4}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [12.8, 42.8]}, "properties": {"name": "Italia", "qso": 12208, "radius": 13.2}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [5.3, 52.2]}, "properties": {"name": "Países Bajos", "qso": 7468, "radius": 11.2}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-106.3, 56.1]}, "properties": {"name": "Canadá", "qso": 6092, "radius": 10.5}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [19.4, 51.9]}, "properties": {"name": "Polonia", "qso": 6043, "radius": 10.5}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [37.6, 55.8]}, "properties": {"name": "Rusia europea", "qso": 5377, "radius": 10.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [2.5, 46.6]}, "properties": {"name": "Francia", "qso": 4731, "radius": 9.7}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-52.9, -10.8]}, "properties": {"name": "Brasil", "qso": 3900, "radius": 9.2}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [4.6, 50.6]}, "properties": {"name": "Bélgica", "qso": 3134, "radius": 8.7}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-65.2, -35.4]}, "properties": {"name": "Argentina", "qso": 2550, "radius": 8.2}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-16.6, 28.3]}, "properties": {"name": "Islas Canarias", "qso": 2273, "radius": 8.0}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [31.5, 49.0]}, "properties": {"name": "Ucrania", "qso": 2114, "radius": 7.8}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-170.7, -14.3]}, "properties": {"name": "Samoa Americana", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [13.4, 52.5]}, "properties": {"name": "República Democrática Alemana (entidad suprimida)", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [166.92, -0.52]}, "properties": {"name": "Nauru", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-172.1, -13.8]}, "properties": {"name": "Samoa", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-171.08, -11.05]}, "properties": {"name": "Isla Swains", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [3.35, -54.42]}, "properties": {"name": "Isla Bouvet", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [51.9, -46.4]}, "properties": {"name": "Islas Crozet", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [56.6, -10.4]}, "properties": {"name": "Agalega y San Brandón", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [5.63, -1.43]}, "properties": {"name": "Annobón", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [177.08, -12.5]}, "properties": {"name": "Rotuma", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [155.8, -17.4]}, "properties": {"name": "Arrecife Mellish", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-67.48, 18.38]}, "properties": {"name": "Isla Desecheo", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-75.01, 18.4]}, "properties": {"name": "Isla Navassa", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [158.2, 6.9]}, "properties": {"name": "Micronesia", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [166.0, -50.8]}, "properties": {"name": "Islas Subantárticas de Nueva Zelanda", "qso": 1, "radius": 4.1}}]};
+
+var home=[-8.958,42.604];
+function qsoColor(q){return q>=10000?'#ff4040':q>=4000?'#ff9500':q>=2000?'#ffd60a':'#00e5ff';}
+function rad(d){return d*Math.PI/180;}
+function vec(c){var lo=rad(c[0]),la=rad(c[1]);return [Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)];}
+function greatCircle(a,b){
+ var A=vec(a),B=vec(b),dot=Math.max(-1,Math.min(1,A[0]*B[0]+A[1]*B[1]+A[2]*B[2])),ang=Math.acos(dot),sin=Math.sin(ang),parts=[],part=[],prev=null;
+ for(var i=0;i<=144;i++){
+  var t=i/144,x,y,z;
+  if(sin<1e-8){x=A[0];y=A[1];z=A[2];}
+  else{var wa=Math.sin((1-t)*ang)/sin,wb=Math.sin(t*ang)/sin;x=A[0]*wa+B[0]*wb;y=A[1]*wa+B[1]*wb;z=A[2]*wa+B[2]*wb;}
+  var lng=Math.atan2(y,x)*180/Math.PI,lat=Math.asin(Math.max(-1,Math.min(1,z)))*180/Math.PI;
+  if(prev!==null&&Math.abs(lng-prev)>180){if(part.length>1)parts.push(part);part=[];}
+  part.push([lng,lat]);prev=lng;
+ }
+ if(part.length>1)parts.push(part);
+ return parts;
+}
+data.features.forEach(function(f){
+ var q=+f.properties.qso;
+ f.properties.color=qsoColor(q);
+ f.properties.radius=q>=10000?8:q>=4000?6.5:q>=2000?5.5:4;
+ f.properties.lineWidth=q>=10000?2.4:q>=4000?1.9:q>=2000?1.5:1.1;
+});
+var lines={type:'FeatureCollection',features:data.features.map(function(f){
+ return {type:'Feature',geometry:{type:'MultiLineString',coordinates:greatCircle(home,f.geometry.coordinates)},properties:{name:f.properties.name,qso:f.properties.qso,color:f.properties.color,lineWidth:f.properties.lineWidth}};
+})};
 function unavailable(){root.querySelector('.logdx-map').hidden=true;root.querySelector('.logdx-fallback').hidden=false;}
 if(!window.MapHelpers||!window.HatchMaps){unavailable();return;}
 MapHelpers.mountMap(root.querySelector('.logdx-map'),{
  places:[{label:'IN52MO',lat:42.604,lng:-8.958}],
- marker:function(){return '<div class="logdx-home" title="IN52MO">★</div>';},
- center:{lat:22,lng:12},zoom:1.35,minZoom:0,maxZoom:12,baseStyle:'dark',
+ marker:function(){return '<div class="logdx-home" title="IN52MO" aria-label="IN52MO"></div>';},
+ center:{lat:24,lng:10},zoom:1.25,minZoom:0,maxZoom:12,baseStyle:'dark',
  tooltip:function(f){return f.properties.name+': '+fmt(+f.properties.qso)+' QSO';},
- overlays:[{id:'dx-entities',data:data,layers:[
-  {id:'dx-points',type:'circle',source:'dx-entities',paint:{'circle-radius':['get','radius'],'circle-color':'#ff8c1a','circle-opacity':0.82,'circle-stroke-width':1.6,'circle-stroke-color':'#ffd35c'}},
-  {id:'dx-labels',type:'symbol',source:'dx-entities',minzoom:2.6,layout:{'text-field':['get','name'],'text-font':['Optimistic-SemiBold','NotoSans-Kurrent-Regular'],'text-size':12,'text-anchor':'top','text-offset':[0,0.7],'text-max-width':9,'text-allow-overlap':false,'text-optional':true},paint:{'text-color':'#ffffff','text-halo-color':'#081426','text-halo-width':1.8}}
- ]}]
+ overlays:[
+  {id:'dx-lines',data:lines,layers:[
+   {id:'dx-lines-glow',type:'line',source:'dx-lines',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','color'],'line-width':['*',['get','lineWidth'],3.2],'line-opacity':0.16,'line-blur':2}},
+   {id:'dx-lines-main',type:'line',source:'dx-lines',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','color'],'line-width':['get','lineWidth'],'line-opacity':0.88}}
+  ]},
+  {id:'dx-entities',data:data,layers:[
+   {id:'dx-points-glow',type:'circle',source:'dx-entities',paint:{'circle-radius':['*',['get','radius'],2.1],'circle-color':['get','color'],'circle-opacity':0.18,'circle-blur':0.7}},
+   {id:'dx-points',type:'circle',source:'dx-entities',paint:{'circle-radius':['get','radius'],'circle-color':['get','color'],'circle-opacity':0.95,'circle-stroke-width':1.5,'circle-stroke-color':'#ffffff'}},
+   {id:'dx-labels',type:'symbol',source:'dx-entities',minzoom:2.2,layout:{'text-field':['get','name'],'text-font':['Optimistic-SemiBold','NotoSans-Kurrent-Regular'],'text-size':12,'text-anchor':'top','text-offset':[0,0.7],'text-max-width':9,'text-allow-overlap':false,'text-optional':true},paint:{'text-color':'#ffffff','text-halo-color':'#020914','text-halo-width':2}}
+  ]}
+ ]
 },unavailable);
 root.querySelector('.logdx-map').addEventListener('click',function(e){
  var t=e.target.closest&&e.target.closest('.logdx-home');if(t)detail.innerHTML='<b>IN52MO</b><br>QTH de EB-1-F';
