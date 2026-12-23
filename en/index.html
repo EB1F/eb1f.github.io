@@ -104,6 +104,7 @@ section[id]{scroll-margin-top:24px}
         "https://www.qrz.com/db/EB1F",
         "https://www.youtube.com/@EB1Fox",
         "https://www.facebook.com/EB1Fox",
+        "https://www.facebook.com/EB1F.JANO",
         "https://www.instagram.com/eb1fox",
         "https://eb1f.github.io/"
       ]
@@ -138,6 +139,7 @@ section[id]{scroll-margin-top:24px}
         "https://www.qrz.com/db/EB1F",
         "https://www.youtube.com/@EB1Fox",
         "https://www.facebook.com/EB1Fox",
+        "https://www.facebook.com/EB1F.JANO",
         "https://www.instagram.com/eb1fox",
         "https://eb1f.github.io/"
       ]
@@ -2285,17 +2287,19 @@ coax();swr();azdist();dipole();dbmw();wdbm();
 <link rel="stylesheet" href="../assets/hatch-maps.css">
 <style>
 .logdx{margin:18px 0}
-.logdx .logdx-map{width:100%;height:min(68vh,560px);min-height:380px;border:2px solid #ff8c1a;border-radius:12px;overflow:hidden;background:#081426}
+.logdx .logdx-map{width:100%;height:min(72vh,620px);min-height:420px;border:2px solid #315b7d;border-radius:8px;overflow:hidden;background:#050b14;box-shadow:0 0 0 1px #0b2239,0 10px 28px rgba(0,0,0,.45)}
+.logdx .logdx-legend{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;align-items:center;margin:10px auto 4px;padding:9px 12px;max-width:900px;background:#071525;border:1px solid #315b7d;border-radius:8px;color:#eaf6ff;font-size:.88rem}
+.logdx .logdx-legend span{display:inline-flex;align-items:center;gap:6px}.logdx .logdx-legend i{display:inline-block;width:22px;height:4px;border-radius:99px;box-shadow:0 0 7px currentColor}.logdx .logdx-legend i.home-dot{width:11px;height:11px;background:#fff;border:3px solid #ff4040;border-radius:50%}
 .logdx .logdx-detail{background:#0d2138;border:2px solid #ff8c1a;border-radius:12px;padding:14px 16px;margin:12px auto;max-width:760px;text-align:center}
 .logdx .logdx-detail b{font-size:1.35rem;color:#ffb347}
 .logdx .logdx-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px auto;max-width:900px}
 .logdx .logdx-chip{border:1px solid #ff8c1a;border-radius:999px;background:#12365f;color:#fff;padding:6px 10px;cursor:pointer;font-size:.85rem}
-.logdx .logdx-home{font-size:26px;line-height:1;color:#ffd35c;text-shadow:0 0 4px #000,0 0 8px #ff8c1a;transform:translateY(8px)}
+.logdx .logdx-home{width:18px;height:18px;border:4px solid #fff;border-radius:50%;background:#ff2020;box-shadow:0 0 0 2px #ff2020,0 0 16px #ff4040;transform:translateY(9px);cursor:pointer}
 .logdx .logdx-attr{text-align:center;font-size:.8rem;opacity:.85}
 </style>
-<h3>Interactive map of DX worked</h3>
-<p>Realistic world map with real coastlines and borders: drag to pan, use the mouse wheel, the map controls or pinch with two fingers to zoom in. As you zoom in, each DX entity name appears; tap a point to see its QSOs. Point size grows with QSO count and the star marks IN52MO.</p>
-<figure style="margin:14px auto;max-width:960px"><div class="logdx-map" role="img" aria-label="Realistic navigable world map of DX entities worked by EB1F and EB1DJ"></div></figure>
+<h3>Interactive map of DX worked · PSK Reporter style</h3>
+<p>Dark, realistic political world map in PSK Reporter style: each line links IN52MO with a DX entity shown, coloured by QSO volume. Drag to pan; use the mouse wheel, map controls or pinch with two fingers to zoom in and see countries and names in detail. Tap a marker or line for details; the star marks IN52MO.</p><div class="logdx-legend" aria-label="QSO colour legend"><span><i style="background:#ff4040"></i>≥10,000 QSOs</span><span><i style="background:#ff9500"></i>4,000–9,999</span><span><i style="background:#ffd60a"></i>2,000–3,999</span><span><i style="background:#00e5ff"></i>1 QSO</span><span><i class="home-dot"></i>IN52MO</span></div>
+<figure style="margin:14px auto;max-width:960px"><div class="logdx-map" role="img" aria-label="Dark PSK Reporter-style world map with lines from IN52MO to DX entities worked by EB1F and EB1DJ"></div></figure>
 <div class="logdx-detail" aria-live="polite">Tap an entity on the map to see its details.</div>
 <div class="logdx-fallback" hidden><p>The map could not load; here is the list of entities shown:</p></div>
 <div class="logdx-chips"><button type="button" class="logdx-chip" data-name="United States" data-qso="54608">United States · 54,608</button><button type="button" class="logdx-chip" data-name="Germany" data-qso="18232">Germany · 18,232</button><button type="button" class="logdx-chip" data-name="England" data-qso="17420">England · 17,420</button><button type="button" class="logdx-chip" data-name="Spain" data-qso="12795">Spain · 12,795</button><button type="button" class="logdx-chip" data-name="Italy" data-qso="12208">Italy · 12,208</button><button type="button" class="logdx-chip" data-name="Netherlands" data-qso="7468">Netherlands · 7,468</button><button type="button" class="logdx-chip" data-name="Canada" data-qso="6092">Canada · 6,092</button><button type="button" class="logdx-chip" data-name="Poland" data-qso="6043">Poland · 6,043</button><button type="button" class="logdx-chip" data-name="European Russia" data-qso="5377">European Russia · 5,377</button><button type="button" class="logdx-chip" data-name="France" data-qso="4731">France · 4,731</button><button type="button" class="logdx-chip" data-name="Brazil" data-qso="3900">Brazil · 3,900</button><button type="button" class="logdx-chip" data-name="Belgium" data-qso="3134">Belgium · 3,134</button><button type="button" class="logdx-chip" data-name="Argentina" data-qso="2550">Argentina · 2,550</button><button type="button" class="logdx-chip" data-name="Canary Islands" data-qso="2273">Canary Islands · 2,273</button><button type="button" class="logdx-chip" data-name="Ukraine" data-qso="2114">Ukraine · 2,114</button><button type="button" class="logdx-chip" data-name="American Samoa" data-qso="1">American Samoa · 1</button><button type="button" class="logdx-chip" data-name="German Democratic Republic (deleted entity)" data-qso="1">German Democratic Republic (deleted entity) · 1</button><button type="button" class="logdx-chip" data-name="Nauru" data-qso="1">Nauru · 1</button><button type="button" class="logdx-chip" data-name="Samoa" data-qso="1">Samoa · 1</button><button type="button" class="logdx-chip" data-name="Swains Island" data-qso="1">Swains Island · 1</button><button type="button" class="logdx-chip" data-name="Bouvet Island" data-qso="1">Bouvet Island · 1</button><button type="button" class="logdx-chip" data-name="Crozet Islands" data-qso="1">Crozet Islands · 1</button><button type="button" class="logdx-chip" data-name="Agalega & St Brandon" data-qso="1">Agalega & St Brandon · 1</button><button type="button" class="logdx-chip" data-name="Annobon" data-qso="1">Annobon · 1</button><button type="button" class="logdx-chip" data-name="Rotuma" data-qso="1">Rotuma · 1</button><button type="button" class="logdx-chip" data-name="Mellish Reef" data-qso="1">Mellish Reef · 1</button><button type="button" class="logdx-chip" data-name="Desecheo Island" data-qso="1">Desecheo Island · 1</button><button type="button" class="logdx-chip" data-name="Navassa Island" data-qso="1">Navassa Island · 1</button><button type="button" class="logdx-chip" data-name="Micronesia" data-qso="1">Micronesia · 1</button><button type="button" class="logdx-chip" data-name="New Zealand Subantarctic Islands" data-qso="1">New Zealand Subantarctic Islands · 1</button></div>
@@ -2316,17 +2320,51 @@ function fmt(n){return n.toLocaleString('en-GB');}
 function show(name,qso){detail.innerHTML='<b>'+name+'</b><br>'+fmt(+qso)+' QSO';}
 root.querySelectorAll('.logdx-chip').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.name,b.dataset.qso);});});
 var data={"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-98.6, 39.8]}, "properties": {"name": "United States", "qso": 54608, "radius": 20}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [10.4, 51.1]}, "properties": {"name": "Germany", "qso": 18232, "radius": 15.3}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-1.5, 52.5]}, "properties": {"name": "England", "qso": 17420, "radius": 15.0}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-3.6, 40.2]}, "properties": {"name": "Spain", "qso": 12795, "radius": 13.4}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [12.8, 42.8]}, "properties": {"name": "Italy", "qso": 12208, "radius": 13.2}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [5.3, 52.2]}, "properties": {"name": "Netherlands", "qso": 7468, "radius": 11.2}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-106.3, 56.1]}, "properties": {"name": "Canada", "qso": 6092, "radius": 10.5}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [19.4, 51.9]}, "properties": {"name": "Poland", "qso": 6043, "radius": 10.5}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [37.6, 55.8]}, "properties": {"name": "European Russia", "qso": 5377, "radius": 10.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [2.5, 46.6]}, "properties": {"name": "France", "qso": 4731, "radius": 9.7}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-52.9, -10.8]}, "properties": {"name": "Brazil", "qso": 3900, "radius": 9.2}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [4.6, 50.6]}, "properties": {"name": "Belgium", "qso": 3134, "radius": 8.7}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-65.2, -35.4]}, "properties": {"name": "Argentina", "qso": 2550, "radius": 8.2}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-16.6, 28.3]}, "properties": {"name": "Canary Islands", "qso": 2273, "radius": 8.0}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [31.5, 49.0]}, "properties": {"name": "Ukraine", "qso": 2114, "radius": 7.8}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-170.7, -14.3]}, "properties": {"name": "American Samoa", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [13.4, 52.5]}, "properties": {"name": "German Democratic Republic (deleted entity)", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [166.92, -0.52]}, "properties": {"name": "Nauru", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-172.1, -13.8]}, "properties": {"name": "Samoa", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-171.08, -11.05]}, "properties": {"name": "Swains Island", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [3.35, -54.42]}, "properties": {"name": "Bouvet Island", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [51.9, -46.4]}, "properties": {"name": "Crozet Islands", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [56.6, -10.4]}, "properties": {"name": "Agalega & St Brandon", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [5.63, -1.43]}, "properties": {"name": "Annobon", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [177.08, -12.5]}, "properties": {"name": "Rotuma", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [155.8, -17.4]}, "properties": {"name": "Mellish Reef", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-67.48, 18.38]}, "properties": {"name": "Desecheo Island", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-75.01, 18.4]}, "properties": {"name": "Navassa Island", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [158.2, 6.9]}, "properties": {"name": "Micronesia", "qso": 1, "radius": 4.1}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [166.0, -50.8]}, "properties": {"name": "New Zealand Subantarctic Islands", "qso": 1, "radius": 4.1}}]};
+
+var home=[-8.958,42.604];
+function qsoColor(q){return q>=10000?'#ff4040':q>=4000?'#ff9500':q>=2000?'#ffd60a':'#00e5ff';}
+function rad(d){return d*Math.PI/180;}
+function vec(c){var lo=rad(c[0]),la=rad(c[1]);return [Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)];}
+function greatCircle(a,b){
+ var A=vec(a),B=vec(b),dot=Math.max(-1,Math.min(1,A[0]*B[0]+A[1]*B[1]+A[2]*B[2])),ang=Math.acos(dot),sin=Math.sin(ang),parts=[],part=[],prev=null;
+ for(var i=0;i<=144;i++){
+  var t=i/144,x,y,z;
+  if(sin<1e-8){x=A[0];y=A[1];z=A[2];}
+  else{var wa=Math.sin((1-t)*ang)/sin,wb=Math.sin(t*ang)/sin;x=A[0]*wa+B[0]*wb;y=A[1]*wa+B[1]*wb;z=A[2]*wa+B[2]*wb;}
+  var lng=Math.atan2(y,x)*180/Math.PI,lat=Math.asin(Math.max(-1,Math.min(1,z)))*180/Math.PI;
+  if(prev!==null&&Math.abs(lng-prev)>180){if(part.length>1)parts.push(part);part=[];}
+  part.push([lng,lat]);prev=lng;
+ }
+ if(part.length>1)parts.push(part);
+ return parts;
+}
+data.features.forEach(function(f){
+ var q=+f.properties.qso;
+ f.properties.color=qsoColor(q);
+ f.properties.radius=q>=10000?8:q>=4000?6.5:q>=2000?5.5:4;
+ f.properties.lineWidth=q>=10000?2.4:q>=4000?1.9:q>=2000?1.5:1.1;
+});
+var lines={type:'FeatureCollection',features:data.features.map(function(f){
+ return {type:'Feature',geometry:{type:'MultiLineString',coordinates:greatCircle(home,f.geometry.coordinates)},properties:{name:f.properties.name,qso:f.properties.qso,color:f.properties.color,lineWidth:f.properties.lineWidth}};
+})};
 function unavailable(){root.querySelector('.logdx-map').hidden=true;root.querySelector('.logdx-fallback').hidden=false;}
 if(!window.MapHelpers||!window.HatchMaps){unavailable();return;}
 MapHelpers.mountMap(root.querySelector('.logdx-map'),{
  places:[{label:'IN52MO',lat:42.604,lng:-8.958}],
- marker:function(){return '<div class="logdx-home" title="IN52MO">★</div>';},
- center:{lat:22,lng:12},zoom:1.35,minZoom:0,maxZoom:12,baseStyle:'dark',
+ marker:function(){return '<div class="logdx-home" title="IN52MO" aria-label="IN52MO"></div>';},
+ center:{lat:24,lng:10},zoom:1.25,minZoom:0,maxZoom:12,baseStyle:'dark',
  tooltip:function(f){return f.properties.name+': '+fmt(+f.properties.qso)+' QSO';},
- overlays:[{id:'dx-entities',data:data,layers:[
-  {id:'dx-points',type:'circle',source:'dx-entities',paint:{'circle-radius':['get','radius'],'circle-color':'#ff8c1a','circle-opacity':0.82,'circle-stroke-width':1.6,'circle-stroke-color':'#ffd35c'}},
-  {id:'dx-labels',type:'symbol',source:'dx-entities',minzoom:2.6,layout:{'text-field':['get','name'],'text-font':['Optimistic-SemiBold','NotoSans-Kurrent-Regular'],'text-size':12,'text-anchor':'top','text-offset':[0,0.7],'text-max-width':9,'text-allow-overlap':false,'text-optional':true},paint:{'text-color':'#ffffff','text-halo-color':'#081426','text-halo-width':1.8}}
- ]}]
+ overlays:[
+  {id:'dx-lines',data:lines,layers:[
+   {id:'dx-lines-glow',type:'line',source:'dx-lines',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','color'],'line-width':['*',['get','lineWidth'],3.2],'line-opacity':0.16,'line-blur':2}},
+   {id:'dx-lines-main',type:'line',source:'dx-lines',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','color'],'line-width':['get','lineWidth'],'line-opacity':0.88}}
+  ]},
+  {id:'dx-entities',data:data,layers:[
+   {id:'dx-points-glow',type:'circle',source:'dx-entities',paint:{'circle-radius':['*',['get','radius'],2.1],'circle-color':['get','color'],'circle-opacity':0.18,'circle-blur':0.7}},
+   {id:'dx-points',type:'circle',source:'dx-entities',paint:{'circle-radius':['get','radius'],'circle-color':['get','color'],'circle-opacity':0.95,'circle-stroke-width':1.5,'circle-stroke-color':'#ffffff'}},
+   {id:'dx-labels',type:'symbol',source:'dx-entities',minzoom:2.2,layout:{'text-field':['get','name'],'text-font':['Optimistic-SemiBold','NotoSans-Kurrent-Regular'],'text-size':12,'text-anchor':'top','text-offset':[0,0.7],'text-max-width':9,'text-allow-overlap':false,'text-optional':true},paint:{'text-color':'#ffffff','text-halo-color':'#020914','text-halo-width':2}}
+  ]}
+ ]
 },unavailable);
 root.querySelector('.logdx-map').addEventListener('click',function(e){
  var t=e.target.closest&&e.target.closest('.logdx-home');if(t)detail.innerHTML='<b>IN52MO</b><br>EB-1-F home QTH';
@@ -2464,6 +2502,7 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
 <a class="btn" href="https://www.qrz.com/db/EB1F" target="_blank" rel="noopener">QRZ · EB1F</a>
 <a class="btn" href="https://www.youtube.com/@EB1Fox" target="_blank" rel="noopener">YouTube · @EB1Fox</a>
 <a class="btn" href="https://www.facebook.com/EB1Fox" target="_blank" rel="noopener">Facebook · EB1Fox</a>
+<a class="btn" href="https://www.facebook.com/EB1F.JANO" target="_blank" rel="noopener">Personal Facebook · EB1F.JANO</a>
 <a class="btn" href="https://www.instagram.com/eb1fox" target="_blank" rel="noopener">Instagram · @eb1fox</a>
 </p>
 </section>
