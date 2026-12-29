@@ -3542,10 +3542,10 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
 <style id="eb1f-skedchat-css">
 #eb1fChat{position:fixed;right:14px;bottom:14px;z-index:99999;width:min(340px,calc(100vw - 28px));font-family:Arial,Helvetica,sans-serif;color:#fff}
 #eb1fChat *{box-sizing:border-box}
-#eb1fChatToggle{margin-left:auto;display:block;background:#ff7a00;color:#111;border:2px solid #ffd28a;border-radius:999px;padding:12px 18px;font-weight:900;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 18px rgba(255,122,0,.75)}
+#eb1fChatToggle{margin-left:auto;display:block;background:#ff7a00;color:#111;border:2px solid #ffd28a;border-radius:999px;padding:12px 18px;font-weight:900;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 18px rgba(255,122,0,.75);max-width:100%;overflow-wrap:anywhere}
 #eb1fChatPanel{display:none;margin-top:10px;background:rgba(5,18,35,.97);border:2px solid #ff7a00;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.55)}
 #eb1fChat.open #eb1fChatPanel{display:block}
-#eb1fChatHead{padding:12px 14px;background:linear-gradient(90deg,#062a4d,#0a4d7a);border-bottom:1px solid #ff7a00}
+#eb1fChatHead{padding:12px 14px;background:linear-gradient(90deg,#062a4d,#0a4d7a);border-bottom:1px solid #ff7a00;overflow-wrap:anywhere}
 #eb1fChatHead b{display:block;font-size:17px;letter-spacing:.08em;color:#ffb347}
 #eb1fChatHead span{display:block;font-size:12px;color:#dff3ff;margin-top:2px}
 #eb1fChatStatus{font-size:11px!important;color:#8dff9a!important}
@@ -3554,14 +3554,15 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
 .eb1fMsg b{color:#ffb347;font-size:12px} .eb1fMsg time{color:#9fd8ff;font-size:11px;margin-left:6px}
 .eb1fMsg p{margin:3px 0 0;font-size:14px;line-height:1.35}
 #eb1fChatForm{padding:10px;display:grid;gap:8px}
-#eb1fChat input{width:100%;border:1px solid #3aa0d8;border-radius:10px;padding:10px;background:#fff;color:#111;font-size:14px}
-#eb1fChatRow{display:grid;grid-template-columns:1fr auto;gap:8px}
+#eb1fChat input{width:100%;min-width:0;border:1px solid #3aa0d8;border-radius:10px;padding:10px;background:#fff;color:#111;font-size:14px}
+#eb1fChatRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 #eb1fChatSend{background:#ff7a00;color:#111;border:0;border-radius:10px;padding:10px 16px;font-weight:900;cursor:pointer}
-#eb1fChatNote{font-size:11px;line-height:1.35;color:#cfeaff;padding:0 12px 12px}
+#eb1fChatNote{font-size:11px;line-height:1.35;color:#cfeaff;padding:0 12px 12px;overflow-wrap:anywhere}
 #eb1fChatSound{float:right;background:transparent;color:#fff;border:1px solid #3aa0d8;border-radius:999px;padding:3px 9px;cursor:pointer;font-size:11px}
 @keyframes eb1fChatFlash{0%{box-shadow:0 0 0 rgba(255,122,0,0)}50%{box-shadow:0 0 34px rgba(255,122,0,1)}100%{box-shadow:0 12px 40px rgba(0,0,0,.55)}}
 #eb1fChat.flash #eb1fChatPanel,#eb1fChat.flash #eb1fChatToggle{animation:eb1fChatFlash .7s ease 2}
 @media(max-width:900px){#eb1fChat{right:10px;bottom:10px}#eb1fChatMsgs{height:240px}}
+@media print{#eb1fChat{display:none!important}}
 </style>
 <div id="eb1fChat" aria-live="polite">
  <button id="eb1fChatToggle" type="button">💬 SKED CHAT</button>
@@ -3577,32 +3578,171 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
 </div>
 <script id="eb1f-skedchat-js">
 (function(){
- var box=document.getElementById('eb1fChat'),msgs=document.getElementById('eb1fChatMsgs'),status=document.getElementById('eb1fChatStatus');
- var nick=document.getElementById('eb1fChatNick'),text=document.getElementById('eb1fChatText'),soundOn=true,audio=null;
- var myId=Math.random().toString(36).slice(2)+Date.now().toString(36),seen={},client=null,connected=false,bi=0,timer=null;
- var en=document.documentElement.lang==='en';
- nick.value=localStorage.getItem('eb1fChatNick')||'';
- function beep(){if(!soundOn)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();var o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(.18,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.35);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.36);}catch(e){}}
- document.getElementById('eb1fChatToggle').onclick=function(){box.classList.toggle('open');beep();};
- document.getElementById('eb1fChatSound').onclick=function(){soundOn=!soundOn;this.textContent=(soundOn?'🔊 ':'🔇 ')+(en?'Sound':'Sonido');if(soundOn)beep();};
- function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
- function add(m,own){var uid=m.uid||(m.id+'-'+m.ts);if(seen[uid])return;seen[uid]=1;var d=document.createElement('div');d.className='eb1fMsg';var time=new Date(m.ts||Date.now()).toUTCString().slice(17,25)+' UTC';d.innerHTML='<b>'+esc(m.nick||'SWL')+'</b><time>'+time+'</time><p>'+esc(m.text||'')+'</p>';msgs.appendChild(d);while(msgs.children.length>80)msgs.removeChild(msgs.firstChild);msgs.scrollTop=msgs.scrollHeight;if(!own){beep();box.classList.remove('flash');void box.offsetWidth;box.classList.add('flash');}}
- var brokers=['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/','wss://broker.connectmq.com:8084/mqtt'];
- function next(){if(connected)return;try{if(client)client.end(true);}catch(e){} bi=(bi+1)%brokers.length;setTimeout(connect,800);}
- function connect(){
-  if(!window.mqtt){status.textContent='● '+(en?'Loading chat…':'Cargando chat…');return;}
-  status.textContent='● '+(en?'Connecting…':'Conectando…');
-  try{client=mqtt.connect(brokers[bi],{clientId:'eb1f-web-'+myId+'-'+bi,clean:true,connectTimeout:7000,reconnectPeriod:0,keepalive:30,protocolVersion:4});}catch(e){next();return;}
-  clearTimeout(timer);timer=setTimeout(next,8000);
-  client.on('connect',function(){connected=true;clearTimeout(timer);status.textContent='● '+(en?'Online':'En línea');client.subscribe('eb1f/skedchat/v1/messages',{qos:0});});
-  client.on('message',function(topic,payload){try{var m=JSON.parse(payload.toString());add(m,m.id===myId);}catch(e){}});
-  client.on('error',function(){if(!connected)next();});
-  client.on('close',function(){if(connected){connected=false;status.textContent='● '+(en?'Reconnecting…':'Reconectando…');setTimeout(connect,1500);}});
- }
- var cdns=['https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js','https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js','https://cdnjs.cloudflare.com/ajax/libs/mqtt/5.10.1/mqtt.min.js'],ci=0;
- function loadLib(){if(window.mqtt){connect();return;}if(ci>=cdns.length){status.textContent='● '+(en?'Offline — reload':'Sin conexión — recarga');return;}var sc=document.createElement('script');sc.src=cdns[ci++];sc.onload=connect;sc.onerror=loadLib;document.head.appendChild(sc);}
- loadLib();
- document.getElementById('eb1fChatForm').onsubmit=function(e){e.preventDefault();var n=nick.value.trim()||'SWL',v=text.value.trim();if(!v)return;localStorage.setItem('eb1fChatNick',n);var m={id:myId,uid:myId+'-'+Date.now(),nick:n.slice(0,24),text:v.slice(0,300),ts:Date.now()};add(m,true);text.value='';if(client&&connected){client.publish('eb1f/skedchat/v1/messages',JSON.stringify(m),{qos:0});}else{status.textContent='● '+(en?'Connecting… try again':'Conectando… inténtalo otra vez');}};
+'use strict';
+/* EB1F SKED CHAT v2: sin registro, sin SDK ni librerias externas.
+   Transporte principal: PubNub (claves publicas "demo" de su tutorial oficial)
+   por REST/long-poll HTTPS, que funciona desde GitHub Pages.
+   Transporte paralelo de reserva: MQTT 3.1.1 minimo sobre WebSocket nativo
+   contra brokers publicos gratuitos. Los mensajes se deduplican por uid. */
+var box=document.getElementById('eb1fChat'),msgs=document.getElementById('eb1fChatMsgs'),
+    statusEl=document.getElementById('eb1fChatStatus'),toggle=document.getElementById('eb1fChatToggle'),
+    nick=document.getElementById('eb1fChatNick'),text=document.getElementById('eb1fChatText');
+var en=document.documentElement.lang==='en';
+var soundOn=true,audio=null,unread=0,seen={},myId='eb1f-'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+var pnOnline=false,mqttOnline=false;
+try{nick.value=localStorage.getItem('eb1fChatNick')||'';}catch(e){}
+function setStatus(){
+  var on=pnOnline||mqttOnline;
+  statusEl.textContent='● '+(on?(en?'Online — no registration':'En línea — sin registro'):(en?'Connecting…':'Conectando…'));
+  statusEl.style.color=on?'#8dff9a':'#ffd166';
+}
+function beep(){
+  if(!soundOn)return;
+  try{
+    audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+    if(audio.state==='suspended')audio.resume();
+    [880,1318].forEach(function(f,i){
+      var o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.16;
+      o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.28);
+      o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.3);
+    });
+  }catch(e){}
+}
+document.addEventListener('pointerdown',function(){try{if(audio&&audio.state==='suspended')audio.resume();}catch(e){}},{passive:true});
+toggle.onclick=function(){
+  box.classList.toggle('open');unread=0;toggle.textContent='💬 SKED CHAT';
+  if(box.classList.contains('open')){msgs.scrollTop=msgs.scrollHeight;text.focus();}
+};
+document.getElementById('eb1fChatSound').onclick=function(){
+  soundOn=!soundOn;this.textContent=(soundOn?'🔊 ':'🔇 ')+(en?'Sound':'Sonido');if(soundOn)beep();
+};
+function esc(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML;}
+function add(m,own,silent){
+  if(!m||typeof m!=='object')return;
+  var uid=String(m.uid||((m.id||'')+'-'+(m.ts||'')));
+  if(!uid||seen[uid])return;seen[uid]=1;
+  var nickTxt=String(m.nick||'SWL').slice(0,24),body=String(m.text||'').slice(0,300);
+  if(!body)return;
+  var ts=+m.ts||Date.now();if(ts<1e12)ts*=1000;
+  var d=document.createElement('div');d.className='eb1fMsg';
+  d.innerHTML='<b>'+esc(nickTxt)+'</b><time>'+new Date(ts).toUTCString().slice(17,25)+' UTC</time><p>'+esc(body)+'</p>';
+  msgs.appendChild(d);
+  while(msgs.children.length>80)msgs.removeChild(msgs.firstChild);
+  msgs.scrollTop=msgs.scrollHeight;
+  if(!own&&!silent){
+    beep();box.classList.remove('flash');void box.offsetWidth;box.classList.add('flash');
+    if(!box.classList.contains('open')){unread++;toggle.textContent='💬 SKED CHAT ('+unread+')';}
+  }
+}
+
+/* ---------- PubNub REST (claves demo publicas, canal propio) ---------- */
+var PN_CH='eb1f-sked-chat-v2',PN='https://ps.pndsn.com';
+function pnPublish(m,tries){
+  var url=PN+'/publish/demo/demo/0/'+PN_CH+'/0/'+encodeURIComponent(JSON.stringify(m))+'?uuid='+encodeURIComponent(myId);
+  return fetch(url,{method:'GET',cache:'no-store'}).then(function(r){
+    if(!r.ok)throw new Error('pn '+r.status);pnOnline=true;setStatus();return true;
+  }).catch(function(){
+    if(tries>0)return new Promise(function(res){setTimeout(res,2500);}).then(function(){return pnPublish(m,tries-1);});
+    pnOnline=false;setStatus();return false;
+  });
+}
+function pnHistory(){
+  fetch(PN+'/v3/history/sub-key/demo/channel/'+PN_CH+'?max=30&uuid='+encodeURIComponent(myId),{cache:'no-store'})
+  .then(function(r){return r.ok?r.json():null;})
+  .then(function(j){
+    if(j&&Array.isArray(j.messages))j.messages.forEach(function(x){if(x&&x.message)add(x.message,x.message.id===myId,true);});
+  }).catch(function(){});
+}
+function pnSubscribe(tt,backoff){
+  var url=PN+'/v2/subscribe/demo/'+PN_CH+'/0?timetoken='+encodeURIComponent(tt||'0')+'&uuid='+encodeURIComponent(myId);
+  var ctrl=('AbortController' in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},40000):null;
+  fetch(url,{cache:'no-store',signal:ctrl?ctrl.signal:undefined})
+  .then(function(r){if(timer)clearTimeout(timer);if(!r.ok)throw new Error('pnsub '+r.status);return r.json();})
+  .then(function(j){
+    pnOnline=true;setStatus();
+    var next=tt;
+    if(j&&j.t&&j.t.t)next=j.t.t;
+    if(j&&Array.isArray(j.m))j.m.forEach(function(x){if(x&&x.d)add(x.d,x.d.id===myId,false);});
+    else if(Array.isArray(j)&&Array.isArray(j[0])){j[0].forEach(function(m){add(m,m&&m.id===myId,false);});if(j[1])next=j[1];}
+    pnSubscribe(next||'0',1000);
+  })
+  .catch(function(){
+    if(timer)clearTimeout(timer);pnOnline=false;setStatus();
+    setTimeout(function(){pnSubscribe(tt,Math.min((backoff||1000)*2,15000));},backoff||1000);
+  });
+}
+
+/* ---------- MQTT minimo nativo (reserva, sin libreria) ---------- */
+var MQTT_TOPIC='eb1f/skedchat/v2/messages';
+var brokers=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt',
+             'wss://mqtt.eclipseprojects.io:443/mqtt','wss://test.mosquitto.org:8081/'];
+var ws=null,wsBuf=new Uint8Array(0),bi=0,pingTimer=null,connTimer=null;
+function encRL(n){var o=[];do{var b=n%128;n=Math.floor(n/128);if(n>0)b|=128;o.push(b);}while(n>0);return o;}
+function encStr(s){var b=new TextEncoder().encode(s);return [b.length>>8,b.length&255].concat(Array.prototype.slice.call(b));}
+function packet(type,body){return new Uint8Array([type].concat(encRL(body.length),body));}
+function mqttSend(bytes){if(ws&&ws.readyState===1)ws.send(bytes);}
+function mqttPublish(m){
+  if(!ws||ws.readyState!==1||!mqttOnline)return false;
+  var payload=Array.prototype.slice.call(new TextEncoder().encode(JSON.stringify(m)));
+  mqttSend(packet(0x30,encStr(MQTT_TOPIC).concat(payload)));return true;
+}
+function handlePacket(type,body){
+  if(type===2){ /* CONNACK */
+    if(body.length>=2&&body[1]===0){
+      mqttOnline=true;setStatus();clearTimeout(connTimer);
+      mqttSend(packet(0x82,[0,1].concat(encStr(MQTT_TOPIC),[0])));
+      clearInterval(pingTimer);pingTimer=setInterval(function(){mqttSend(new Uint8Array([0xc0,0]));},45000);
+    }else{mqttNext();}
+  }else if(type===3){ /* PUBLISH */
+    if(body.length<2)return;
+    var tl=(body[0]<<8)|body[1],pos=2+tl,qos=(body._qos||0);
+    if(qos>0)pos+=2;
+    try{var m=JSON.parse(new TextDecoder().decode(body.slice(pos)));add(m,m.id===myId,false);}catch(e){}
+  }
+}
+function feedData(chunk){
+  var merged=new Uint8Array(wsBuf.length+chunk.length);merged.set(wsBuf);merged.set(chunk,wsBuf.length);wsBuf=merged;
+  while(wsBuf.length>=2){
+    var mult=1,rl=0,idx=1,digit;
+    do{if(idx>=wsBuf.length)return;digit=wsBuf[idx++];rl+=(digit&127)*mult;mult*=128;}while(digit&128);
+    if(wsBuf.length<idx+rl)return;
+    var type=wsBuf[0]>>4,qos=(wsBuf[0]>>1)&3,body=wsBuf.slice(idx,idx+rl);body._qos=qos;
+    wsBuf=wsBuf.slice(idx+rl);handlePacket(type,body);
+  }
+}
+function mqttNext(){
+  mqttOnline=false;setStatus();clearTimeout(connTimer);clearInterval(pingTimer);
+  try{if(ws){ws.onclose=null;ws.close();}}catch(e){}
+  bi=(bi+1)%brokers.length;setTimeout(mqttConnect,1500);
+}
+function mqttConnect(){
+  try{ws=new WebSocket(brokers[bi],['mqtt']);}catch(e){mqttNext();return;}
+  ws.binaryType='arraybuffer';wsBuf=new Uint8Array(0);
+  clearTimeout(connTimer);connTimer=setTimeout(function(){if(!mqttOnline)mqttNext();},8000);
+  ws.onopen=function(){
+    var vh=[0,4,77,81,84,84,4,2,0,60]; /* MQTT, nivel 4, clean session, keepalive 60 */
+    mqttSend(packet(0x10,vh.concat(encStr(myId+'-'+bi))));
+  };
+  ws.onmessage=function(ev){feedData(new Uint8Array(ev.data));};
+  ws.onerror=function(){if(!mqttOnline)mqttNext();};
+  ws.onclose=function(){if(mqttOnline){mqttOnline=false;setStatus();}setTimeout(mqttConnect,3000);};
+}
+
+setStatus();pnHistory();pnSubscribe('0',1000);mqttConnect();
+
+document.getElementById('eb1fChatForm').onsubmit=function(e){
+  e.preventDefault();
+  var n=nick.value.trim()||'SWL',v=text.value.trim();if(!v)return;
+  try{localStorage.setItem('eb1fChatNick',n);}catch(err){}
+  var m={id:myId,uid:myId+'-'+Date.now(),nick:n.slice(0,24),text:v.slice(0,300),ts:Date.now()};
+  add(m,true,false);text.value='';
+  var sentMqtt=mqttPublish(m);
+  pnPublish(m,2).then(function(ok){
+    if(!ok&&!sentMqtt)statusEl.textContent='● '+(en?'No connection — message not sent':'Sin conexión — mensaje no enviado');
+  });
+};
 })();
 </script>
 <!-- EB1F SKED CHAT END -->
@@ -3616,9 +3756,17 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
 .eb1fPanel{position:fixed;right:10px;bottom:76px;z-index:9998;width:min(94vw,460px);max-height:72vh;overflow:auto;background:rgba(8,20,38,.97);color:#fff;border:2px solid #ff8c1a;border-radius:16px;padding:14px;display:none;box-sizing:border-box;overflow-wrap:anywhere;font-family:Arial,sans-serif}
 .eb1fPanel h3{margin:0 0 10px;color:#ffd166}
 .eb1fVisit{display:inline-block;margin-left:10px;font-size:.55em;background:rgba(255,140,26,.18);border:1px solid #ff8c1a;border-radius:999px;padding:3px 9px;vertical-align:middle}
-html.eb1f-light body{background:#eef2f6!important;color:#14202e!important}
-html.eb1f-light section,html.eb1f-light header,html.eb1f-light .card{background:#fff!important;color:#14202e!important}
-html.eb1f-light p,html.eb1f-light li,html.eb1f-light td,html.eb1f-light th{color:#14202e!important}
+html.eb1f-light body{background:#dceaf5 linear-gradient(rgba(238,246,252,.52),rgba(238,246,252,.66)),url('../assets/eb1f-alex-torres-yagi-meteoros.jpg') center top/cover fixed!important;color:#14202e!important}
+html.eb1f-light section{background:rgba(255,255,255,.80)!important;color:#14202e!important;backdrop-filter:blur(3px) saturate(1.05);-webkit-backdrop-filter:blur(3px) saturate(1.05)}
+html.eb1f-light header{background:rgba(255,255,255,.72)!important;color:#14202e!important;backdrop-filter:blur(3px) saturate(1.05);-webkit-backdrop-filter:blur(3px) saturate(1.05)}
+html.eb1f-light .card{background:rgba(255,255,255,.88)!important;color:#14202e!important}
+html.eb1f-light p,html.eb1f-light li,html.eb1f-light td{color:#14202e!important}
+html.eb1f-light th{background:#dbeafe!important;color:#14202e!important}
+html.eb1f-light section h2{color:#9a4a00!important}html.eb1f-light section h3{color:#7a3a00!important}
+html.eb1f-light footer{color:#14202e!important;text-shadow:0 1px 8px rgba(255,255,255,.9)}
+html.eb1f-light section a{color:#8a3d00!important}html.eb1f-light figcaption{color:#24384d!important}
+html.eb1f-light .badges span{color:#fff!important}html.eb1f-light img.photo{box-shadow:0 6px 22px rgba(20,32,46,.35)}
+html.eb1f-light div[style*="background:rgba(11,29,51,.72)"],html.eb1f-light div[style*="background:rgba(6,24,54,.92)"]{background:rgba(240,247,255,.88)!important;color:#14202e!important}
 #eb1fLiveProp{border:2px solid #ff8c1a;border-radius:16px;padding:12px;margin:16px auto;max-width:760px;background:rgba(10,25,47,.75);color:#fff;box-sizing:border-box;overflow-wrap:anywhere;text-align:center}
 #eb1fLiveProp img{max-width:100%;height:auto}
 @media print{#eb1fTools,#eb1fSearchResults,.eb1fPanel,#eb1fChatToggle,#eb1fChatPanel,nav,.sidebar,#indice{display:none!important}body{background:#fff!important;color:#000!important}section{break-inside:avoid;background:#fff!important;color:#000!important}}
