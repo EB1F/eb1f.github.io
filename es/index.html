@@ -3772,12 +3772,12 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
 </style>
 <!-- EB1F SKED CHAT START -->
 <style id="eb1f-skedchat-css">
-#eb1fChat{position:fixed;right:14px;bottom:14px;z-index:99999;width:min(340px,calc(100vw - 28px));font-family:Arial,Helvetica,sans-serif;color:#fff}
+#eb1fChat{position:fixed;right:14px;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:2147483001;width:min(340px,calc(100vw - 28px));font-family:Arial,Helvetica,sans-serif;color:#fff}
 #eb1fChat *{box-sizing:border-box}
-#eb1fChatToggle{margin-left:auto;display:block;background:#ff7a00;color:#111;border:2px solid #ffd28a;border-radius:999px;padding:12px 18px;font-weight:900;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 18px rgba(255,122,0,.75);max-width:100%;overflow-wrap:anywhere}
+#eb1fChatToggle{margin-left:auto;touch-action:none;display:block;background:#ff7a00;color:#111;border:2px solid #ffd28a;border-radius:999px;padding:12px 18px;font-weight:900;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 18px rgba(255,122,0,.75);max-width:100%;overflow-wrap:anywhere}
 #eb1fChatPanel{display:none;margin-top:10px;background:rgba(5,18,35,.97);border:2px solid #ff7a00;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.55)}
 #eb1fChat.open #eb1fChatPanel{display:block}
-#eb1fChatHead{padding:12px 14px;background:linear-gradient(90deg,#062a4d,#0a4d7a);border-bottom:1px solid #ff7a00;overflow-wrap:anywhere}
+#eb1fChatHead{padding:12px 14px;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none;background:linear-gradient(90deg,#062a4d,#0a4d7a);border-bottom:1px solid #ff7a00;overflow-wrap:anywhere}
 #eb1fChatHead b{display:block;font-size:17px;letter-spacing:.08em;color:#ffb347}
 #eb1fChatHead span{display:block;font-size:12px;color:#dff3ff;margin-top:2px}
 #eb1fChatStatus{font-size:11px!important;color:#8dff9a!important}
@@ -3793,13 +3793,13 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
 #eb1fChatSound{float:right;background:transparent;color:#fff;border:1px solid #3aa0d8;border-radius:999px;padding:3px 9px;cursor:pointer;font-size:11px}
 @keyframes eb1fChatFlash{0%{box-shadow:0 0 0 rgba(255,122,0,0)}50%{box-shadow:0 0 34px rgba(255,122,0,1)}100%{box-shadow:0 12px 40px rgba(0,0,0,.55)}}
 #eb1fChat.flash #eb1fChatPanel,#eb1fChat.flash #eb1fChatToggle{animation:eb1fChatFlash .7s ease 2}
-@media(max-width:900px){#eb1fChat{right:10px;bottom:10px}#eb1fChatMsgs{height:240px}}
+@media(max-width:900px){#eb1fChat{right:10px;bottom:calc(106px + env(safe-area-inset-bottom,0px))}#eb1fChatMsgs{height:240px}}
 @media print{#eb1fChat{display:none!important}}
 </style>
 <div id="eb1fChat" aria-live="polite">
  <button id="eb1fChatToggle" type="button">💬 SKED CHAT</button>
  <div id="eb1fChatPanel">
-  <div id="eb1fChatHead"><button id="eb1fChatSound" type="button">🔊 Sonido</button><b>SKED CHAT · EB1F</b><span>Citas de frecuencia en tiempo real</span><span id="eb1fChatStatus">Conectando…</span></div>
+  <div id="eb1fChatHead"><button id="eb1fChatSound" type="button">🔊 Sonido</button><b>SKED CHAT · EB1F</b><span>Citas de frecuencia en tiempo real</span><span id="eb1fChatStatus">Conectando…</span><span>✋ Arrastra esta cabecera para mover el chat · doble clic: posición inicial</span></div>
   <div id="eb1fChatMsgs"></div>
   <form id="eb1fChatForm">
    <input id="eb1fChatNick" maxlength="24" placeholder="Tu indicativo / nombre" autocomplete="nickname">
@@ -3850,6 +3850,55 @@ toggle.onclick=function(){
   box.classList.toggle('open');unread=0;toggle.textContent='💬 SKED CHAT';
   if(box.classList.contains('open')){msgs.scrollTop=msgs.scrollHeight;text.focus();}
 };
+
+/* Ventana SKED CHAT arrastrable: por la cabecera y por el boton (con umbral,
+   para no romper el clic de abrir/cerrar). Posicion recordada en el navegador,
+   siempre dentro de la pantalla; doble clic en la cabecera la restablece. */
+var chatHead=document.getElementById('eb1fChatHead'),chatDragged=false;
+function clampChat(){
+  var r=box.getBoundingClientRect(),x=r.left,y=r.top;
+  x=Math.max(4,Math.min(x,window.innerWidth-r.width-4));
+  y=Math.max(4,Math.min(y,window.innerHeight-Math.min(r.height,window.innerHeight-8)-4));
+  box.style.left=x+'px';box.style.top=y+'px';box.style.right='auto';box.style.bottom='auto';
+}
+function saveChatPos(){try{var r=box.getBoundingClientRect();localStorage.setItem('eb1fChatPos',JSON.stringify({x:r.left,y:r.top}));}catch(e){}}
+try{var savedPos=JSON.parse(localStorage.getItem('eb1fChatPos')||'null');
+  if(savedPos&&isFinite(savedPos.x)&&isFinite(savedPos.y)){box.style.left=savedPos.x+'px';box.style.top=savedPos.y+'px';box.style.right='auto';box.style.bottom='auto';clampChat();}
+}catch(e){}
+function makeDraggable(handle,isToggle){
+  handle.addEventListener('pointerdown',function(ev){
+    if(ev.button!==undefined&&ev.button!==0)return;
+    if(ev.target.closest&&ev.target.closest('#eb1fChatSound'))return;
+    var r=box.getBoundingClientRect(),sx=ev.clientX,sy=ev.clientY,ox=r.left,oy=r.top,moved=false;
+    function mv(e){
+      var dx=e.clientX-sx,dy=e.clientY-sy;
+      if(!moved&&Math.abs(dx)+Math.abs(dy)<6)return;
+      moved=true;chatDragged=true;
+      box.style.left=(ox+dx)+'px';box.style.top=(oy+dy)+'px';box.style.right='auto';box.style.bottom='auto';clampChat();
+    }
+    function up(){
+      document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);
+      if(moved)saveChatPos();
+      if(isToggle)setTimeout(function(){chatDragged=false;},50);
+    }
+    document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+  });
+}
+makeDraggable(chatHead,false);makeDraggable(toggle,true);
+toggle.addEventListener('click',function(ev){if(chatDragged){ev.preventDefault();ev.stopImmediatePropagation();}else{setTimeout(clampChat,0);} },true);
+chatHead.addEventListener('dblclick',function(ev){
+  if(ev.target.closest&&ev.target.closest('#eb1fChatSound'))return;
+  box.style.left='';box.style.top='';box.style.right='';box.style.bottom='';
+  try{localStorage.removeItem('eb1fChatPos');}catch(e){}
+});
+chatHead.tabIndex=0;
+chatHead.addEventListener('keydown',function(ev){
+  var step=ev.shiftKey?40:10,r=box.getBoundingClientRect(),x=r.left,y=r.top;
+  if(ev.key==='ArrowLeft')x-=step;else if(ev.key==='ArrowRight')x+=step;
+  else if(ev.key==='ArrowUp')y-=step;else if(ev.key==='ArrowDown')y+=step;else return;
+  ev.preventDefault();box.style.left=x+'px';box.style.top=y+'px';box.style.right='auto';box.style.bottom='auto';clampChat();saveChatPos();
+});
+window.addEventListener('resize',function(){if(box.style.left)clampChat();});
 document.getElementById('eb1fChatSound').onclick=function(){
   soundOn=!soundOn;this.textContent=(soundOn?'🔊 ':'🔇 ')+(en?'Sound':'Sonido');if(soundOn)beep();
 };
