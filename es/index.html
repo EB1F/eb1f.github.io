@@ -2966,9 +2966,21 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
   src.connect(hp);hp.connect(lp);lp.connect(g);g.connect(master);src.start(t0);src.stop(t0+dur+0.05);
   return g;
  }
- function ping(){ var a=new Audio('../assets/eb1f-ms-ping-real.mp3'); a.play(); }
- function burst(){ var a=new Audio('../assets/eb1f-ms-burst-real.mp3'); a.play(); }
+ function msSoundStart(){ window.dispatchEvent(new CustomEvent('eb1f:ms-sound-start')); }
+ function msSoundEnd(){ window.dispatchEvent(new CustomEvent('eb1f:ms-sound-end')); }
+ function playReal(src){
+  msSoundStart();
+  var a=new Audio(src),done=false;
+  function finish(){ if(done)return; done=true; msSoundEnd(); }
+  a.addEventListener('ended',finish);
+  a.addEventListener('error',finish);
+  var pp=a.play();
+  if(pp&&pp.catch)pp.catch(finish);
+ }
+ function ping(){ playReal('../assets/eb1f-ms-ping-real.mp3'); }
+ function burst(){ playReal('../assets/eb1f-ms-burst-real.mp3'); }
  function pingExample(){
+  msSoundStart(); setTimeout(msSoundEnd,1250);
   var t=ctx.currentTime+0.15; bandNoise(ctx.currentTime,1.2,0.04);
   var osc=ctx.createOscillator(),g=ctx.createGain(); osc.type='sine'; osc.frequency.value=1500;
   g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.35,t+0.02);
@@ -2976,6 +2988,7 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
   osc.connect(g);g.connect(master);osc.start(t);osc.stop(t+0.5);
  }
  function burstExample(){
+  msSoundStart(); setTimeout(msSoundEnd,3350);
   var t=ctx.currentTime+0.15,dur=2.8; bandNoise(ctx.currentTime,dur+0.5,0.04);
   var osc=ctx.createOscillator(),g=ctx.createGain(); osc.type='sine'; osc.frequency.value=1400;
   g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.28,t+0.08);
@@ -3050,7 +3063,7 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
     return prefs;
   }
   function paint(name){
-    var on=(name==='music')?(!!musicAudio&&!musicAudio.paused):active[name];
+    var on=(name==='music')?(!!musicAudio&&(!musicAudio.paused||musicPausedForMs)):active[name];
     buttons[name].textContent=(on?'⏸ ':'▶ ')+labels[name];
     buttons[name].setAttribute('aria-pressed',on?'true':'false');
   }
@@ -3151,6 +3164,7 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
 
 
   // EB1F 90's Synth: HTMLAudioElement directo, sin AudioContext.
+  var msSoundCount=0,musicPausedForMs=false;
   var musicAudio=new Audio('../assets/eb1f-90s-synth.mp3');
   musicAudio.loop=true;musicAudio.preload='auto';musicAudio.volume=1;musicAudio.muted=false;
   if('playsInline' in musicAudio)musicAudio.playsInline=true;
@@ -3169,12 +3183,31 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
     }catch(e){}
   }
   function startMusic(){
+    if(msSoundCount>0){ if(active.music)musicPausedForMs=true; paint('music'); return; }
     musicAudio.volume=1;musicAudio.muted=false;
     if(musicAudio.readyState===0){try{musicAudio.load();}catch(e){}}
     var pp=musicAudio.play();
     if(pp&&pp.then)pp.then(function(){hideWaiting();paint('music');}).catch(function(){paint('music');});
   }
   function stopMusic(){ musicAudio.pause(); }
+  // Al escuchar un ping/burst de Meteor Scatter, la música EB1F 90's
+  // Synth se pausa mientras dure ese sonido y se reanuda después solo
+  // si estaba activada. El contador cubre clics solapados.
+  window.addEventListener('eb1f:ms-sound-start',function(){
+    msSoundCount++;
+    if(msSoundCount===1&&active.music){
+      musicPausedForMs=true;
+      if(!musicAudio.paused)stopMusic();
+      paint('music');
+    }
+  });
+  window.addEventListener('eb1f:ms-sound-end',function(){
+    msSoundCount=Math.max(0,msSoundCount-1);
+    if(msSoundCount===0&&musicPausedForMs){
+      musicPausedForMs=false;
+      if(active.music)startMusic(); else paint('music');
+    }
+  });
 
   function start(name,remember){
     if(name==='music'){active.music=true;startMusic();paint('music');return;}
@@ -3208,7 +3241,8 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
     buttons[name].addEventListener('click',function(ev){
       if(name==='music'){
         ev.stopPropagation();
-        if(musicAudio&&!musicAudio.paused){active.music=false;stopMusic();}
+        if(msSoundCount>0){active.music=!active.music;musicPausedForMs=active.music;}
+        else if(musicAudio&&!musicAudio.paused){active.music=false;stopMusic();}
         else{active.music=true;startMusic();}
         paint('music');return;
       }
@@ -3235,7 +3269,7 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
   function resumeWanted(ev){
     hideWaiting();
     if(ev&&ev.target&&ev.target.closest&&ev.target.closest('#musicBtn'))return;
-    if(active.music&&musicAudio.paused)startMusic();
+    if(active.music&&musicAudio.paused&&msSoundCount===0)startMusic();
     var now=loadPrefs();
     ['duga','sputnik','noise'].forEach(function(name){if(now[name]&&!active[name])start(name,false);});
     if(ctx&&ctx.state!=='running'&&ctx.resume){var rp=ctx.resume();if(rp&&rp.catch)rp.catch(function(){});}
