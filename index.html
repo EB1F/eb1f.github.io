@@ -298,7 +298,7 @@ section[id]{scroll-margin-top:24px}
       var saved=localStorage.getItem('eb1f-sounds-v1');
       if(saved){
         var parsed=JSON.parse(saved);
-        prefs.music=parsed.music!==false;prefs.duga=!!parsed.duga;prefs.sputnik=!!parsed.sputnik;prefs.noise=!!parsed.noise;
+        prefs.music=true;prefs.duga=!!parsed.duga;prefs.sputnik=!!parsed.sputnik;prefs.noise=!!parsed.noise;
       }else if(localStorage.getItem('eb1f-duga')==='1'){
         prefs.duga=true;
       }
@@ -306,7 +306,7 @@ section[id]{scroll-margin-top:24px}
     return prefs;
   }
   function paint(name){
-    buttons[name].textContent=(active[name]?'⏸ ':'▶ ')+labels[name];
+    var on=active[name]&&!(name==='music'&&musicAudio&&musicAudio.paused);buttons[name].textContent=(on?'⏸ ':'▶ ')+labels[name];
     buttons[name].setAttribute('aria-pressed',active[name]?'true':'false');
   }
 
@@ -411,9 +411,9 @@ section[id]{scroll-margin-top:24px}
   function startMusic(){
     if(!musicAudio){
       musicAudio=new Audio('assets/eb1f-90s-synth.mp3');
-      musicAudio.loop=true;musicAudio.preload='auto';musicAudio.volume=1;
+      musicAudio.loop=true;musicAudio.preload='auto';musicAudio.volume=1;musicAudio.addEventListener('play',function(){paint('music');});musicAudio.addEventListener('pause',function(){paint('music');});
     }
-    var pp=musicAudio.play();if(pp&&pp.catch)pp.catch(function(){});
+    musicAudio.volume=1;musicAudio.muted=false;var pp=musicAudio.play();if(pp&&pp.then)pp.then(function(){paint('music');}).catch(function(){paint('music');});
   }
   function stopMusic(){ if(musicAudio)musicAudio.pause(); }
 
@@ -474,7 +474,7 @@ section[id]{scroll-margin-top:24px}
     var now=loadPrefs();
     if(!(now.music||now.duga||now.sputnik||now.noise))return;
     if(ctx&&ctx.state==='running'&&
-       (!now.music||active.music)&&(!now.duga||active.duga)&&
+       (!now.music||(active.music&&musicAudio&&!musicAudio.paused))&&(!now.duga||active.duga)&&
        (!now.sputnik||active.sputnik)&&(!now.noise||active.noise))return;
     ensureContext();
     if(now.music&&active.music&&musicAudio&&musicAudio.paused)startMusic();
@@ -488,7 +488,7 @@ section[id]{scroll-margin-top:24px}
   if(prefs.duga)start('duga',false);
   if(prefs.sputnik)start('sputnik',false);
   if(prefs.noise)start('noise',false);
-  ['pointerdown','touchend','click','keydown'].forEach(function(ev){
+  ['pointerdown','touchstart','touchend','click','keydown','wheel'].forEach(function(ev){
     document.addEventListener(ev,resumeWanted,true);
   });
   window.addEventListener('hashchange',resumeWanted);
