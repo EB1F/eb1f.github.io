@@ -4067,4 +4067,44 @@ document.getElementById('eb1fQslBtn').onclick=function(){var c=document.createEl
 })();
 </script>
 <!-- EB1F EXTRAS END -->
+<!-- EB1F SKED DRAG START -->
+<style id="eb1f-sked-drag-css">
+#eb1fMapPanel .eb1fSkedDrag{display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;margin:0 0 10px;padding:10px 12px;border:3px solid #ffd166;border-radius:12px;background:#082f57;color:#fff;font-weight:900;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#eb1fMapPanel .eb1fSkedDrag:active{cursor:grabbing}
+#eb1fMapPanel .eb1fSkedDrag:focus{outline:4px solid #ff8c1a;outline-offset:2px}
+#eb1fMapPanel .eb1fSkedDrag .eb1fSkedGrip{letter-spacing:2px;color:#ffd166}
+#eb1fMapPanel .eb1fSkedDrag small{font-weight:700;flex:1 1 220px;min-width:0}
+#eb1fMapPanel .eb1fSkedMinBtn{padding:7px 12px;border-radius:999px;border:3px solid #ffd166;background:#ff8c1a;color:#111;font-weight:900;cursor:pointer}
+#eb1fMapPanel .eb1fSkedMinBtn:hover,#eb1fMapPanel .eb1fSkedMinBtn:focus{background:#ffd166;color:#111;outline:3px solid #e65100}
+#eb1fMapPanel.eb1fSkedDragging{box-shadow:0 24px 70px rgba(0,0,0,.75)}
+#eb1fMapPanel.eb1fSkedMin{width:min(94vw,460px)!important}
+#eb1fMapPanel.eb1fSkedMin>*:not(.eb1fSkedDrag){display:none!important}
+#eb1fMapPanel.eb1fSkedMin .eb1fSkedDrag{margin-bottom:0}
+html.eb1f-light #eb1fMapPanel .eb1fSkedDrag{background:#0d3b66!important;color:#fff!important;border-color:#7a3200!important}
+html.eb1f-light #eb1fMapPanel .eb1fSkedDrag .eb1fSkedGrip{color:#ffd166!important}
+</style>
+<script id="eb1f-sked-drag-js">
+(function(){
+var panel=document.getElementById('eb1fMapPanel');if(!panel||panel.querySelector('.eb1fSkedDrag'))return;
+var bar=document.createElement('div');bar.className='eb1fSkedDrag';bar.tabIndex=0;bar.setAttribute('role','button');bar.setAttribute('aria-label','Drag bar for the SKED map panel. Use the arrow keys to move it.');
+bar.innerHTML='<span class="eb1fSkedGrip">⠿⠿</span><span>✋ Drag panel</span><small>Drag this bar to move the map and see what is behind it · double-click: reset position</small><button type="button" class="eb1fSkedMinBtn" aria-expanded="true">− Minimise</button>';
+panel.insertBefore(bar,panel.firstChild);
+var btn=bar.querySelector('.eb1fSkedMinBtn');
+function clamp(x,y){var w=panel.offsetWidth||320,h=bar.offsetHeight||48;return{x:Math.max(-w+140,Math.min(x,window.innerWidth-140)),y:Math.max(0,Math.min(y,window.innerHeight-h-4))}}
+function place(x,y,save){var c=clamp(x,y);panel.style.left=c.x+'px';panel.style.top=c.y+'px';panel.style.right='auto';panel.style.bottom='auto';if(save){try{localStorage.eb1fSkedPanelPos=JSON.stringify(c)}catch(e){}}return c}
+function reset(){panel.style.left='';panel.style.top='';panel.style.right='';panel.style.bottom='';try{localStorage.removeItem('eb1fSkedPanelPos')}catch(e){}}
+try{var saved=JSON.parse(localStorage.eb1fSkedPanelPos||'null');if(saved&&isFinite(saved.x)&&isFinite(saved.y))place(saved.x,saved.y,false)}catch(e){}
+var drag=null;
+bar.addEventListener('pointerdown',function(e){if(e.target===btn||document.fullscreenElement)return;var r=panel.getBoundingClientRect();drag={id:e.pointerId,dx:e.clientX-r.left,dy:e.clientY-r.top};panel.classList.add('eb1fSkedDragging');try{bar.setPointerCapture(e.pointerId)}catch(err){}e.preventDefault()});
+bar.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;place(e.clientX-drag.dx,e.clientY-drag.dy,false);e.preventDefault()});
+function end(e){if(!drag||e.pointerId!==drag.id)return;var r=panel.getBoundingClientRect();place(r.left,r.top,true);drag=null;panel.classList.remove('eb1fSkedDragging')}
+bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',end);
+bar.addEventListener('dblclick',function(e){if(e.target!==btn)reset()});
+bar.addEventListener('keydown',function(e){var step=e.shiftKey?40:12,r=panel.getBoundingClientRect(),x=r.left,y=r.top;if(e.key==='ArrowLeft')x-=step;else if(e.key==='ArrowRight')x+=step;else if(e.key==='ArrowUp')y-=step;else if(e.key==='ArrowDown')y+=step;else return;place(x,y,true);e.preventDefault()});
+btn.addEventListener('pointerdown',function(e){e.stopPropagation()});
+btn.addEventListener('click',function(e){e.stopPropagation();var min=panel.classList.toggle('eb1fSkedMin');btn.textContent=min?'▣ Show map':'− Minimise';btn.setAttribute('aria-expanded',String(!min));var r=panel.getBoundingClientRect();if(panel.style.left)place(r.left,r.top,true)});
+window.addEventListener('resize',function(){if(panel.style.left){var r=panel.getBoundingClientRect();place(r.left,r.top,true)}});
+})();
+</script>
+<!-- EB1F SKED DRAG END -->
 </body></html>
