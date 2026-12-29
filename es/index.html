@@ -328,7 +328,7 @@ html.eb1f-light #eb1fGuestList{border-color:#7a3200}html.eb1f-light #eb1fGuestLi
 <iframe loading="lazy" title="PSK Reporter EB1F" src="https://pskreporter.info/pskmap.html?preset&amp;callsign=EB1F&amp;txrx=tx&amp;timerange=86400"></iframe></div>
 <div class="eb1f-card"><h3>🌍 Reloj UTC y greyline</h3><div class="eb1f-clock" id="eb1fLiveClock">--:--:-- UTC</div><div class="eb1f-grey-map" id="eb1fGrey" role="img" aria-label="Mapa mundial estilo PSK Reporter con greyline en tiempo real"></div><p class="eb1f-grey-legend">☀️ Día &nbsp; 🌙 Noche sombreada &nbsp; 🟠 Greyline (terminador) &nbsp; 📍 EB1F · IN52MO</p><p>Mapa mundial real estilo PSK Reporter: continentes, países y océanos nombrados, con zoom y desplazamiento. Terminador día/noche en tiempo real; mueve el deslizador para ver la greyline a otra hora UTC.</p><label>+/- h <input id="eb1fGreyH" type="range" min="-12" max="12" step="0.25" value="0"></label><button id="eb1fGreyNow" type="button">Ahora</button></div>
 <div class="eb1f-card"><h3>📐 Calculadora de antenas</h3><p>Longitudes de partida para dipolo, vertical λ/4, vertical 5/8λ, loop delta y elemento Yagi. Ajusta siempre con analizador.</p><label>Frecuencia (MHz)<input id="eb1fCalcF" type="number" step="0.001" value="144.300"></label><label>Antena<select id="eb1fCalcT"><option value="dipole">Dipole λ/2</option><option value="qwave">Vertical λ/4</option><option value="five8">Vertical 5/8λ</option><option value="delta">Delta loop λ</option><option value="yagi">Yagi driven λ/2</option></select></label><label>Factor de velocidad<input id="eb1fCalcVf" type="number" step="0.01" min="0.5" max="1" value="0.95"></label><div class="eb1f-out" id="eb1fCalcOut"></div></div>
-<div class="eb1f-card"><h3>✍️ Libro de visitas</h3><p>Deja tu indicativo y un saludo. Sin registro; se comparte en vivo y queda en este navegador como respaldo.</p><form id="eb1fGuestForm"><input id="eb1fGuestCall" maxlength="30" placeholder="Indicativo / nombre" required><textarea id="eb1fGuestMsg" maxlength="240" placeholder="Mensaje" required></textarea><button type="submit">Firmar</button></form><div id="eb1fGuestList"></div></div>
+<div class="eb1f-card"><h3>✍️ Libro de visitas</h3><p>Deja tu indicativo y un saludo. Sin registro. <strong>Las firmas quedan pendientes y solo se publican tras aprobación de EB1F.</strong></p><form id="eb1fGuestForm"><input id="eb1fGuestCall" maxlength="30" placeholder="Indicativo / nombre" required><textarea id="eb1fGuestMsg" maxlength="240" placeholder="Mensaje" required></textarea><input id="eb1fGuestHp" type="text" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"><button type="submit">Enviar para aprobación</button></form><div id="eb1fGuestStatus" role="status"></div><div id="eb1fGuestList"></div><hr><button id="eb1fGuestAdminBtn" type="button">🔐 Administración EB1F</button><div id="eb1fGuestAdmin" hidden><p>Primera vez en este navegador: la clave que escribas quedará guardada como tu clave de administración. Guárdala bien.</p><input id="eb1fGuestPass" type="password" placeholder="Clave de administración" autocomplete="current-password"><button id="eb1fGuestUnlock" type="button">Entrar</button><div id="eb1fGuestAdminStatus" role="status"></div><div id="eb1fGuestAdminPanel" hidden><h4>Firmas pendientes de aprobación</h4><div id="eb1fGuestPending"></div><h4>Firmas publicadas</h4><div id="eb1fGuestApprovedAdmin"></div></div></div></div>
 <div class="eb1f-card"><h3>🎬 Vídeos EB1F</h3><p>Presentación de la estación, sin salir de la web.</p><iframe class="vid" loading="lazy" title="EB1F video" src="https://www.youtube-nocookie.com/embed/qusBRsvQ_Ow" allowfullscreen></iframe><iframe class="vid" loading="lazy" title="EB1F short" src="https://www.youtube-nocookie.com/embed/Y2_dN-qF5xg" allowfullscreen></iframe><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/@EB1Fox">YouTube @EB1Fox ↗</a></div>
 <div class="eb1f-card"><h3>🚨 Alertas aperturas 6 m / 2 m</h3><p>Activa avisos del navegador y sonido. Se vigila el índice Kp de NOAA y se enlazan los mapas VHF en vivo.</p><div class="eb1f-out" id="eb1fKp">Kp: …</div><label><input id="eb1fAlertSound" type="checkbox" checked style="width:auto"> Sonido CW «DX ALERT DX ALERT» · 30 wpm · 800 Hz</label><br><button id="eb1fAlertOn" type="button">Activar alertas</button><button id="eb1fAlertTest" type="button">Probar aviso</button><br>
 <a class="btn" target="_blank" rel="noopener" href="https://www.dxmaps.com/spots/map.php?Lan=E&amp;Frec=50&amp;ML=M&amp;Map=EU&amp;HF=S&amp;DXC=N&amp;GL=N">DXMaps 50 MHz ↗</a>
@@ -371,17 +371,60 @@ var lam=299.792458/f,k={dipole:.5,qwave:.25,five8:.625,delta:1,yagi:.5}[t],len=l
 var extra=(t==='dipole'||t==='yagi')?'\n2 × '+(len/2).toFixed(3)+' m':(t==='delta'?'\n3 × '+(len/3).toFixed(3)+' m':'');
 $('eb1fCalcOut').textContent='λ = '+lam.toFixed(3)+' m\n'+len.toFixed(3)+' m = '+(len*100).toFixed(1)+' cm = '+(len*3.28084).toFixed(2)+' ft'+extra;}
 ['eb1fCalcF','eb1fCalcT','eb1fCalcVf'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-var seen={},guest=[];try{guest=JSON.parse(localStorage.getItem('eb1fGuest')||'[]')}catch(e){}
-function renderGuest(){$('eb1fGuestList').innerHTML=guest.slice(-30).reverse().map(function(m){return '<div><strong>'+esc(m.call)+'</strong> · '+esc(m.msg)+'</div>'}).join('')}
-function addGuest(m){if(!m||!m.uid||seen[m.uid])return;seen[m.uid]=1;guest.push(m);guest=guest.slice(-60);
-try{localStorage.setItem('eb1fGuest',JSON.stringify(guest))}catch(e){}renderGuest();}
-guest.forEach(function(m){seen[m.uid]=1});renderGuest();
-function pollGuest(){fetch('https://ps.pndsn.com/v3/history-with-actions/sub-key/demo/channel/eb1f-guestbook-v1?count=30').then(function(r){return r.json()}).then(function(j){
-var a=(j.channels&&j.channels['eb1f-guestbook-v1'])||[];a.forEach(function(e){addGuest(e.message)})}).catch(function(){})}
+/* Libro de visitas con aprobación previa EB1F:
+   - Visitante -> canal pendiente (no se muestra públicamente).
+   - Aviso por correo a EB1F (FormSubmit, requiere activación inicial).
+   - Panel admin con clave (hash SHA-256 guardado solo en el navegador
+     de EB1F) para aprobar/eliminar. Aprobar publica en canal aprobado;
+     eliminar publica una lápida (tombstone) que oculta la firma.
+   Nota: PubNub demo es público; la clave protege el panel, pero la
+   seguridad fuerte requiere cuenta propia/backend con Access Manager. */
+var gPend=[],gAppr=[],gLegacy=[],gTomb={},gAdmin=false;
+var GCH={pend:'eb1f-guestbook-pending-v2',appr:'eb1f-guestbook-approved-v2',tomb:'eb1f-guestbook-tombstone-v2',legacy:'eb1f-guestbook-v1'};
+function gPub(ch,m){return fetch('https://ps.pndsn.com/publish/demo/demo/0/'+ch+'/0/'+encodeURIComponent(JSON.stringify(m))).catch(function(){})}
+function gHist(ch){return fetch('https://ps.pndsn.com/v3/history-with-actions/sub-key/demo/channel/'+ch+'?count=100').then(function(r){return r.json()}).then(function(j){return ((j.channels&&j.channels[ch])||[]).map(function(e){return e.message}).filter(Boolean)}).catch(function(){return[]})}
+function gClean(a){var seen={},out=[];a.forEach(function(m){if(m&&m.uid&&m.call&&m.msg&&!seen[m.uid]){seen[m.uid]=1;out.push(m)}});return out}
+function gVisible(){return gClean(gLegacy.concat(gAppr)).filter(function(m){return gTomb[m.uid]!=='delete'}).sort(function(a,b){return (b.t||0)-(a.t||0)}).slice(0,30)}
+function gPendingList(){return gClean(gPend).filter(function(m){return !gTomb[m.uid]}).sort(function(a,b){return (b.t||0)-(a.t||0)})}
+function renderGuest(){
+ $('eb1fGuestList').innerHTML=gVisible().map(function(m){return '<div><strong>'+esc(m.call)+'</strong> · '+esc(m.msg)+'</div>'}).join('');
+ if(!gAdmin)return;
+ var pend=gPendingList();
+ $('eb1fGuestPending').innerHTML=pend.length?pend.map(function(m){return '<div style="border:1px solid #ff8c1a;border-radius:8px;padding:8px;margin:6px 0"><strong>'+esc(m.call)+'</strong> · '+esc(m.msg)+'<br><button type="button" data-gapprove="'+esc(m.uid)+'">✅ Aprobar</button> <button type="button" data-gdelete="'+esc(m.uid)+'">🗑️ Eliminar</button></div>'}).join(''):'<p>Sin firmas pendientes.</p>';
+ $('eb1fGuestApprovedAdmin').innerHTML=gVisible().map(function(m){return '<div><strong>'+esc(m.call)+'</strong> · '+esc(m.msg)+' <button type="button" data-gdelete="'+esc(m.uid)+'">🗑️ Eliminar</button></div>'}).join('');
+ Array.prototype.forEach.call(document.querySelectorAll('[data-gapprove]'),function(b){b.onclick=function(){gApprove(b.getAttribute('data-gapprove'))}});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-gdelete]'),function(b){b.onclick=function(){gDelete(b.getAttribute('data-gdelete'))}});
+}
+function gApprove(uid){var m=gPendingList().filter(function(x){return x.uid===uid})[0];if(!m)return;
+ gTomb[uid]='approve';gAppr.push(m);renderGuest();
+ gPub(GCH.appr,m);gPub(GCH.tomb,{uid:uid,action:'approve',t:Date.now()});}
+function gDelete(uid){gTomb[uid]='delete';renderGuest();gPub(GCH.tomb,{uid:uid,action:'delete',t:Date.now()});}
+function pollGuest(){Promise.all([gHist(GCH.pend),gHist(GCH.appr),gHist(GCH.tomb),gHist(GCH.legacy)]).then(function(r){
+ gPend=r[0];gAppr=r[1];gLegacy=r[3];gTomb={};r[2].forEach(function(x){if(x&&x.uid)gTomb[x.uid]=x.action});renderGuest();});}
 pollGuest();setInterval(pollGuest,8000);
-$('eb1fGuestForm').addEventListener('submit',function(e){e.preventDefault();var m={uid:Date.now()+'-'+Math.random().toString(16).slice(2),call:$('eb1fGuestCall').value.trim(),msg:$('eb1fGuestMsg').value.trim(),t:Date.now()};
-if(!m.call||!m.msg)return;addGuest(m);$('eb1fGuestMsg').value='';
-fetch('https://ps.pndsn.com/publish/demo/demo/0/eb1f-guestbook-v1/0/'+encodeURIComponent(JSON.stringify(m))).catch(function(){});});
+function gNotify(m){try{var to=['eb1dj','hotmail.es'].join('@');
+ fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+ body:JSON.stringify({_subject:'EB1F guestbook: new entry pending approval',callsign:m.call,message:m.msg,
+  admin:'Open https://eb1f.github.io/es/#centro-vivo and use the EB1F administration panel to approve or delete.'})}).catch(function(){});
+}catch(e){}}
+$('eb1fGuestForm').addEventListener('submit',function(e){e.preventDefault();
+ if($('eb1fGuestHp').value)return;
+ var m={uid:Date.now()+'-'+Math.random().toString(16).slice(2),call:$('eb1fGuestCall').value.trim(),msg:$('eb1fGuestMsg').value.trim(),t:Date.now()};
+ if(!m.call||!m.msg)return;
+ gPend.push(m);gPub(GCH.pend,m);gNotify(m);
+ $('eb1fGuestMsg').value='';$('eb1fGuestStatus').textContent='✅ Gracias. Tu firma está pendiente de aprobación de EB1F y se publicará cuando la apruebe.';renderGuest();});
+$('eb1fGuestAdminBtn').onclick=function(){var d=$('eb1fGuestAdmin');d.hidden=!d.hidden;};
+function gHash(txt){if(window.crypto&&crypto.subtle&&window.TextEncoder){
+ return crypto.subtle.digest('SHA-256',new TextEncoder().encode('eb1f-guestbook:'+txt)).then(function(buf){
+  return Array.prototype.map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2)}).join('')});}
+ var h=0;for(var i=0;i<txt.length;i++){h=((h<<5)-h+txt.charCodeAt(i))|0}return Promise.resolve('fallback'+h);}
+$('eb1fGuestUnlock').onclick=function(){var pass=$('eb1fGuestPass').value;
+ if(!pass||pass.length<8){$('eb1fGuestAdminStatus').textContent='Clave incorrecta o demasiado corta (mínimo 8 caracteres).';return}
+ gHash(pass).then(function(h){var saved=null;try{saved=localStorage.getItem('eb1fGuestAdminHash')}catch(e){}
+  if(!saved){try{localStorage.setItem('eb1fGuestAdminHash',h)}catch(e){}
+   $('eb1fGuestAdminStatus').textContent='Clave de administración guardada en este navegador.';}
+  else if(saved!==h){$('eb1fGuestAdminStatus').textContent='Clave incorrecta o demasiado corta (mínimo 8 caracteres).';return}
+  gAdmin=true;$('eb1fGuestAdminPanel').hidden=false;$('eb1fGuestPass').value='';pollGuest();renderGuest();});};
 var eb1fAlertAudio=null,eb1fAlertPlaying=false;
 function beep(){
   // Alerta 6 m / 2 m en telegrafía: «DX ALERT DX ALERT» a 30 wpm
@@ -433,9 +476,10 @@ function beep(){
 function notify(txt){beep();if('Notification' in window&&Notification.permission==='granted')new Notification('EB1F 6m/2m',{body:txt});else alert(txt)}
 $('eb1fAlertOn').onclick=function(){if('Notification' in window)Notification.requestPermission();localStorage.setItem('eb1fAlerts','1');notify(L==='es'?'Alertas 6 m / 2 m activadas':'6 m / 2 m alerts enabled')};
 $('eb1fAlertTest').onclick=function(){notify(L==='es'?'Prueba de alerta EB1F':'EB1F alert test')};
-function kp(){fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json').then(function(r){return r.json()}).then(function(j){
-var row=j[j.length-1],v=parseFloat(row[1]);$('eb1fKp').textContent='Kp: '+v+' · '+row[0]+' UTC'+(v>=5?' · ⚠️ '+(L==='es'?'actividad geomagnética alta: vigila aurora/Es':'high geomagnetic activity: watch aurora/Es'):'');
-if(v>=5&&localStorage.getItem('eb1fAlerts')==='1'&&localStorage.getItem('eb1fKpAlert')!==row[0]){localStorage.setItem('eb1fKpAlert',row[0]);notify('Kp '+v)}}).catch(function(){$('eb1fKp').textContent='Kp: NOAA ↗'})}
+function kp(){fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json').then(function(r){if(!r.ok)throw new Error('NOAA');return r.json()}).then(function(j){
+var v=NaN,tm='';if(Array.isArray(j)){for(var i=j.length-1;i>=0;i--){var x=j[i];if(!x)continue;var vv=parseFloat(Array.isArray(x)?x[1]:(x.Kp!=null?x.Kp:x.kp));if(isFinite(vv)){v=vv;tm=Array.isArray(x)?x[0]:(x.time_tag||x.time||'');break}}}
+if(!isFinite(v))throw new Error('Kp');tm=String(tm).replace('T',' ');$('eb1fKp').textContent='Kp: '+v.toFixed(2)+(tm?' · '+tm+' UTC':'')+(v>=5?' · ⚠️ '+(L==='es'?'actividad geomagnética alta: vigila aurora/Es':'high geomagnetic activity: watch aurora/Es'):'');
+if(v>=5&&localStorage.getItem('eb1fAlerts')==='1'&&localStorage.getItem('eb1fKpAlert')!==tm){localStorage.setItem('eb1fKpAlert',tm);notify('Kp '+v.toFixed(2))}}).catch(function(){$('eb1fKp').textContent='Kp: NOAA ↗'})}
 kp();setInterval(kp,900000);
 })();</script><section id="sobre-mi"><h2>SOBRE MÍ</h2>
 <p>Hola a todos, bienvenidos. Soy Alex, radioaficionado desde 1992, con licencia avanzada. Me interesan el DX, los concursos, los QSO conversacionales, la propagación en bandas altas —especialmente 144 MHz—, la electrónica y las telecomunicaciones, y diseñar y construir antenas.</p>
