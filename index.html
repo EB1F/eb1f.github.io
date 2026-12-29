@@ -288,7 +288,7 @@ section[id]{scroll-margin-top:24px}
 
   function savePrefs(){
     try{
-      localStorage.setItem('eb1f-sounds-v1',JSON.stringify(active));
+      var toSave={music:true,duga:active.duga,sputnik:active.sputnik,noise:active.noise};localStorage.setItem('eb1f-sounds-v1',JSON.stringify(toSave));
       localStorage.setItem('eb1f-duga',active.duga?'1':'0');
     }catch(e){}
   }
@@ -306,8 +306,9 @@ section[id]{scroll-margin-top:24px}
     return prefs;
   }
   function paint(name){
-    var on=active[name]&&!(name==='music'&&musicAudio&&musicAudio.paused);buttons[name].textContent=(on?'⏸ ':'▶ ')+labels[name];
-    buttons[name].setAttribute('aria-pressed',active[name]?'true':'false');
+    var on=(name==='music')?(!!musicAudio&&!musicAudio.paused):active[name];
+    buttons[name].textContent=(on?'⏸ ':'▶ ')+labels[name];
+    buttons[name].setAttribute('aria-pressed',on?'true':'false');
   }
 
   function dugaPulse(){
@@ -405,19 +406,22 @@ section[id]{scroll-margin-top:24px}
 
 
 
-  // EB1F 90's Synth: audio exacto del Short de YouTube de EB1F,
-  // en bucle suave desde archivo, volumen alto.
-  var musicAudio=null;
+  // EB1F 90's Synth: HTMLAudioElement directo, sin AudioContext.
+  var musicAudio=new Audio('assets/eb1f-90s-synth.mp3');
+  musicAudio.loop=true;musicAudio.preload='auto';musicAudio.volume=1;musicAudio.muted=false;
+  if('playsInline' in musicAudio)musicAudio.playsInline=true;
+  musicAudio.addEventListener('play',function(){paint('music');});
+  musicAudio.addEventListener('pause',function(){paint('music');});
+  musicAudio.addEventListener('ended',function(){paint('music');});
   function startMusic(){
-    if(!musicAudio){
-      musicAudio=new Audio('assets/eb1f-90s-synth.mp3');
-      musicAudio.loop=true;musicAudio.preload='auto';musicAudio.volume=1;musicAudio.addEventListener('play',function(){paint('music');});musicAudio.addEventListener('pause',function(){paint('music');});
-    }
-    musicAudio.volume=1;musicAudio.muted=false;var pp=musicAudio.play();if(pp&&pp.then)pp.then(function(){paint('music');}).catch(function(){paint('music');});
+    musicAudio.volume=1;musicAudio.muted=false;
+    var pp=musicAudio.play();
+    if(pp&&pp.catch)pp.catch(function(){paint('music');});
   }
-  function stopMusic(){ if(musicAudio)musicAudio.pause(); }
+  function stopMusic(){ musicAudio.pause(); }
 
   function start(name,remember){
+    if(name==='music'){active.music=true;startMusic();paint('music');return;}
     if(active[name])return;
     if(!ensureContext())return;
     active[name]=true;
@@ -445,11 +449,13 @@ section[id]{scroll-margin-top:24px}
   }
 
   Object.keys(buttons).forEach(function(name){
-    buttons[name].addEventListener('click',function(){
-      // Si el navegador dejó el audio en pausa (autoplay bloqueado al
-      // cambiar de la portada a una sección), el toque reanuda el sonido
-      // en vez de apagar un sonido que aún no se oía.
-      if(name==='music'&&active.music&&musicAudio&&musicAudio.paused){startMusic();return;}
+    buttons[name].addEventListener('click',function(ev){
+      if(name==='music'){
+        ev.stopPropagation();
+        if(musicAudio&&!musicAudio.paused){active.music=false;stopMusic();}
+        else{active.music=true;startMusic();}
+        paint('music');return;
+      }
       if(active[name]&&ctx&&ctx.state!=='running'){ensureContext();return;}
       active[name]?stop(name):start(name);
     });
@@ -470,31 +476,24 @@ section[id]{scroll-margin-top:24px}
   // Los escuchadores se quedan puestos: si el contexto ya suena, no
   // hacen nada; si el visitante apagó la música, su preferencia
   // guardada manda y no se vuelve a encender.
-  function resumeWanted(){
+  function resumeWanted(ev){
+    if(ev&&ev.target&&ev.target.closest&&ev.target.closest('#musicBtn'))return;
+    if(active.music&&musicAudio.paused)startMusic();
     var now=loadPrefs();
-    if(!(now.music||now.duga||now.sputnik||now.noise))return;
-    if(ctx&&ctx.state==='running'&&
-       (!now.music||(active.music&&musicAudio&&!musicAudio.paused))&&(!now.duga||active.duga)&&
-       (!now.sputnik||active.sputnik)&&(!now.noise||active.noise))return;
-    ensureContext();
-    if(now.music&&active.music&&musicAudio&&musicAudio.paused)startMusic();
-    Object.keys(now).forEach(function(name){if(now[name]&&!active[name])start(name,false);});
-    if(ctx&&ctx.state!=='running'&&ctx.resume){
-      var rp=ctx.resume();if(rp&&rp.catch)rp.catch(function(){});
-    }
+    ['duga','sputnik','noise'].forEach(function(name){if(now[name]&&!active[name])start(name,false);});
+    if(ctx&&ctx.state!=='running'&&ctx.resume){var rp=ctx.resume();if(rp&&rp.catch)rp.catch(function(){});}
   }
   var prefs=loadPrefs();
-  if(prefs.music)start('music',false);
+  active.music=true;startMusic();paint('music');
   if(prefs.duga)start('duga',false);
   if(prefs.sputnik)start('sputnik',false);
   if(prefs.noise)start('noise',false);
-  ['pointerdown','touchstart','touchend','click','keydown','wheel'].forEach(function(ev){
+  ['pointerdown','touchend','keydown'].forEach(function(ev){
     document.addEventListener(ev,resumeWanted,true);
   });
-  window.addEventListener('hashchange',resumeWanted);
-  window.addEventListener('pageshow',resumeWanted);
+  window.addEventListener('pageshow',function(){resumeWanted(null);});
   document.addEventListener('visibilitychange',function(){
-    if(!document.hidden)resumeWanted();
+    if(!document.hidden)resumeWanted(null);
   });
 })();
 </script>
