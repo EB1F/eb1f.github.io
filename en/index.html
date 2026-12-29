@@ -4363,6 +4363,8 @@ addEventListener('resize',clamp);setInterval(sync,1000);sync();
 #eb1fChat{bottom:calc(184px + env(safe-area-inset-bottom,0px))!important;z-index:2147483002!important}
 /* Alertas con el mismo formato que el boton SKED CHAT */
 #eb1fAlertShortcutBtn{background:#ff7a00!important;color:#111!important;border:2px solid #ffd28a!important;border-radius:999px!important;padding:12px 18px!important;font-weight:900!important;letter-spacing:.06em!important;box-shadow:0 0 18px rgba(255,122,0,.75)!important}
+/* SKED CHAT resalta al pasar el raton igual que Alertas 6m/2m */
+#eb1fChatToggle:hover,#eb1fChatToggle:focus-visible{background:#ffd166!important;color:#000!important;outline:3px solid #fff!important;outline-offset:2px!important}
 #eb1fAlertShortcutBtn:hover,#eb1fAlertShortcutBtn:focus-visible{background:#ffd166!important;color:#000!important;outline:3px solid #fff!important;outline-offset:2px!important}
 #eb1fAlertWindow{bottom:calc(244px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100vh - 270px)!important}
 body{padding-bottom:calc(240px + env(safe-area-inset-bottom,0px))!important}
@@ -4378,4 +4380,92 @@ body{padding-bottom:calc(240px + env(safe-area-inset-bottom,0px))!important}
 <script>
 (function(){try{if(!localStorage.getItem('eb1fFloatStackV4')){localStorage.removeItem('eb1fChatPos');localStorage.setItem('eb1fFloatStackV4','1');var c=document.getElementById('eb1fChat');if(c){c.style.left='';c.style.top='';c.style.right='';c.style.bottom='';}}}catch(e){}})();
 </script>
+<!-- EB1F WINDOW CONTROLS START: Minimizar y Salir en todas las ventanas emergentes -->
+<style id="eb1f-window-controls-css">
+.eb1fWinBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;box-sizing:border-box;max-width:100%;margin:0 0 10px;padding:8px;border:3px solid #ffd166;border-radius:12px;background:#082f57;color:#fff;font-family:Arial,Helvetica,sans-serif}
+#eb1fChatPanel .eb1fWinBar{margin:0;border:0;border-bottom:2px solid #ff7a00;border-radius:0}
+.eb1fWinTitle{flex:1 1 120px;min-width:0;font-weight:900;overflow-wrap:anywhere;color:#ffd166}
+.eb1fWinBtn{flex:0 1 auto;box-sizing:border-box;max-width:100%;padding:8px 12px;border-radius:999px;border:3px solid #ffd166;font-weight:900;font-size:14px;line-height:1.2;cursor:pointer;overflow-wrap:anywhere}
+.eb1fWinMinBtn{background:#ffd166;color:#111}
+.eb1fWinExitBtn{background:#ffb3ab;color:#111;border-color:#ff8a80}
+.eb1fWinBtn:hover,.eb1fWinBtn:focus-visible{background:#ffffff;color:#000000;outline:3px solid #ff7a00;outline-offset:2px}
+.eb1fWinMin>*:not(.eb1fWinBar){display:none!important}
+#eb1fAlertWindow.eb1fWinMin>#eb1fAlertBody{display:none!important}
+#eb1fAlertHead{flex-wrap:wrap}
+#eb1fAlertHead .eb1fWinBtn{padding:6px 10px;font-size:13px}
+#eb1fMapPanel .eb1fWinExitBtn{padding:7px 12px}
+html.eb1f-light .eb1fWinBar{background:#0d3b66!important;color:#ffffff!important;border-color:#7a3200!important}
+html.eb1f-light #eb1fChatPanel .eb1fWinTitle,html.eb1f-light #eb1fSearchResults .eb1fWinTitle,html.eb1f-light #eb1fCalPanel .eb1fWinTitle,html.eb1f-light #eb1fMapPanel .eb1fWinTitle{color:#ffd166!important}
+@media print{.eb1fWinBar{display:none!important}}
+</style>
+<script id="eb1f-window-controls-js">
+(function(){
+'use strict';
+var EN=!!(document.documentElement.lang&&document.documentElement.lang.toLowerCase().indexOf('en')===0);
+var MIN=EN?'− Minimise':'− Minimizar',SHOW=EN?'▣ Show':'▣ Mostrar',EXIT=EN?'✕ Exit':'✕ Salir';
+function setMin(win,btn,min){win.classList.toggle('eb1fWinMin',min);if(btn){btn.textContent=min?SHOW:MIN;btn.setAttribute('aria-expanded',String(!min));}}
+function makeBtn(cls,label){var b=document.createElement('button');b.type='button';b.className='eb1fWinBtn '+cls;b.textContent=label;return b;}
+function addBar(win,title,onExit){
+ if(!win)return null;
+ var bar=win.querySelector(':scope > .eb1fWinBar');
+ if(bar)return bar;
+ bar=document.createElement('div');bar.className='eb1fWinBar';
+ var t=document.createElement('span');t.className='eb1fWinTitle';t.textContent=title;
+ var minB=makeBtn('eb1fWinMinBtn',MIN);minB.setAttribute('aria-expanded','true');
+ var exitB=makeBtn('eb1fWinExitBtn',EXIT);
+ bar.addEventListener('click',function(e){e.stopPropagation();});
+ minB.addEventListener('click',function(e){e.stopPropagation();setMin(win,minB,!win.classList.contains('eb1fWinMin'));});
+ exitB.addEventListener('click',function(e){e.stopPropagation();setMin(win,minB,false);onExit();});
+ bar.appendChild(t);bar.appendChild(minB);bar.appendChild(exitB);
+ win.insertBefore(bar,win.firstChild);
+ return bar;
+}
+/* SKED CHAT */
+var chat=document.getElementById('eb1fChat'),chatPanel=document.getElementById('eb1fChatPanel');
+addBar(chatPanel,'💬 SKED CHAT',function(){if(chat)chat.classList.remove('open');var tg=document.getElementById('eb1fChatToggle');if(tg)tg.focus();});
+/* Resultados de busqueda: su contenido se reescribe al teclear, la barra se repone sola */
+var res=document.getElementById('eb1fSearchResults');
+function searchBar(){addBar(res,EN?'🔎 Search results':'🔎 Resultados de búsqueda',function(){res.style.display='none';});}
+searchBar();
+if(res&&window.MutationObserver){new MutationObserver(function(){if(!res.querySelector(':scope > .eb1fWinBar'))searchBar();}).observe(res,{childList:true});}
+var searchInp=document.getElementById('eb1fSearch');
+if(searchInp)searchInp.addEventListener('input',function(){if(res&&res.classList.contains('eb1fWinMin'))setMin(res,res.querySelector('.eb1fWinMinBtn'),false);});
+/* Panel de concursos */
+var cal=document.getElementById('eb1fCalPanel');
+addBar(cal,EN?'🏆 Contests':'🏆 Concursos',function(){cal.style.display='none';});
+/* Mapa SKED: su barra de arrastre ya trae Minimizar; se anade Salir al lado */
+var map=document.getElementById('eb1fMapPanel');
+if(map){
+ var dragBar=map.querySelector('.eb1fSkedDrag');
+ if(dragBar&&!dragBar.querySelector('.eb1fWinExitBtn')){
+  var mapExit=makeBtn('eb1fWinExitBtn',EXIT);
+  mapExit.addEventListener('pointerdown',function(e){e.stopPropagation();});
+  mapExit.addEventListener('click',function(e){e.stopPropagation();
+   if(document.fullscreenElement===map&&document.exitFullscreen)document.exitFullscreen();
+   map.classList.remove('eb1fSkedMin');
+   var mb=dragBar.querySelector('.eb1fSkedMinBtn');if(mb){mb.textContent=MIN;mb.setAttribute('aria-expanded','true');}
+   map.style.display='none';});
+  dragBar.appendChild(mapExit);
+ }else if(!dragBar){
+  addBar(map,EN?'🗺️ SKED map':'🗺️ Mapa SKED',function(){map.style.display='none';});
+ }
+}
+/* Alertas 6m/2m: el boton de cierre pasa a llamarse Salir y se anade Minimizar */
+var alertWin=document.getElementById('eb1fAlertWindow'),alertHead=document.getElementById('eb1fAlertHead'),alertClose=document.getElementById('eb1fAlertClose');
+if(alertWin&&alertHead&&alertClose){
+ alertClose.textContent=EXIT;
+ alertClose.classList.add('eb1fWinBtn','eb1fWinExitBtn');
+ alertClose.setAttribute('aria-label',EN?'Exit':'Salir');
+ if(!alertHead.querySelector('.eb1fWinMinBtn')){
+  var alertMin=makeBtn('eb1fWinMinBtn',MIN);alertMin.setAttribute('aria-expanded','true');
+  alertMin.addEventListener('pointerdown',function(e){e.stopPropagation();});
+  alertClose.addEventListener('pointerdown',function(e){e.stopPropagation();});
+  alertMin.addEventListener('click',function(e){e.stopPropagation();setMin(alertWin,alertMin,!alertWin.classList.contains('eb1fWinMin'));});
+  alertClose.addEventListener('click',function(){setMin(alertWin,alertMin,false);});
+  alertHead.insertBefore(alertMin,alertClose);
+ }
+}
+})();
+</script>
+<!-- EB1F WINDOW CONTROLS END -->
 </body></html>
