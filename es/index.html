@@ -62,7 +62,7 @@ section[id]{scroll-margin-top:120px}
 #eb1fSidebar>a.active{background:linear-gradient(90deg,#ff8c1a,#ffb347);color:#14100a!important;border-color:#fff0d6;border-left-color:#fff;box-shadow:0 0 16px rgba(255,140,26,.75)}
 #eb1fSidebar>a.active::before{background:#0a2650;color:#ffb347}
 section[id]{scroll-margin-top:24px}
-@media (max-width:900px){#eb1fIndexBar{display:block!important}#eb1fSoundPanel{display:flex!important;flex-wrap:wrap!important;justify-content:flex-end!important}}@media (min-width:901px){#eb1fIndexBar{display:none!important}}</style>
+@media (max-width:900px){#eb1fSoundPanel{display:flex!important;flex-wrap:wrap!important;justify-content:flex-end!important}}@media (min-width:901px){}</style>
 <!-- EB1F SEO -->
 <meta name="keywords" content="EB1F, EB-1-F, EB1DJ, Alex, radioafición, amateur radio, indicativo, callsign, DX, Meteor Scatter, concursos, contests, IN52MO, QRZ">
 <meta name="author" content="EB1F – Alex">
@@ -214,6 +214,17 @@ section[id]{scroll-margin-top:24px}
  body{padding-bottom:190px!important}
  #eb1fBackIndex{bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}
 }
+</style>
+<style id="eb1f-index-top-bar-final">
+#eb1fIndexBar{display:none!important}
+@media (max-width:900px){
+ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)!important}
+ body{padding-top:calc(env(safe-area-inset-top,0px) + 64px)!important}
+ #eb1fIndexBar{display:block!important;position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:auto!important;width:auto!important;max-width:none!important;box-sizing:border-box!important;padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 8px!important;background:rgba(4,20,48,.97)!important;border-bottom:2px solid #ff8c1a!important;box-shadow:0 4px 18px rgba(0,0,0,.55)!important;z-index:2147483647!important}
+ #eb1fIndexSelect{display:block!important;width:100%!important;max-width:100%!important;min-height:48px!important;box-sizing:border-box!important;margin:0!important;background:linear-gradient(180deg,#ffb347,#ff8c1a)!important;color:#14100a!important;border:2px solid #fff0d6!important;border-radius:999px!important;font:700 1rem Verdana,Geneva,sans-serif!important;text-align:center!important;box-shadow:0 4px 18px rgba(0,0,0,.55)!important;cursor:pointer!important}
+ section[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px)!important}
+}
+@media (min-width:901px){#eb1fIndexBar{display:none!important}}
 </style>
 </head>
 <body>
@@ -2774,7 +2785,7 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
 })();
 </script>
 <!-- Sonidos de fondo generados con WebAudio, sin archivos externos -->
-<div id="eb1fIndexBar" style="position:fixed;top:0;left:0;right:0;bottom:auto;z-index:2147483647;display:none"><select id="eb1fIndexSelect" aria-label="☰ Índice" onchange="if(this.value){var v=this.value;this.selectedIndex=0;location.href=v;}" style="width:100%;min-height:48px;box-sizing:border-box;background:linear-gradient(180deg,#ffb347,#ff8c1a);color:#14100a;border:2px solid #fff0d6;border-radius:999px;font:700 1rem Verdana,Geneva,sans-serif;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.55);cursor:pointer"><option value="" selected>☰ Índice</option><option value="../#portada">1. Portada</option><option value="#sobre-mi">2. Sobre mí</option><option value="#informe">3. Informe técnico</option><option value="#historia">4. Historia</option><option value="#transceptores">5. Transceptores</option><option value="#solar">6. Propagación solar</option><option value="#meteor-scatter">7. Meteor Scatter</option><option value="#tropo">8. Conducto troposférico</option><option value="#sporadic-e">9. Esporádica E</option><option value="#tep">10. TEP</option><option value="#hf">11. HF</option><option value="#aurora">12. Aurora/EME</option><option value="#satelites">13. Satélites/EME</option><option value="#fonia">14. Fonía</option><option value="#cw">15. CW</option><option value="#swl">16. SWL</option><option value="#digitales">17. Digitales</option><option value="#essb">18. ESSB</option><option value="#valvulas">19. Válvulas</option><option value="#concursos">20. Concursos</option><option value="#expediciones">21. Expediciones</option><option value="#diplomas">22. Diplomas</option><option value="#contactos-dx">23. Contactos DX</option><option value="#antenas">24. Antenas</option><option value="#construccion">25. Construcción</option><option value="#amplificadores">26. Amplificadores</option><option value="#qro">27. QRO</option><option value="#preamplificadores">28. Preamplificadores</option><option value="#sdr">29. SDR</option><option value="#calculadoras">30. Calculadoras</option><option value="#seguridad">31. Seguridad</option><option value="#emergencias">32. Emergencias</option><option value="#novedades">33. Novedades</option><option value="#logbook">34. Libros de guardia</option><option value="#qsl">35. QSL</option><option value="#qsl-historicas">36. QSL históricas</option><option value="#enlaces">37. Enlaces</option><option value="#noticias-dx">38. Noticias DX</option><option value="#software">39. Software</option></select></div>
+<div id="eb1fIndexBar"><select id="eb1fIndexSelect" aria-label="☰ Índice" onchange="if(this.value){var v=this.value;this.selectedIndex=0;location.href=v;}"><option value="" selected>☰ Índice</option><option value="../#portada">1. Portada</option><option value="#sobre-mi">2. Sobre mí</option><option value="#informe">3. Informe técnico</option><option value="#historia">4. Historia</option><option value="#transceptores">5. Transceptores</option><option value="#solar">6. Propagación solar</option><option value="#meteor-scatter">7. Meteor Scatter</option><option value="#tropo">8. Conducto troposférico</option><option value="#sporadic-e">9. Esporádica E</option><option value="#tep">10. TEP</option><option value="#hf">11. HF</option><option value="#aurora">12. Aurora/EME</option><option value="#satelites">13. Satélites/EME</option><option value="#fonia">14. Fonía</option><option value="#cw">15. CW</option><option value="#swl">16. SWL</option><option value="#digitales">17. Digitales</option><option value="#essb">18. ESSB</option><option value="#valvulas">19. Válvulas</option><option value="#concursos">20. Concursos</option><option value="#expediciones">21. Expediciones</option><option value="#diplomas">22. Diplomas</option><option value="#contactos-dx">23. Contactos DX</option><option value="#antenas">24. Antenas</option><option value="#construccion">25. Construcción</option><option value="#amplificadores">26. Amplificadores</option><option value="#qro">27. QRO</option><option value="#preamplificadores">28. Preamplificadores</option><option value="#sdr">29. SDR</option><option value="#calculadoras">30. Calculadoras</option><option value="#seguridad">31. Seguridad</option><option value="#emergencias">32. Emergencias</option><option value="#novedades">33. Novedades</option><option value="#logbook">34. Libros de guardia</option><option value="#qsl">35. QSL</option><option value="#qsl-historicas">36. QSL históricas</option><option value="#enlaces">37. Enlaces</option><option value="#noticias-dx">38. Noticias DX</option><option value="#software">39. Software</option></select></div>
 <div id="eb1fSoundPanel" role="group" aria-label="Sonidos de fondo" style="position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));box-sizing:border-box;z-index:2147483000;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100vw - 28px)">
   
   <button id="musicBtn" type="button" aria-pressed="false" title="EB1F 90's Synth" style="background:rgba(6,24,54,.92);color:#ffb347;border:1px solid #ff8c1a;border-radius:999px;padding:7px 11px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)">▶ EB1F 90's Synth</button>
@@ -3119,12 +3130,12 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
  sync();
 })();
 </script>
-<style>@media (max-width:900px){#eb1fSidebar{display:none!important}#eb1fIndexBar{display:block!important}}@media (min-width:901px){#eb1fIndexBar{display:none!important}}</style><style id="eb1f-mobile-overflow-fix">
+<style>@media (max-width:900px){#eb1fSidebar{display:none!important}}@media (min-width:901px){}</style><style id="eb1f-mobile-overflow-fix">
 @media (max-width:900px){
  html,body{overflow-x:hidden!important;max-width:100%!important}
  body{width:100%!important;box-sizing:border-box!important}
- #eb1fIndexBar{left:14px!important;right:14px!important;width:auto!important;max-width:calc(100vw - 28px)!important;box-sizing:border-box!important}
- #eb1fIndexSelect{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+ 
+ 
  .langsel{max-width:100%!important;box-sizing:border-box!important}
  #langSelect{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
  img,table,video,iframe,svg{max-width:100%!important}
@@ -3135,13 +3146,4 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
  main,section,article{max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
  #software,#software *{max-width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow-wrap:anywhere!important}
 }
-</style><style id="eb1f-index-top-bar">
-@media (max-width:900px){
- html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)!important}
- body{padding-top:calc(env(safe-area-inset-top,0px) + 64px)!important}
- #eb1fIndexBar{display:block!important;position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:auto!important;width:auto!important;max-width:none!important;box-sizing:border-box!important;padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 8px!important;background:rgba(4,20,48,.97)!important;border-bottom:2px solid #ff8c1a!important;box-shadow:0 4px 18px rgba(0,0,0,.55)!important;z-index:2147483647!important}
- #eb1fIndexSelect{display:block!important;width:100%!important;max-width:100%!important;min-height:48px!important;box-sizing:border-box!important;margin:0!important}
- section[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px)!important}
-}
-@media (min-width:901px){#eb1fIndexBar{display:none!important}}
 </style></body></html>
