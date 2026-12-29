@@ -484,9 +484,104 @@ main figcaption,section figcaption{text-align:center!important;margin-left:auto!
 <tr><td>SSB / CW</td><td>—</td><td>Solo en bursts overdense de grandes lluvias; el premio mayor.</td></tr>
 </tbody></table>
 <h3>Procedimiento completo de QSO y reportes</h3>
-<p>Secuencia estándar: 1) llamada con indicativos y locator (CQ EB1F IN52 o EB1F y corresponsal); 2) respuesta con reporte; 3) confirmación con R y reporte; 4) RR73; 5) 73. No se avanza de paso hasta copiar por radio el mensaje anterior: cada paso puede tardar varios periodos y varios pings, y un QSO completo puede llevar de 2 a 30 minutos, a veces más. Reportes clásicos de Meteor Scatter: dos cifras, duración del burst (2 = hasta 0,5 s; 3 = 0,5–1 s; 4 = 1–2 s; 5 = más de 2 s) y fuerza de señal (6 = débil; 7 = media; 8 = fuerte; 9 = muy fuerte); así, un «26» es un ping corto y débil y un «59» un burst largo y fortísimo. En MSK144 el programa da además la relación señal/ruido en dB. Ética innegociable: el chat sirve para concertar frecuencia, periodo y hora, nunca para completar por internet lo que la radio no ha traído.</p>
+<p>Un QSO de Meteor Scatter no se parece a un QSO de HF: no hay conversación continua, hay periodos alternos de transmisión y escucha, y la información viaja en pings de décimas de segundo o en bursts de unos pocos segundos. La regla de oro, innegociable: <strong>no se avanza de paso hasta haber copiado por radio el mensaje anterior</strong>. Cada paso puede tardar varios periodos y varios pings, y un QSO completo puede llevar de 2 a 30 minutos, a veces más. El chat sirve para concertar frecuencia, periodo y hora, nunca para completar por internet lo que la radio no ha traído.</p>
+<h4>Antes del QSO: cita (sked) y chat</h4>
+<p>La mayoría de los QSO de Meteor Scatter en Europa se conciertan antes en el chat de <a href="https://www.on4kst.com" target="_blank" rel="noopener">ON4KST</a> (chat VHF/UHF) o en Ping Jockey. En la cita se acuerda, sin ambigüedad:</p>
+<ul>
+<li><strong>Frecuencia exacta</strong>: frecuencia de llamada (50.280 MHz en 6 m, 144.360 MHz en 2 m, MSK144) o una frecuencia de trabajo apartada si hay actividad; en cita se suele bajar unos kHz para no pisar la llamada general.</li>
+<li><strong>Modo</strong>: MSK144 hoy; FSK441 o JTMS si el corresponsal es veterano y lo propone.</li>
+<li><strong>Periodo</strong>: 15 s en 6 m, 30 s en 2 m, y quién transmite en el primer periodo (TX First) y quién en el segundo (TX Second).</li>
+<li><strong>Hora de inicio y duración</strong> en UTC, y qué hacer si no se copia nada en 10–15 minutos: seguir, cambiar de rumbo o dar por terminada la cita.</li>
+<li><strong>Rumbo de antena</strong>: cada uno apunta al hot spot del trayecto, no necesariamente el uno al otro.</li>
+</ul>
+<p>Durante la cita, el chat solo vale para avisos operativos («empiezo», «cambio de frecuencia», «termino»); jamás para decir «te he copiado el reporte» y dar el paso por hecho. Si lo copias por radio, avanzas; si no, repites. Esa disciplina es la que da valor al QSO y a los diplomas.</p>
+<h4>Periodos y convención</h4>
+<p>El tiempo se divide en periodos sincronizados con el reloj UTC: en 6 m, periodos de 15 s (00–15, 15–30, 30–45, 45–60); en 2 m, periodos de 30 s (00–30 y 30–60). Una estación transmite en los periodos pares y escucha en los impares, y la otra al revés; por eso el reloj del PC debe ir sincronizado por NTP con error de fracción de segundo. La convención clásica europea en 144 MHz asigna el primer periodo según la posición geográfica (en general, la estación más al oeste/norte transmite primero), pero en cita manda siempre lo acordado en el chat: dilo claro, «yo TX First» o «yo TX Second», y compruébalo en el primer periodo antes de dar por buena la cita. Transmitir los dos a la vez es el error que más citas arruina: si en tu periodo de escucha no oyes nada y el corresponsal tampoco, sospecha primero de los periodos y del reloj.</p>
+<h4>La secuencia completa, paso a paso</h4>
+<table><thead><tr><th>Paso</th><th>Mensaje</th><th>Significado</th></tr></thead><tbody>
+<tr><td>1. Llamada</td><td>CQ EB1F IN52</td><td>Llamada general con indicativo y locator, o en cita directamente los dos indicativos: «DL1ABC EB1F IN52».</td></tr>
+<tr><td>2. Respuesta con reporte</td><td>EB1F DL1ABC 37</td><td>El corresponsal responde con su indicativo y el reporte de cómo te ha copiado.</td></tr>
+<tr><td>3. Confirmación con R y reporte</td><td>DL1ABC EB1F R37</td><td>Confirmas que has copiado su reporte (la R) y le das el tuyo.</td></tr>
+<tr><td>4. RR73</td><td>EB1F DL1ABC RR73</td><td>El corresponsal confirma que ha copiado tu R+reporte: el intercambio está completo.</td></tr>
+<tr><td>5. 73 final</td><td>DL1ABC EB1F 73</td><td>Cierre cortés; si el corresponsal repite RR73, repite tú el 73.</td></tr>
+</tbody></table>
+<p>En llamada general (CQ) sin cita, quien responde elige el periodo contrario al tuyo y la secuencia es la misma. En cita, se empieza directamente en el paso 1 con los dos indicativos. No se salta ningún paso: sin R no hay confirmación, y sin RR73 el QSO no está completo aunque los dos hayáis copiado reportes.</p>
+<h4>Reportes clásicos de dos cifras</h4>
+<p>El reporte clásico de Meteor Scatter son dos cifras: la primera, duración del burst; la segunda, fuerza de la señal.</p>
+<table><thead><tr><th>Primera cifra: duración</th><th>Segunda cifra: fuerza</th></tr></thead><tbody>
+<tr><td>2 = hasta 0,5 s (ping corto)</td><td>6 = débil</td></tr>
+<tr><td>3 = 0,5–1 s</td><td>7 = media</td></tr>
+<tr><td>4 = 1–2 s</td><td>8 = fuerte</td></tr>
+<tr><td>5 = más de 2 s (burst largo)</td><td>9 = muy fuerte</td></tr>
+</tbody></table>
+<p>Así, un «26» es un ping corto y débil, lo mínimo copiable, y un «59» un burst largo y fortísimo, típico de grandes lluvias. El reporte se da según lo mejor copiado hasta ese momento y no se «mejora» por cortesía: un 27 honesto vale más que un 59 inventado. En SSB/CW el reporte sigue siendo el clásico de dos cifras, porque ahí no hay programa que mida nada.</p>
+<h4>Reporte digital: SNR en dB</h4>
+<p>En MSK144, MSHV muestra además la relación señal/ruido (SNR) de cada decodificación, en dB referidos a 2.500 Hz: valores típicos de ping débil entre −5 y +5 dB, y bursts fuertes por encima de +10 dB. Muchas estaciones intercambian hoy el reporte en dB al estilo FT8, pero en Meteor Scatter europeo sigue mandando el reporte clásico de dos cifras en la secuencia; anota ambos en el log si quieres: el de dos cifras es el intercambiado, el SNR es tu medida local. No confundas un ping con SNR alto pero brevísimo con un burst largo: duración y fuerza cuentan cosas distintas, y por eso el reporte clásico lleva dos cifras.</p>
+<h4>Pings parciales: qué repetir y cuándo avanzar</h4>
+<ul>
+<li><strong>Ping sin decodificar</strong> (se oye o se ve en el waterfall, pero no sale texto): información cero a efectos de secuencia; repite tu paso actual.</li>
+<li><strong>Decodificación parcial</strong> (sale tu indicativo o parte del mensaje, sin reporte): sabes que el corresponsal está ahí y en qué paso va, pero no avanzas hasta copiar el mensaje completo de su paso.</li>
+<li><strong>Mensaje completo copiado</strong>: avanzas al siguiente paso en tu siguiente periodo.</li>
+<li><strong>El corresponsal repite su paso</strong>: significa que no ha copiado el tuyo; repite tú también el tuyo, sin cambiar de reporte salvo que copies algo claramente mejor.</li>
+<li><strong>RR73 repetido</strong>: responde 73 cada vez; el QSO ya está completo para ti cuando copiaste el primer RR73.</li>
+</ul>
+<p>Guarda las decodificaciones dudosas y revisa la columna de tu corresponsal en MSHV antes de decidir: un ping bueno puede quedar enterrado entre decodificaciones de otras estaciones en la frecuencia de llamada.</p>
+<h4>Diferencias entre 6 m y 2 m</h4>
+<ul>
+<li><strong>6 m (50 MHz)</strong>: periodos de 15 s, llamada en 50.280 MHz MSK144. Pings más largos y frecuentes, distancias típicas de 800 a 2.300 km y QSO más rápidos; con lluvia fuerte, incluso SSB/CW. Ojo con la esporádica E: si se abre Es, la banda se llena y el MS queda enmascarado; en cita conviene apartarse de la frecuencia de llamada.</li>
+<li><strong>2 m (144 MHz)</strong>: periodos de 30 s, llamada en 144.360 MHz MSK144. Pings más cortos y escasos: hacen falta QRO, Yagi seria, preamplificador de mástil, línea de bajas pérdidas y paciencia. Es la banda clásica europea de Meteor Scatter y donde el procedimiento y la convención de periodos se aplican con más rigor.</li>
+<li>En ambas: rumbo al hot spot, horas buenas del radiante (madrugada y mañana) y reloj NTP exacto.</li>
+</ul>
+<h4>SSB y CW: el premio mayor</h4>
+<p>En las grandes lluvias (Perseidas, Gemínidas, Cuadrántidas), los bursts overdense pueden durar segundos y sostener fonía: se llama en SSB con indicativo y locator repetidos despacio, se intercambia el reporte de dos cifras y se confirma con R y 73, todo dentro del burst o repartido en varios. En CW, lo mismo a velocidad moderada, con indicativos repetidos. La secuencia es idéntica a la digital; lo que cambia es que copias de oído, y que un QSO SSB por Meteor Scatter es de los que se recuerdan años.</p>
+<h4>Ejemplo completo con tiempos (2 m, periodos de 30 s)</h4>
+<table><thead><tr><th>Hora UTC</th><th>Quién</th><th>Mensaje</th><th>Qué pasa</th></tr></thead><tbody>
+<tr><td>05:00:00</td><td>EB1F TX</td><td>DL1ABC EB1F IN52</td><td>Inicio de cita acordada en ON4KST; EB1F TX First.</td></tr>
+<tr><td>05:00:30</td><td>DL1ABC TX</td><td>—</td><td>Sin ping: EB1F no copia nada y repite su paso.</td></tr>
+<tr><td>05:01:00</td><td>EB1F TX</td><td>DL1ABC EB1F IN52</td><td>Repetición del paso 1.</td></tr>
+<tr><td>05:01:30</td><td>DL1ABC TX</td><td>EB1F DL1ABC 26</td><td>Ping corto y débil decodificado: reporte 26. EB1F avanza.</td></tr>
+<tr><td>05:02:00</td><td>EB1F TX</td><td>DL1ABC EB1F R37</td><td>R + reporte propio.</td></tr>
+<tr><td>05:02:30</td><td>DL1ABC TX</td><td>EB1F DL1ABC 26</td><td>Repite: no ha copiado el R37. EB1F repite también.</td></tr>
+<tr><td>05:03:00</td><td>EB1F TX</td><td>DL1ABC EB1F R37</td><td>Burst de 1,5 s en el otro extremo.</td></tr>
+<tr><td>05:03:30</td><td>DL1ABC TX</td><td>EB1F DL1ABC RR73</td><td>Confirmación completa copiada: QSO válido.</td></tr>
+<tr><td>05:04:00</td><td>EB1F TX</td><td>DL1ABC EB1F 73</td><td>Cierre y registro en el log.</td></tr>
+</tbody></table>
+<p>En 6 m el mismo ejemplo iría a periodos de 15 s y, con buena lluvia, podría cerrarse en dos o tres minutos. Registra el QSO solo cuando la secuencia se ha completado por radio, con hora UTC del RR73, banda, modo y reporte intercambiado.</p>
 <h3>MSHV a fondo</h3>
 <p>EB1F trabaja con <a href="http://lz2hv.org/mshv" target="_blank" rel="noopener">MSHV</a>, de Christo, LZ2HV, y no con WSJT-X para este modo. MSHV soporta MSK144, FSK441, JTMS, ISCAT, JT6M, FT8/FT4, JT65, Q65 y PI4; todos los ajustes —audio, CAT, modo— se aplican al instante sin reiniciar, algo muy práctico en plena sesión. Configuración recomendada: hora del PC sincronizada por NTP con error de fracción de segundo; USB con filtros anchos; sin procesador ni compresor; niveles de audio sin saturación en TX ni RX; en MSK144, nivel de decodificación Deep si el PC lo permite; periodo correcto según banda y acuerdo; TX First/Second según la convención y la cita; y registro del QSO solo cuando la secuencia se ha completado por radio. El grupo de usuarios está en <a href="https://groups.io/g/mshv" target="_blank" rel="noopener">groups.io/g/mshv</a>.</p>
+<h4>Instalación y configuración inicial de MSHV</h4>
+<p>Descarga siempre la última versión desde <a href="http://lz2hv.org/mshv" target="_blank" rel="noopener">lz2hv.org/mshv</a> (Windows y Linux). Instálala en una carpeta con permisos de escritura, fuera de Archivos de programa si Windows se pone pesado, para que pueda guardar configuración, logs y decodificaciones. En el primer arranque: Options → General: tu indicativo EB1F, locator IN52MO, y activa el registro automático solo si lo controlas. Options → Sound: elige la tarjeta de sonido de la interfaz (entrada = audio del equipo, salida = audio hacia el equipo) y deja el volumen de Windows fijo, sin mejoras, sin cancelación de eco y sin «loudness». Options → Rig Control: equipo, puerto COM, velocidad y PTT por CAT o por RTS/DTR según tu interfaz; prueba que cambia de frecuencia y que el PTT entra y sale limpio antes de la primera cita. Todos los cambios se aplican al instante, sin reiniciar: esa es una de las grandes ventajas de MSHV en plena sesión.</p>
+<h4>La interfaz, ventana a ventana</h4>
+<p>Ventana principal: arriba, frecuencia, modo y periodo; en el centro, las dos columnas de decodificación (izquierda: todo lo que se decodifica; derecha: solo tu corresponsal o los mensajes que te conciernen); abajo, los mensajes TX1 a TX6 de la secuencia y los botones de llamada, respuesta y 73. El waterfall muestra el espectro de audio: en Meteor Scatter no buscas una señal continua, buscas el fogonazo breve del ping dentro del periodo. El indicador de nivel de audio debe moverse sin llegar nunca al rojo: en RX, ruido de fondo cómodo; en TX, ALC apenas tocando, sin compresor ni procesador de voz, porque MSK144 ya es una señal de envolvente constante y cualquier recorte destruye la decodificación del otro extremo.</p>
+<svg viewBox="0 0 640 170" role="img" aria-label="Secuencia MSK144" style="max-width:100%;height:auto;background:#0b1226;border:2px solid #f97316;border-radius:10px"><text x="320" y="26" fill="#fff" font-size="16" text-anchor="middle" font-weight="bold">MSK144: periodos y secuencia de QSO</text><rect x="30" y="50" width="130" height="44" fill="#f97316"/><rect x="180" y="50" width="130" height="44" fill="#1e3a5f" stroke="#7dd3fc"/><rect x="330" y="50" width="130" height="44" fill="#f97316"/><rect x="480" y="50" width="130" height="44" fill="#1e3a5f" stroke="#7dd3fc"/><text x="95" y="77" fill="#fff" font-size="13" text-anchor="middle">TX 15/30 s</text><text x="245" y="77" fill="#fff" font-size="13" text-anchor="middle">RX</text><text x="395" y="77" fill="#fff" font-size="13" text-anchor="middle">TX</text><text x="545" y="77" fill="#fff" font-size="13" text-anchor="middle">RX</text><text x="320" y="125" fill="#cbd5e1" font-size="13" text-anchor="middle">CQ → reporte → R+reporte → RR73 → 73 · no avanzar sin copiar por radio</text><text x="320" y="148" fill="#94a3b8" font-size="12" text-anchor="middle">6 m: 15 s · 2 m: 30 s · reloj NTP exacto</text></svg>
+<h4>Modos dentro de MSHV</h4>
+<ul>
+<li><strong>MSK144</strong>: el estándar hoy en 6 y 2 m. Trama de 72 ms repetida unas 200 veces por periodo de 15 s; decodifica pings de décimas de segundo con corrección de errores. Nivel de decodificación: Normal para empezar, Deep si el PC es potente y quieres exprimir pings débiles.</li>
+<li><strong>FSK441</strong>: el clásico anterior, 147 caracteres/s, aún vivo en citas de 144 MHz y en estaciones veteranas. Periodos típicos de 30 s en 2 m.</li>
+<li><strong>JTMS</strong>: 197 caracteres/s, sensible en pings débiles, hoy minoritario.</li>
+<li><strong>ISCAT y JT6M</strong>: pensados para 6 m, hoy casi históricos; útiles para conocerlos si un corresponsal los propone.</li>
+<li>MSHV también trae FT8/FT4, JT65, Q65 y PI4, pero en EB1F su trabajo es Meteor Scatter.</li>
+</ul>
+<h4>Ajustes por banda: 6 m y 2 m</h4>
+<table><thead><tr><th>Banda</th><th>Frecuencia de llamada</th><th>Periodo</th><th>Notas prácticas</th></tr></thead><tbody>
+<tr><td>6 m (50 MHz)</td><td>50.280 MHz MSK144</td><td>15 s</td><td>Pings más largos y frecuentes; distancias de 800 a 2.300 km. En grandes lluvias, prueba también SSB/CW en bursts. Cuidado con la esporádica E: si hay Es, el MS se mezcla y conviene subir de frecuencia en cita.</td></tr>
+<tr><td>2 m (144 MHz)</td><td>144.360 MHz MSK144</td><td>30 s</td><td>El clásico europeo. Convención de periodos según locator: quien está al oeste/norte transmite en el primer periodo, según acuerdo en el chat. Pings más cortos: hace falta QRO, buena antena y paciencia.</td></tr>
+<tr><td>4 m / 70 cm</td><td>Según cita</td><td>30 s</td><td>Posible pero exigente; en 70 cm solo con grandes lluvias y estaciones muy equipadas.</td></tr>
+</tbody></table>
+<h4>Macros, mensajes y QSO paso a paso</h4>
+<p>Configura los mensajes estándar: TX1 CQ EB1F IN52, TX2 con indicativo del corresponsal y tu locator, TX3 reporte, TX4 R+reporte, TX5 RR73, TX6 73. En cita, acuerda antes en ON4KST o Ping Jockey: frecuencia exacta, modo, periodo, quién transmite primero y hora de inicio UTC. Al empezar: escucha un periodo completo para confirmar que la frecuencia está libre y que tu reloj va clavado; luego entra en tu periodo. No avances de paso hasta copiar por radio el mensaje anterior: si solo has visto un ping sin decodificar, repite tu paso. Cuando copies el RR73, responde 73 y registra el QSO; si el corresponsal repite RR73, vuelve a dar el 73. Un QSO puede llevar de 2 a 30 minutos: la paciencia es parte del modo.</p>
+<h4>Reportes y decodificación</h4>
+<p>MSK144 da la relación señal/ruido en dB de cada decodificación, pero el reporte clásico de Meteor Scatter sigue siendo de dos cifras: duración del burst (2 = hasta 0,5 s; 3 = 0,5–1 s; 4 = 1–2 s; 5 = más de 2 s) y fuerza (6 = débil; 7 = media; 8 = fuerte; 9 = muy fuerte). Un «26» es un ping corto y débil; un «59», un burst largo y fortísimo. En MSHV, revisa la columna derecha para no perder la decodificación de tu corresponsal entre el ruido, y guarda las decodificaciones dudosas: un ping parcial con tu indicativo ya es información, pero no completes el QSO por chat.</p>
+<h4>Filtros, CAT, PTT y audio</h4>
+<ul>
+<li>Equipo en USB, filtro lo más ancho posible (2,7–3 kHz o más si el equipo lo permite), sin notch, sin NB agresivo y AGC lento o desconectado según el equipo: el ping debe entrar entero.</li>
+<li>Sin procesador ni compresor de voz; potencia constante durante todo el periodo.</li>
+<li>CAT probado antes de la cita: frecuencia, modo y PTT. Si el CAT falla en plena sesión, MSHV permite seguir con PTT por puerto serie o VOX bien ajustado, pero no improvises en el periodo bueno de la lluvia.</li>
+<li>Audio TX: sube el nivel hasta que el ALC apenas se mueva; más nivel no es más señal, es distorsión. Audio RX: sin saturación en los bursts fuertes.</li>
+<li>Reloj del PC sincronizado por NTP con error de fracción de segundo; compruébalo antes de cada sesión. Sin reloj exacto, tus periodos caen fuera de la ventana del corresponsal y no decodifica nadie.</li>
+</ul>
+<h4>Registro ADIF y errores comunes</h4>
+<p>MSHV guarda el log en ADIF, listo para importar a tu libro de guardia y subir a LoTW/eQSL/HRDLog/ClubLog. Registra solo QSO completados por radio, con hora UTC, banda, modo MSK144/FSK441 y reporte intercambiado. Errores típicos: reloj desfasado; periodo equivocado (transmitir a la vez que el corresponsal); filtro estrecho o notch comiéndose el ping; compresor activado; nivel de audio saturado; avanzar de paso sin haber copiado; completar por chat lo que la radio no trajo; y rendirse a los cinco minutos en una lluvia floja, cuando el radiante aún no ha subido. Consejos QRO de EB1F: la potencia ayuda, pero manda la antena, la altura, el rumbo al hot spot y operar en las horas buenas del radiante; en 2 m, preamplificador de mástil y línea de bajas pérdidas valen tanto como vatios.</p>
 <h3>Resto de software y herramientas</h3>
 <ul>
 <li><a href="http://lz2hv.org/mshv" target="_blank" rel="noopener">MSHV</a> — el programa de EB1F para MSK144/FSK441/JTMS.</li>
