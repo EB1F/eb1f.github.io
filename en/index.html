@@ -3159,10 +3159,22 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
   musicAudio.addEventListener('play',function(){paint('music');});
   musicAudio.addEventListener('pause',function(){paint('music');});
   musicAudio.addEventListener('ended',function(){paint('music');});
+  var waitingHidden=false;
+  function hideWaiting(){
+    if(waitingHidden)return;waitingHidden=true;
+    try{
+      document.querySelectorAll('#eb1fSoundHint,#eb1fWaiting,#soundHint,.eb1f-waiting,[data-eb1f-waiting]').forEach(function(el){el.remove();});
+      document.querySelectorAll('body *').forEach(function(el){
+        var t=(el.children.length===0)?(el.textContent||''):'';
+        if(/esperando|waiting/i.test(t)&&/meteor|sonido|sound|toque|tap/i.test(t))el.remove();
+      });
+    }catch(e){}
+  }
   function startMusic(){
     musicAudio.volume=1;musicAudio.muted=false;
+    if(musicAudio.readyState===0){try{musicAudio.load();}catch(e){}}
     var pp=musicAudio.play();
-    if(pp&&pp.catch)pp.catch(function(){paint('music');});
+    if(pp&&pp.then)pp.then(function(){hideWaiting();paint('music');}).catch(function(){paint('music');});
   }
   function stopMusic(){ musicAudio.pause(); }
 
@@ -3223,6 +3235,7 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
   // hacen nada; si el visitante apagó la música, su preferencia
   // guardada manda y no se vuelve a encender.
   function resumeWanted(ev){
+    hideWaiting();
     if(ev&&ev.target&&ev.target.closest&&ev.target.closest('#musicBtn'))return;
     if(active.music&&musicAudio.paused)startMusic();
     var now=loadPrefs();
@@ -3234,9 +3247,11 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
   if(prefs.duga)start('duga',false);
   if(prefs.sputnik)start('sputnik',false);
   if(prefs.noise)start('noise',false);
-  ['pointerdown','touchend','keydown'].forEach(function(ev){
+  ['pointerdown','touchstart','touchend','mousedown','click','keydown'].forEach(function(ev){
     document.addEventListener(ev,resumeWanted,true);
+    window.addEventListener(ev,resumeWanted,true);
   });
+  musicAudio.addEventListener('playing',function(){hideWaiting();paint('music');});
   window.addEventListener('pageshow',function(){resumeWanted(null);});
   document.addEventListener('visibilitychange',function(){
     if(!document.hidden)resumeWanted(null);
