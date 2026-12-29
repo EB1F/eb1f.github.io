@@ -841,30 +841,25 @@ main figcaption,section figcaption{text-align:center!important;margin-left:auto!
 <section id="cw">
 <h2>CW: Morse Telegraphy</h2>
 <img src="../assets/eb1f-ilustracion-cw.jpg" alt="Illustration of a telegraph key and Morse signals at the EB1F station">
-<svg viewBox="0 0 640 220" role="img" aria-label="Diagram of Morse code timing" xmlns="http://www.w3.org/2000/svg">
-<text x="40" y="35">Dot = 1 unit</text>
-<circle cx="70" cy="60" r="10" fill="currentColor"/>
-<text x="240" y="35">Dash = 3 units</text>
-<rect x="240" y="50" width="90" height="18" fill="currentColor"/>
-<text x="430" y="35">Gap between elements = 1</text>
-<text x="40" y="115">Gap between letters = 3 units</text>
-<text x="340" y="115">Gap between words = 7 units</text>
-<text x="40" y="160">Example: EB1F</text>
-<text x="180" y="160">·  −···  ·−−−−  ··−·</text>
-<text x="40" y="200">Speed in words per minute (WPM): the word PARIS is worth 50 units</text>
+<svg viewBox="0 0 1200 760" role="img" aria-label="Diagram of Morse code timing" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:1100px;height:auto;margin:24px auto">
+<defs><linearGradient id="cwTimingBgen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef9c3"/><stop offset=".5" stop-color="#bae6fd"/><stop offset="1" stop-color="#fbcfe8"/></linearGradient></defs>
+<rect x="8" y="8" width="1184" height="744" rx="36" fill="url(#cwTimingBgen)" stroke="#f97316" stroke-width="8"/>
+<text x="600" y="82" text-anchor="middle" font-size="46" font-weight="900" fill="#082f49">CW TIMING · DOTS, DASHES AND GAPS</text>
+<g><rect x="70" y="150" width="320" height="150" rx="30" fill="#7dd3fc" stroke="#fff" stroke-width="7"/><text x="230" y="215" text-anchor="middle" font-size="42" font-weight="900" fill="#082f49">DOT ·</text><text x="230" y="265" text-anchor="middle" font-size="32" font-weight="800" fill="#7c2d12">1 unit</text></g><g><rect x="440" y="150" width="320" height="150" rx="30" fill="#86efac" stroke="#fff" stroke-width="7"/><text x="600" y="215" text-anchor="middle" font-size="42" font-weight="900" fill="#082f49">DASH −</text><text x="600" y="265" text-anchor="middle" font-size="32" font-weight="800" fill="#7c2d12">3 units</text></g><g><rect x="810" y="150" width="320" height="150" rx="30" fill="#fde68a" stroke="#fff" stroke-width="7"/><text x="970" y="215" text-anchor="middle" font-size="42" font-weight="900" fill="#082f49">GAP</text><text x="970" y="265" text-anchor="middle" font-size="32" font-weight="800" fill="#7c2d12">1 unit</text></g><g><rect x="180" y="350" width="840" height="82" rx="24" fill="#f0abfc" stroke="#fff" stroke-width="6"/><text x="230" y="403" font-size="32" font-weight="900" fill="#082f49">Gap between letters</text><text x="970" y="403" text-anchor="end" font-size="32" font-weight="900" fill="#7c2d12">3 units</text></g><g><rect x="180" y="455" width="840" height="82" rx="24" fill="#fda4af" stroke="#fff" stroke-width="6"/><text x="230" y="508" font-size="32" font-weight="900" fill="#082f49">Gap between words</text><text x="970" y="508" text-anchor="end" font-size="32" font-weight="900" fill="#7c2d12">7 units</text></g><g><rect x="180" y="560" width="840" height="82" rx="24" fill="#67e8f9" stroke="#fff" stroke-width="6"/><text x="230" y="613" font-size="32" font-weight="900" fill="#082f49">Example EB1F</text><text x="970" y="613" text-anchor="end" font-size="32" font-weight="900" fill="#7c2d12">·  −···  ·−−−−  ··−·</text></g>
+<rect x="300" y="675" width="600" height="58" rx="29" fill="#ffedd5" stroke="#f97316" stroke-width="5"/><text x="600" y="713" text-anchor="middle" font-size="30" font-weight="900" fill="#7c2d12">Speed in WPM · PARIS = 50 units</text>
 </svg>
 <img src="../assets/eb1f-foto-cw.jpg" alt="Photograph of an iambic paddle key beside the radio">
 <p>CW telegraphy is the oldest mode and still one of the most effective: a carrier switched on and off occupies only a few hundred hertz, punches through noise that would make phone impossible, and allows DX contacts with modest power and simple antennas. The whole code is built from just two elements —dot and dash— and three silences. Getting the elements right is not enough: <strong>the gaps are part of the message</strong>, letting the ear separate elements, letters and words.</p>
 <style id="cw-timing-highlight-style">
-.cw-timing-highlight{max-width:1100px;margin:30px auto;padding:clamp(20px,4vw,38px);border:4px solid #ff8c1a;border-radius:20px;background:linear-gradient(145deg,rgba(255,140,26,.20),rgba(4,20,48,.96) 42%,rgba(0,105,146,.28));box-shadow:0 0 0 2px rgba(255,178,94,.35),0 14px 38px rgba(0,0,0,.45);box-sizing:border-box;text-align:center}
-.cw-timing-highlight h3{margin:8px auto 20px;font-size:clamp(1.75rem,5vw,2.7rem);line-height:1.15;color:#ffb25e;text-align:center}
+.cw-timing-highlight{max-width:1100px;margin:30px auto;padding:clamp(20px,4vw,38px);border:4px solid #ff8c1a;border-radius:20px;background:linear-gradient(145deg,#fef9c3,#e0f2fe 48%,#fce7f3);color:#082f49;box-shadow:0 0 0 2px rgba(255,178,94,.35),0 14px 38px rgba(0,0,0,.45);box-sizing:border-box;text-align:center}
+.cw-timing-highlight h3{margin:8px auto 20px;font-size:clamp(1.75rem,5vw,2.7rem);line-height:1.15;color:#082f49;text-align:center}
 .cw-timing-highlight h3:not(:first-of-type){margin-top:34px}
 .cw-timing-highlight p{max-width:980px;margin:16px auto;font-size:clamp(1.06rem,2.6vw,1.28rem);line-height:1.65;text-align:left}
-.cw-timing-highlight strong{color:#ffd08a}
-.cw-timing-highlight table{width:100%;max-width:1000px;margin:24px auto;border-collapse:collapse;font-size:clamp(.95rem,2.5vw,1.14rem);line-height:1.35;background:rgba(2,12,32,.72)}
+.cw-timing-highlight strong{color:#9a3412}
+.cw-timing-highlight table{width:100%;max-width:1000px;margin:24px auto;border-collapse:collapse;font-size:clamp(.95rem,2.5vw,1.14rem);line-height:1.35;background:#ffffff;color:#082f49}
 .cw-timing-highlight th{background:#ff8c1a;color:#07142e;padding:13px 10px;border:1px solid #ffb25e;text-align:center}
-.cw-timing-highlight td{padding:11px 10px;border:1px solid rgba(255,178,94,.55);text-align:center;vertical-align:middle}
-.cw-timing-highlight tr:nth-child(even) td{background:rgba(255,255,255,.055)}
+.cw-timing-highlight td{padding:11px 10px;border:1px solid #fdba74;color:#082f49;text-align:center;vertical-align:middle}
+.cw-timing-highlight tr:nth-child(even) td{background:#fff7ed}
 @media(max-width:640px){.cw-timing-highlight{padding:18px 12px;border-width:3px;border-radius:16px}.cw-timing-highlight p{text-align:left}.cw-timing-highlight table{font-size:.92rem}.cw-timing-highlight th,.cw-timing-highlight td{padding:9px 5px;overflow-wrap:anywhere}}
 </style>
 <div class="cw-timing-highlight">
