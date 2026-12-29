@@ -4357,22 +4357,25 @@ addEventListener('resize',clamp);setInterval(sync,1000);sync();
 <!-- EB1F ALERT SHORTCUT END -->
 <!-- EB1F FLOATING STACK FIX: sin solapes -->
 <style id="eb1f-floating-stack-fix">
-/* Pila derecha, de abajo arriba: sonidos, Volver al indice (como antes, abajo), SKED CHAT, ALERTAS. Sin solapes nunca. */
+/* Pila derecha, de abajo arriba: sonidos, Volver al indice (como antes, abajo), ALERTAS 6m/2m justo debajo de SKED CHAT. Sin solapes nunca. */
 #eb1fBackIndex{bottom:calc(68px + env(safe-area-inset-bottom,0px))!important;z-index:2147483000!important}
-#eb1fChat{bottom:calc(126px + env(safe-area-inset-bottom,0px))!important;z-index:2147483001!important}
-#eb1fAlertShortcut{bottom:calc(184px + env(safe-area-inset-bottom,0px))!important;z-index:2147483002!important}
+#eb1fAlertShortcut{bottom:calc(126px + env(safe-area-inset-bottom,0px))!important;z-index:2147483001!important}
+#eb1fChat{bottom:calc(184px + env(safe-area-inset-bottom,0px))!important;z-index:2147483002!important}
+/* Alertas con el mismo formato que el boton SKED CHAT */
+#eb1fAlertShortcutBtn{background:#ff7a00!important;color:#111!important;border:2px solid #ffd28a!important;border-radius:999px!important;padding:12px 18px!important;font-weight:900!important;letter-spacing:.06em!important;box-shadow:0 0 18px rgba(255,122,0,.75)!important}
+#eb1fAlertShortcutBtn:hover,#eb1fAlertShortcutBtn:focus-visible{background:#ffd166!important;color:#000!important;outline:3px solid #fff!important;outline-offset:2px!important}
 #eb1fAlertWindow{bottom:calc(244px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100vh - 270px)!important}
 body{padding-bottom:calc(240px + env(safe-area-inset-bottom,0px))!important}
 @media(max-width:900px){
  #eb1fBackIndex{bottom:calc(126px + env(safe-area-inset-bottom,0px))!important}
- #eb1fChat{bottom:calc(184px + env(safe-area-inset-bottom,0px))!important}
- #eb1fAlertShortcut{bottom:calc(242px + env(safe-area-inset-bottom,0px))!important}
+ #eb1fAlertShortcut{bottom:calc(184px + env(safe-area-inset-bottom,0px))!important}
+ #eb1fChat{bottom:calc(242px + env(safe-area-inset-bottom,0px))!important}
  #eb1fAlertWindow{bottom:calc(302px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100vh - 328px)!important}
  body{padding-bottom:calc(300px + env(safe-area-inset-bottom,0px))!important}
 }
 @media print{#eb1fBackIndex,#eb1fAlertShortcut{display:none!important}}
 </style>
 <script>
-(function(){try{if(!localStorage.getItem('eb1fFloatStackV3')){localStorage.removeItem('eb1fChatPos');localStorage.setItem('eb1fFloatStackV3','1');var c=document.getElementById('eb1fChat');if(c){c.style.left='';c.style.top='';c.style.right='';c.style.bottom='';}}}catch(e){}})();
+(function(){try{if(!localStorage.getItem('eb1fFloatStackV4')){localStorage.removeItem('eb1fChatPos');localStorage.setItem('eb1fFloatStackV4','1');var c=document.getElementById('eb1fChat');if(c){c.style.left='';c.style.top='';c.style.right='';c.style.bottom='';}}}catch(e){}})();
 </script>
 </body></html>
