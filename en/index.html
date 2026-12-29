@@ -783,18 +783,31 @@ main figcaption,section figcaption{text-align:center!important;margin-left:auto!
 <section id="phone">
 <h2>SSB Phone: Procedure and DX Ethics</h2>
 <img src="../assets/eb1f-ilustracion-fonia.jpg" alt="Illustration of an EB1F operator with microphone and headphones on SSB phone">
-<svg viewBox="0 0 640 220" role="img" aria-label="Diagram of a split pileup" xmlns="http://www.w3.org/2000/svg">
-<rect x="270" y="20" width="110" height="34" fill="none" stroke="currentColor"/>
-<text x="292" y="42">DX station</text>
-<path d="M325 54 L120 150 M325 54 L325 150 M325 54 L530 150" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
-<text x="245" y="105">Listening «up» (split)</text>
-<rect x="60" y="150" width="120" height="34" fill="none" stroke="currentColor"/>
-<text x="85" y="172">Caller A</text>
-<rect x="265" y="150" width="120" height="34" fill="none" stroke="currentColor"/>
-<text x="290" y="172">Caller B</text>
-<rect x="470" y="150" width="120" height="34" fill="none" stroke="currentColor"/>
-<text x="495" y="172">Caller C</text>
-<text x="165" y="208">DX transmits on its frequency and listens higher up</text>
+<svg viewBox="0 0 1200 760" role="img" aria-label="Concept map: DX pileup in split" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:18px auto;width:100%;max-width:1100px;height:auto">
+<defs><marker id="arr-en" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#ffb020"/></marker>
+<linearGradient id="bg-en" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2a5b"/><stop offset="1" stop-color="#041733"/></linearGradient></defs>
+<rect x="4" y="4" width="1192" height="752" rx="28" fill="url(#bg-en)" stroke="#ff8c1a" stroke-width="5"/>
+<text x="600" y="58" text-anchor="middle" font-size="38" font-weight="800" fill="#ffffff">Concept map: DX pileup in split</text>
+<rect x="430" y="86" width="340" height="92" rx="20" fill="#ff8c1a" stroke="#ffffff" stroke-width="4"/>
+<text x="600" y="128" text-anchor="middle" font-size="36" font-weight="800" fill="#10233f">★ DX STATION ★</text>
+<text x="600" y="162" text-anchor="middle" font-size="24" fill="#10233f">Transmits here · its own frequency</text>
+<rect x="395" y="238" width="410" height="84" rx="42" fill="#0e7c86" stroke="#7ef0e6" stroke-width="4"/>
+<text x="600" y="276" text-anchor="middle" font-size="32" font-weight="800" fill="#ffffff">🎧 LISTENS “UP”</text>
+<text x="600" y="306" text-anchor="middle" font-size="23" fill="#d9fffa">a few kHz higher</text>
+<path d="M600 178 L600 230" stroke="#ffb020" stroke-width="7" marker-end="url(#arr-en)"/>
+<g font-size="30" font-weight="700" text-anchor="middle">
+<rect x="55" y="470" width="300" height="96" rx="20" fill="#174a8b" stroke="#6ec1ff" stroke-width="4"/><text x="205" y="512" fill="#fff">📻 Caller A</text><text x="205" y="546" font-size="21" font-weight="400" fill="#cfe8ff">Full callsign, once</text>
+<rect x="450" y="470" width="300" height="96" rx="20" fill="#1d6b3a" stroke="#7dff9a" stroke-width="4"/><text x="600" y="512" fill="#fff">📻 Caller B</text><text x="600" y="546" font-size="21" font-weight="400" fill="#d8ffe2">Full callsign, once</text>
+<rect x="845" y="470" width="300" height="96" rx="20" fill="#5b2a86" stroke="#d2a6ff" stroke-width="4"/><text x="995" y="512" fill="#fff">📻 Caller C</text><text x="995" y="546" font-size="21" font-weight="400" fill="#f0e2ff">Full callsign, once</text></g>
+<g fill="none" stroke="#ffb020" stroke-width="6" stroke-dasharray="14 10">
+<path d="M205 470 C260 390 420 350 520 326" marker-end="url(#arr-en)"/>
+<path d="M600 470 L600 330" marker-end="url(#arr-en)"/>
+<path d="M995 470 C940 390 780 350 680 326" marker-end="url(#arr-en)"/></g>
+<rect x="70" y="596" width="500" height="58" rx="16" fill="#0e3a2a" stroke="#39d98a" stroke-width="3"/>
+<text x="320" y="634" text-anchor="middle" font-size="25" font-weight="700" fill="#c9ffe0">✓ Listen to the rhythm · Stay silent if another is answered</text>
+<rect x="630" y="596" width="500" height="58" rx="16" fill="#4a0f16" stroke="#ff5a5a" stroke-width="3"/>
+<text x="880" y="634" text-anchor="middle" font-size="24" font-weight="800" fill="#ffd7d7">✕ NEVER call on the DX frequency</text>
+<text x="600" y="712" text-anchor="middle" font-size="27" font-weight="700" fill="#ffd27a">Respecting the split = faster QSO for everyone</text>
 </svg>
 <img src="../assets/eb1f-foto-fonia.jpg" alt="Photograph of a microphone and an HF transceiver for phone operation">
 <p>Single sideband (SSB) phone remains the most direct form of radio: voice, ear and judgement. On HF the convention is LSB below 10 MHz and USB above; on VHF and UHF, USB. Good procedure starts before pressing the PTT: listen to the frequency, check it is clear by asking “is this frequency in use?” and wait for an answer. To call CQ, give your callsign clearly, spelled with the international phonetic alphabet, say what area or kind of contact you are looking for, and listen more than you transmit. When answering, give your full callsign once, without doubling with others, and exchange a signal report (the phone version of RST, typically 59), name, QTH and, where relevant, locator. Closing politely, confirming the details and leaving the frequency clean count for as much as the contact itself.</p>
@@ -816,10 +829,10 @@ main figcaption,section figcaption{text-align:center!important;margin-left:auto!
 <p>The <a href="https://dx-code.org/" target="_blank" rel="noopener">DX Code of Conduct</a> sums up that ethic in thirteen commitments that EB1F treats as house rules. First, listen, listen and listen again before calling, because almost every mistake begins with transmitting blind. Second, call only if you can copy the DX station properly; if you cannot hear them, the contact is impossible and you only add noise. Third, do not trust the cluster: verify the callsign yourself before calling, since spots contain errors and jokes. Fourth, do not interfere with the DX station or with other callers, and never tune up on the DX frequency or in their listening window. Fifth, wait for the DX to finish a contact before calling. Sixth, always send your full callsign, never just the last two letters. Seventh, call at reasonable intervals, never continuously. Eighth, do not transmit when the DX operator answers a callsign that is not yours. Ninth, nor when the DX queries a partial callsign that does not match yours. Tenth, do not transmit when the DX asks for specific areas only —Europe, Japan, North America— and you are not in them. Eleventh, if the DX says “up”, never call on their transmit frequency. Twelfth, be thankful if you make the contact and respectful if you do not. And thirteenth, conduct yourself so as to earn the respect of fellow radio amateurs, which is really the summary of the previous twelve.</p>
 <p>The cluster and chats are tools, not oracles. A spot helps you know where to look, but announcing your own station, self-spotting in someone else's pileup, shouting corrections on frequency or using chat to ask to be “put in the log” breaks the spirit of the game. Nor should you pass on information the DX has not given —for example their exact listening frequency if they are working blind— or play “frequency police” by insulting whoever makes a mistake: that creates more interference than the original error. Alex, EB1F, stands for clean phone operation: audio without overmodulation, just enough compression, enough power and no more, and patience as the main amplifier. A well-run pileup is a shared pleasure; a badly run one is a collective embarrassment heard across half the world.</p>
 
-<h3>SSB phone: fine procedure</h3>
+<h3>SSB phone: ethical procedure</h3>
 <p>Listen before calling, give your callsign phonetically, respect the DX split, never call over the other station and leave gaps. In contests, short exchanges and steady rhythm. Clean audio without overmodulation beats an extra 3 dB: linearity is courtesy and effectiveness.</p>
-<svg viewBox="0 0 640 240" role="img" aria-label="SSB phone: fine procedure" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="240" fill="#0b1d33"/><path d="M30 205 Q320 140 610 205" fill="none" stroke="#4da3ff" stroke-width="3"/><circle cx="85" cy="190" r="7" fill="#ffd166"/><circle cx="555" cy="190" r="7" fill="#ffd166"/><text x="85" y="220" fill="#fff" text-anchor="middle">EB1F · IN52MO</text><text x="555" y="220" fill="#fff" text-anchor="middle">DX</text><line x1="85" y1="190" x2="320" y2="65" stroke="#ff9f43" stroke-width="3"/><line x1="320" y1="65" x2="555" y2="190" stroke="#ff9f43" stroke-width="3"/><ellipse cx="320" cy="65" rx="85" ry="16" fill="#c084fc" opacity="0.75"/><text x="320" y="38" fill="#fff" text-anchor="middle">SSB phone: fine procedure</text><text x="320" y="130" fill="#a5d8ff" text-anchor="middle">SSB phone: fine procedure</text></svg>
-<img src="../assets/eb1f-foto-fonia.jpg" alt="SSB phone: fine procedure — EB1F">
+<svg viewBox="0 0 640 240" role="img" aria-label="SSB phone: ethical procedure" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="240" fill="#0b1d33"/><path d="M30 205 Q320 140 610 205" fill="none" stroke="#4da3ff" stroke-width="3"/><circle cx="85" cy="190" r="7" fill="#ffd166"/><circle cx="555" cy="190" r="7" fill="#ffd166"/><text x="85" y="220" fill="#fff" text-anchor="middle">EB1F · IN52MO</text><text x="555" y="220" fill="#fff" text-anchor="middle">DX</text><line x1="85" y1="190" x2="320" y2="65" stroke="#ff9f43" stroke-width="3"/><line x1="320" y1="65" x2="555" y2="190" stroke="#ff9f43" stroke-width="3"/><ellipse cx="320" cy="65" rx="85" ry="16" fill="#c084fc" opacity="0.75"/><text x="320" y="38" fill="#fff" text-anchor="middle">SSB phone: ethical procedure</text><text x="320" y="130" fill="#a5d8ff" text-anchor="middle">SSB phone: ethical procedure</text></svg>
+<img src="../assets/eb1f-foto-fonia.jpg" alt="SSB phone: ethical procedure — EB1F">
 <h4>Operator checklist</h4><ul><li>UTC time and synchronised clock.</li><li>Antenna pointed and rotator checked.</li><li>SWR and levels checked before transmitting.</li><li>Log the QSO with band, mode and reports copied over the air.</li></ul>
 
 <div class="software-util" style="border:2px solid #ff8c1a;border-radius:12px;padding:14px 18px;margin:22px 0;background:rgba(255,140,26,.08)"><h3 style="margin-top:0">💾 Useful software for this section</h3><ul><li><strong>Audacity</strong> — Audio recording and editing: voice messages, ESSB adjustment and analysis. <a href="https://www.audacityteam.org/" target="_blank" rel="noopener">Official download ↗</a></li><li><strong>Log4OM</strong> — Free, complete logbook: cluster, awards, LoTW/eQSL/Club Log/QRZ, CAT control and automatic import of digital QSOs. <a href="https://www.log4om.com/download/" target="_blank" rel="noopener">Official download ↗</a></li><li><strong>N1MM Logger+</strong> — The most widely used contest logger: hundreds of contests, CW/SSB/digital, SO2R, cluster, Cabrillo and multi-operator networking. Free. <a href="https://n1mmwp.hamdocs.com/downloads/n1mm-full-install/" target="_blank" rel="noopener">Official download ↗</a></li></ul></div>
