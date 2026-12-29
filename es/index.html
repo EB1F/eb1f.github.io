@@ -854,7 +854,50 @@ main figcaption,section figcaption{text-align:center!important;margin-left:auto!
 <text x="40" y="200">Velocidad en palabras por minuto (WPM): la palabra PARIS vale 50 unidades</text>
 </svg>
 <img src="../assets/eb1f-foto-cw.jpg" alt="Fotografía de una llave telegráfica iámbica junto al equipo">
-<p>La telegrafía CW es el modo más antiguo y sigue siendo de los más eficaces: una portadora que se enciende y apaga ocupa unos pocos cientos de hercios, atraviesa ruido que haría imposible la fonía y permite contactos DX con potencias modestas y antenas sencillas. Todo se construye con dos símbolos y tres pausas. El punto dura una unidad; la raya, tres; entre símbolos de una misma letra hay una unidad de silencio; entre letras, tres; y entre palabras, siete. La velocidad se mide en palabras por minuto (WPM) tomando como referencia la palabra PARIS, que con sus pausas suma 50 unidades: a 20 WPM cada unidad dura 60 milisegundos. Un Morse bien enviado es rítmico y espaciado; un Morse apresurado y sin pausas se vuelve ilegible aunque los símbolos sean correctos.</p>
+<p>La telegrafía CW es el modo más antiguo y sigue siendo de los más eficaces: una portadora que se enciende y apaga ocupa unos pocos cientos de hercios, atraviesa ruido que haría imposible la fonía y permite contactos DX con potencias modestas y antenas sencillas. Todo el código se construye con solo dos elementos —punto y raya— y tres silencios. La clave no está únicamente en acertar los elementos: <strong>las pausas forman parte del mensaje</strong> y permiten al oído separar elementos, letras y palabras.</p>
+<style id="cw-timing-highlight-style">
+.cw-timing-highlight{max-width:1100px;margin:30px auto;padding:clamp(20px,4vw,38px);border:4px solid #ff8c1a;border-radius:20px;background:linear-gradient(145deg,rgba(255,140,26,.20),rgba(4,20,48,.96) 42%,rgba(0,105,146,.28));box-shadow:0 0 0 2px rgba(255,178,94,.35),0 14px 38px rgba(0,0,0,.45);box-sizing:border-box;text-align:center}
+.cw-timing-highlight h3{margin:8px auto 20px;font-size:clamp(1.75rem,5vw,2.7rem);line-height:1.15;color:#ffb25e;text-align:center}
+.cw-timing-highlight h3:not(:first-of-type){margin-top:34px}
+.cw-timing-highlight p{max-width:980px;margin:16px auto;font-size:clamp(1.06rem,2.6vw,1.28rem);line-height:1.65;text-align:left}
+.cw-timing-highlight strong{color:#ffd08a}
+.cw-timing-highlight table{width:100%;max-width:1000px;margin:24px auto;border-collapse:collapse;font-size:clamp(.95rem,2.5vw,1.14rem);line-height:1.35;background:rgba(2,12,32,.72)}
+.cw-timing-highlight th{background:#ff8c1a;color:#07142e;padding:13px 10px;border:1px solid #ffb25e;text-align:center}
+.cw-timing-highlight td{padding:11px 10px;border:1px solid rgba(255,178,94,.55);text-align:center;vertical-align:middle}
+.cw-timing-highlight tr:nth-child(even) td{background:rgba(255,255,255,.055)}
+@media(max-width:640px){.cw-timing-highlight{padding:18px 12px;border-width:3px;border-radius:16px}.cw-timing-highlight p{text-align:left}.cw-timing-highlight table{font-size:.92rem}.cw-timing-highlight th,.cw-timing-highlight td{padding:9px 5px;overflow-wrap:anywhere}}
+</style>
+<div class="cw-timing-highlight">
+<h3>Puntos, rayas y pausas: la unidad <em>dit</em></h3>
+<p>La referencia de tiempo es el <strong>punto</strong>, también llamado <em>dit</em>: dura <strong>1 unidad</strong>. La <strong>raya</strong> (<em>dah</em>) no es un punto «un poco más largo», sino exactamente <strong>3 unidades</strong>. Entre dos elementos de una misma letra se deja <strong>1 unidad</strong> de silencio; al terminar una letra, <strong>3 unidades</strong>; y entre palabras, <strong>7 unidades</strong>. Si esas proporciones se deforman —rayas demasiado cortas, letras pegadas o palabras sin separación— el corresponsal puede copiar otra letra u otro indicativo aunque el manipulador haya generado los elementos correctos.</p>
+<table>
+<thead><tr><th>Elemento o pausa</th><th>Duración</th><th>A 20 WPM</th><th>Cómo se percibe</th></tr></thead>
+<tbody>
+<tr><td><strong>Punto ·</strong> (<em>dit</em>)</td><td>1 unidad</td><td>60 ms</td><td>Golpe breve de tono</td></tr>
+<tr><td><strong>Raya −</strong> (<em>dah</em>)</td><td>3 unidades</td><td>180 ms</td><td>Tono sostenido, tres veces el punto</td></tr>
+<tr><td>Pausa entre elementos de una letra</td><td>1 unidad</td><td>60 ms</td><td>Silencio corto que une la letra</td></tr>
+<tr><td>Pausa entre letras</td><td>3 unidades</td><td>180 ms</td><td>Silencio claro que cierra cada carácter</td></tr>
+<tr><td>Pausa entre palabras</td><td>7 unidades</td><td>420 ms</td><td>Silencio largo que separa palabras</td></tr>
+</tbody>
+</table>
+<p>Por ejemplo, la <strong>A (·−)</strong> a 20 WPM dura 60 ms de punto + 60 ms de pausa + 180 ms de raya = <strong>300 ms</strong>, sin contar la pausa posterior de 180 ms antes de la siguiente letra. La señal <strong>SOS (··· −−− ···)</strong>, con sus pausas normales entre letras, suma 27 unidades: <strong>1,62 segundos</strong> a 20 WPM. Y el indicativo <strong>EB1F (· −··· ·−−−− ··−·)</strong> suma 44 unidades incluyendo las tres pausas entre letras, es decir, unos <strong>2,64 segundos</strong> a esa velocidad.</p>
+<h3>Velocidad en WPM y duración del <em>dit</em></h3>
+<p>La velocidad se mide en <strong>palabras por minuto (WPM)</strong> usando como referencia la palabra <strong>PARIS</strong>, que con sus elementos y pausas —incluida la pausa final de palabra— equivale a <strong>50 unidades</strong>. De ahí sale la fórmula práctica: <strong>duración del <em>dit</em> en milisegundos = 1200 ÷ WPM</strong>. Así, al duplicar la velocidad, cada punto y cada pausa duran la mitad.</p>
+<table>
+<thead><tr><th>Velocidad</th><th>Punto (<em>dit</em>)</th><th>Raya</th><th>Pausa entre letras</th><th>Pausa entre palabras</th></tr></thead>
+<tbody>
+<tr><td>10 WPM</td><td>120 ms</td><td>360 ms</td><td>360 ms</td><td>840 ms</td></tr>
+<tr><td>15 WPM</td><td>80 ms</td><td>240 ms</td><td>240 ms</td><td>560 ms</td></tr>
+<tr><td><strong>20 WPM</strong></td><td><strong>60 ms</strong></td><td><strong>180 ms</strong></td><td><strong>180 ms</strong></td><td><strong>420 ms</strong></td></tr>
+<tr><td>25 WPM</td><td>48 ms</td><td>144 ms</td><td>144 ms</td><td>336 ms</td></tr>
+<tr><td>30 WPM</td><td>40 ms</td><td>120 ms</td><td>120 ms</td><td>280 ms</td></tr>
+<tr><td>40 WPM</td><td>30 ms</td><td>90 ms</td><td>90 ms</td><td>210 ms</td></tr>
+</tbody>
+</table>
+<p>En la práctica, 12–18 WPM es una velocidad cómoda para QSO tranquilos y aprendizaje; 20–28 WPM es habitual en DX y concursos; y por encima de 30 WPM exige ya reconocimiento instantáneo de caracteres y palabras completas. La buena práctica es <strong>responder a la velocidad del corresponsal</strong>: enviar mucho más rápido de lo que la otra estación puede copiar no mejora el contacto, lo dificulta.</p>
+<p>Dos matices importantes: en el aprendizaje <strong>Farnsworth</strong> los caracteres se envían a una velocidad alta, pero las pausas entre letras y palabras se alargan deliberadamente; por eso su WPM efectivo es menor que la velocidad de los caracteres. Y en los <em>prosignos</em> o señales de procedimiento unidas —como <strong>SK (···−·−)</strong> o <strong>AR (·−·−·)</strong>— las letras se enlazan sin la pausa normal de 3 unidades, porque funcionan como un solo símbolo.</p>
+</div>
+<p>Un Morse bien enviado es, ante todo, rítmico: puntos iguales, rayas de tres puntos y silencios regulares. Un Morse apresurado, con letras pegadas y palabras sin aire, se vuelve ilegible aunque cada elemento aislado sea correcto. En CW, <strong>el silencio también transmite información</strong>.</p>
 <table>
 <thead><tr><th>Letra</th><th>Morse</th><th>Letra</th><th>Morse</th><th>Cifra</th><th>Morse</th></tr></thead>
 <tbody>
