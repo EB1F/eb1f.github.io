@@ -291,7 +291,82 @@ main figcaption,section figcaption{text-align:center!important;margin-left:auto!
 </figure>
 </header>
 
-<section id="sobre-mi"><h2>SOBRE MÍ</h2>
+<style id="eb1f-live-css">
+.eb1f-live{box-sizing:border-box;max-width:1180px;margin:26px auto;padding:18px;border:3px solid #ff8c1a;border-radius:18px;background:rgba(5,18,32,.92);color:#fff;box-shadow:0 0 28px rgba(255,140,26,.35)}
+.eb1f-live *{box-sizing:border-box;overflow-wrap:anywhere}.eb1f-live h2{text-align:center;margin:4px 0}.eb1f-live .sub2{text-align:center}
+.eb1f-live-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin-top:16px}
+.eb1f-card{border:2px solid #ff8c1a;border-radius:14px;padding:14px;background:rgba(255,255,255,.06);min-width:0}
+.eb1f-card h3{margin-top:0;color:#ffb15e}.eb1f-card iframe{width:100%;height:300px;border:2px solid #ff8c1a;border-radius:10px;background:#fff}
+.eb1f-card .vid{aspect-ratio:16/9;height:auto}
+.eb1f-live a.btn,.eb1f-live button{display:inline-block;margin:4px;padding:9px 13px;border:2px solid #ff8c1a;border-radius:999px;background:#102a44;color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+.eb1f-live input,.eb1f-live select,.eb1f-live textarea{width:100%;margin:5px 0 10px;padding:10px;border:2px solid #ff8c1a;border-radius:9px;background:#fff;color:#0d1b2a}
+.eb1f-live canvas{width:100%;height:auto;border:2px solid #ff8c1a;border-radius:10px;background:#07192b}
+.eb1f-clock{font:700 clamp(1.5rem,6vw,2.6rem) ui-monospace,monospace;text-align:center;color:#7dff8a;text-shadow:0 0 12px #19d94f}
+.eb1f-out{border:2px dashed #ff8c1a;border-radius:10px;padding:10px;white-space:pre-line}
+#eb1fGuestList{max-height:220px;overflow:auto;border:2px solid #ff8c1a;border-radius:10px;padding:8px}
+#eb1fGuestList div{border-bottom:1px solid rgba(255,255,255,.25);padding:6px 2px}
+html.eb1f-light .eb1f-live{background:rgba(255,255,255,.96);color:#0d1b2a}
+html.eb1f-light .eb1f-card{background:#fff;color:#0d1b2a}html.eb1f-light .eb1f-card h3{color:#7a3200}
+html.eb1f-light .eb1f-live a.btn,html.eb1f-light .eb1f-live button{background:#fff4e5;color:#0d1b2a}
+</style>
+<section class="eb1f-live" id="centro-vivo"><h2>🔴 CENTRO EN VIVO EB1F</h2><p class="sub2">DX, spots, greyline, calculadora, vídeos y alertas 6 m / 2 m en un solo panel interactivo.</p>
+<div class="eb1f-live-grid">
+<div class="eb1f-card"><h3>📡 DX Cluster en vivo</h3><p>Spots DX en tiempo real. Pulsa una banda para abrir el cluster filtrado en ventana nueva.</p><a class="btn" target="_blank" rel="noopener" href="https://www.dxsummit.fi/#/?include=160m">160m</a><a class="btn" target="_blank" rel="noopener" href="https://www.dxsummit.fi/#/?include=80m">80m</a><a class="btn" target="_blank" rel="noopener" href="https://www.dxsummit.fi/#/?include=40m">40m</a><a class="btn" target="_blank" rel="noopener" href="https://www.dxsummit.fi/#/?include=20m">20m</a><a class="btn" target="_blank" rel="noopener" href="https://www.dxsummit.fi/#/?include=15m">15m</a><a class="btn" target="_blank" rel="noopener" href="https://www.dxsummit.fi/#/?include=10m">10m</a><a class="btn" target="_blank" rel="noopener" href="https://www.dxsummit.fi/#/?include=6m">6m</a><a class="btn" target="_blank" rel="noopener" href="https://www.dxsummit.fi/#/?include=2m">2m</a><iframe loading="lazy" title="DX Cluster" src="https://www.dxsummit.fi/#/"></iframe></div>
+<div class="eb1f-card"><h3>🎯 Spots de EB1F</h3><p>Quién escucha a EB1F y dónde: PSK Reporter, Reverse Beacon Network y DXMaps.</p>
+<a class="btn" target="_blank" rel="noopener" href="https://pskreporter.info/pskmap.html?preset&amp;callsign=EB1F&amp;txrx=tx&amp;timerange=86400">PSK Reporter EB1F ↗</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.reversebeacon.net/dxsd1/dxsd1.php?f=0&amp;c=eb1f&amp;t=dx">RBN EB1F ↗</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.dxmaps.com/spots/map.php?Lan=E&amp;Frec=144&amp;ML=M&amp;Map=EU&amp;HF=S&amp;DXC=N&amp;GL=N">DXMaps 144 ↗</a>
+<iframe loading="lazy" title="PSK Reporter EB1F" src="https://pskreporter.info/pskmap.html?preset&amp;callsign=EB1F&amp;txrx=tx&amp;timerange=86400"></iframe></div>
+<div class="eb1f-card"><h3>🌍 Reloj UTC y greyline</h3><div class="eb1f-clock" id="eb1fLiveClock">--:--:-- UTC</div><canvas id="eb1fGrey" width="720" height="360"></canvas><p>Terminador día/noche en tiempo real. Mueve el deslizador para ver la greyline a otra hora UTC.</p><label>+/- h <input id="eb1fGreyH" type="range" min="-12" max="12" step="0.25" value="0"></label><button id="eb1fGreyNow" type="button">Ahora</button></div>
+<div class="eb1f-card"><h3>📐 Calculadora de antenas</h3><p>Longitudes de partida para dipolo, vertical λ/4, vertical 5/8λ, loop delta y elemento Yagi. Ajusta siempre con analizador.</p><label>Frecuencia (MHz)<input id="eb1fCalcF" type="number" step="0.001" value="144.300"></label><label>Antena<select id="eb1fCalcT"><option value="dipole">Dipole λ/2</option><option value="qwave">Vertical λ/4</option><option value="five8">Vertical 5/8λ</option><option value="delta">Delta loop λ</option><option value="yagi">Yagi driven λ/2</option></select></label><label>Factor de velocidad<input id="eb1fCalcVf" type="number" step="0.01" min="0.5" max="1" value="0.95"></label><div class="eb1f-out" id="eb1fCalcOut"></div></div>
+<div class="eb1f-card"><h3>✍️ Libro de visitas</h3><p>Deja tu indicativo y un saludo. Sin registro; se comparte en vivo y queda en este navegador como respaldo.</p><form id="eb1fGuestForm"><input id="eb1fGuestCall" maxlength="30" placeholder="Indicativo / nombre" required><textarea id="eb1fGuestMsg" maxlength="240" placeholder="Mensaje" required></textarea><button type="submit">Firmar</button></form><div id="eb1fGuestList"></div></div>
+<div class="eb1f-card"><h3>🎬 Vídeos EB1F</h3><p>Presentación de la estación, sin salir de la web.</p><iframe class="vid" loading="lazy" title="EB1F video" src="https://www.youtube-nocookie.com/embed/qusBRsvQ_Ow" allowfullscreen></iframe><iframe class="vid" loading="lazy" title="EB1F short" src="https://www.youtube-nocookie.com/embed/Y2_dN-qF5xg" allowfullscreen></iframe><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/@EB1Fox">YouTube @EB1Fox ↗</a></div>
+<div class="eb1f-card"><h3>🚨 Alertas aperturas 6 m / 2 m</h3><p>Activa avisos del navegador y sonido. Se vigila el índice Kp de NOAA y se enlazan los mapas VHF en vivo.</p><div class="eb1f-out" id="eb1fKp">Kp: …</div><label><input id="eb1fAlertSound" type="checkbox" checked style="width:auto"> Sonido</label><br><button id="eb1fAlertOn" type="button">Activar alertas</button><button id="eb1fAlertTest" type="button">Probar aviso</button><br>
+<a class="btn" target="_blank" rel="noopener" href="https://www.dxmaps.com/spots/map.php?Lan=E&amp;Frec=50&amp;ML=M&amp;Map=EU&amp;HF=S&amp;DXC=N&amp;GL=N">DXMaps 50 MHz ↗</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.dxmaps.com/spots/map.php?Lan=E&amp;Frec=144&amp;ML=M&amp;Map=EU&amp;HF=S&amp;DXC=N&amp;GL=N">DXMaps 144 MHz ↗</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.g7rau.co.uk/">LiveMUF G7RAU ↗</a></div>
+</div><p class="sub2">Panel público sin registro. No compartas datos privados.</p></section>
+<script id="eb1f-live-js">(function(){
+var L="es";
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function drawGrey(){var c=$('eb1fGrey');if(!c)return;var x=c.getContext('2d'),off=parseFloat($('eb1fGreyH').value||0),d=new Date(Date.now()+off*3600000);
+$('eb1fLiveClock').textContent=new Date().toISOString().slice(11,19)+' UTC';
+var start=Date.UTC(d.getUTCFullYear(),0,0),day=(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-start)/86400000;
+var decl=-23.44*Math.cos((360/365*(day+10))*Math.PI/180),sunLon=(12-(d.getUTCHours()+d.getUTCMinutes()/60))*15;
+for(var px=0;px<720;px+=6)for(var py=0;py<360;py+=6){var lon=px/2-180,lat=90-py/2;
+var cz=Math.sin(lat*Math.PI/180)*Math.sin(decl*Math.PI/180)+Math.cos(lat*Math.PI/180)*Math.cos(decl*Math.PI/180)*Math.cos((lon-sunLon)*Math.PI/180);
+x.fillStyle=cz>0.08?'#1d6fa5':(cz>-0.08?'#ff8c1a':'#07192b');x.fillRect(px,py,6,6)}
+x.strokeStyle='rgba(255,255,255,.35)';for(var i=0;i<=12;i++){x.beginPath();x.moveTo(i*60,0);x.lineTo(i*60,360);x.stroke();x.beginPath();x.moveTo(0,i*30);x.lineTo(720,i*30);x.stroke()}
+var mx=(-8.9+180)*2,my=(90-42.6)*2;x.fillStyle='#ff8c1a';x.beginPath();x.arc(mx,my,7,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();
+x.fillStyle='#fff';x.font='bold 17px sans-serif';x.fillText('EB1F · IN52MO',mx+10,my-8);}
+setInterval(drawGrey,1000);drawGrey();$('eb1fGreyH').addEventListener('input',drawGrey);
+$('eb1fGreyNow').onclick=function(){$('eb1fGreyH').value=0;drawGrey()};
+function calc(){var f=parseFloat($('eb1fCalcF').value),vf=parseFloat($('eb1fCalcVf').value),t=$('eb1fCalcT').value;if(!f||f<=0)return;
+var lam=299.792458/f,k={dipole:.5,qwave:.25,five8:.625,delta:1,yagi:.5}[t],len=lam*k*vf;
+var extra=(t==='dipole'||t==='yagi')?'\n2 × '+(len/2).toFixed(3)+' m':(t==='delta'?'\n3 × '+(len/3).toFixed(3)+' m':'');
+$('eb1fCalcOut').textContent='λ = '+lam.toFixed(3)+' m\n'+len.toFixed(3)+' m = '+(len*100).toFixed(1)+' cm = '+(len*3.28084).toFixed(2)+' ft'+extra;}
+['eb1fCalcF','eb1fCalcT','eb1fCalcVf'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+var seen={},guest=[];try{guest=JSON.parse(localStorage.getItem('eb1fGuest')||'[]')}catch(e){}
+function renderGuest(){$('eb1fGuestList').innerHTML=guest.slice(-30).reverse().map(function(m){return '<div><strong>'+esc(m.call)+'</strong> · '+esc(m.msg)+'</div>'}).join('')}
+function addGuest(m){if(!m||!m.uid||seen[m.uid])return;seen[m.uid]=1;guest.push(m);guest=guest.slice(-60);
+try{localStorage.setItem('eb1fGuest',JSON.stringify(guest))}catch(e){}renderGuest();}
+guest.forEach(function(m){seen[m.uid]=1});renderGuest();
+function pollGuest(){fetch('https://ps.pndsn.com/v3/history-with-actions/sub-key/demo/channel/eb1f-guestbook-v1?count=30').then(function(r){return r.json()}).then(function(j){
+var a=(j.channels&&j.channels['eb1f-guestbook-v1'])||[];a.forEach(function(e){addGuest(e.message)})}).catch(function(){})}
+pollGuest();setInterval(pollGuest,8000);
+$('eb1fGuestForm').addEventListener('submit',function(e){e.preventDefault();var m={uid:Date.now()+'-'+Math.random().toString(16).slice(2),call:$('eb1fGuestCall').value.trim(),msg:$('eb1fGuestMsg').value.trim(),t:Date.now()};
+if(!m.call||!m.msg)return;addGuest(m);$('eb1fGuestMsg').value='';
+fetch('https://ps.pndsn.com/publish/demo/demo/0/eb1f-guestbook-v1/0/'+encodeURIComponent(JSON.stringify(m))).catch(function(){});});
+function beep(){if(!$('eb1fAlertSound').checked)return;try{var a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.12;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.35)}catch(e){}}
+function notify(txt){beep();if('Notification' in window&&Notification.permission==='granted')new Notification('EB1F 6m/2m',{body:txt});else alert(txt)}
+$('eb1fAlertOn').onclick=function(){if('Notification' in window)Notification.requestPermission();localStorage.setItem('eb1fAlerts','1');notify(L==='es'?'Alertas 6 m / 2 m activadas':'6 m / 2 m alerts enabled')};
+$('eb1fAlertTest').onclick=function(){notify(L==='es'?'Prueba de alerta EB1F':'EB1F alert test')};
+function kp(){fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json').then(function(r){return r.json()}).then(function(j){
+var row=j[j.length-1],v=parseFloat(row[1]);$('eb1fKp').textContent='Kp: '+v+' · '+row[0]+' UTC'+(v>=5?' · ⚠️ '+(L==='es'?'actividad geomagnética alta: vigila aurora/Es':'high geomagnetic activity: watch aurora/Es'):'');
+if(v>=5&&localStorage.getItem('eb1fAlerts')==='1'&&localStorage.getItem('eb1fKpAlert')!==row[0]){localStorage.setItem('eb1fKpAlert',row[0]);notify('Kp '+v)}}).catch(function(){$('eb1fKp').textContent='Kp: NOAA ↗'})}
+kp();setInterval(kp,900000);
+})();</script><section id="sobre-mi"><h2>SOBRE MÍ</h2>
 <p>Hola a todos, bienvenidos. Soy Alex, radioaficionado desde 1992, con licencia avanzada. Me interesan el DX, los concursos, los QSO conversacionales, la propagación en bandas altas —especialmente 144 MHz—, la electrónica y las telecomunicaciones, y diseñar y construir antenas.</p>
 <p>Mi estación está en remodelación: arquitectura de antenas sobre dos torres y un mástil telescópico, y renovación completa de las líneas coaxiales. El indicativo EB-1-F aún está sin estrenar en el aire.</p>
 <img class="photo" src="../assets/eb1f-alex-estacion.jpg" alt="Fotografía principal de EB1F – Alex: el cuarto de radio y la estación">
@@ -3825,7 +3900,7 @@ html.eb1f-light section p,html.eb1f-light section li,html.eb1f-light section td,
 #eb1fLiveProp img{max-width:100%;height:auto}
 @media print{#eb1fTools,#eb1fSearchResults,.eb1fPanel,#eb1fChatToggle,#eb1fChatPanel,nav,.sidebar,#indice{display:none!important}body{background:#fff!important;color:#000!important}section{break-inside:avoid;background:#fff!important;color:#000!important}}
 </style>
-<div id="eb1fTools"><input id="eb1fSearch" type="search" placeholder="Buscar en la web…" aria-label="Buscar en la web…"><button id="eb1fTheme" type="button">☀️ Claro</button><button id="eb1fMapBtn" type="button">🗺️ Mapa SKED</button><button id="eb1fCalBtn" type="button">🏆 Concursos</button><button id="eb1fQslBtn" type="button">⬇️ QSL digital</button><button onclick="window.print()" type="button">🖨️ Imprimir estación</button></div>
+<div id="eb1fTools"><input id="eb1fSearch" type="search" placeholder="Buscar en la web…" aria-label="Buscar en la web…"><a href="#centro-vivo" style="display:inline-block;margin:4px;padding:9px 13px;border:2px solid #ff8c1a;border-radius:999px;background:#102a44;color:#fff;font-weight:700;text-decoration:none">🔴 Centro en vivo</a><button id="eb1fTheme" type="button">☀️ Claro</button><button id="eb1fMapBtn" type="button">🗺️ Mapa SKED</button><button id="eb1fCalBtn" type="button">🏆 Concursos</button><button id="eb1fQslBtn" type="button">⬇️ QSL digital</button><button onclick="window.print()" type="button">🖨️ Imprimir estación</button></div>
 <div id="eb1fSearchResults"></div>
 <div class="eb1fPanel" id="eb1fMapPanel" style="width:min(97vw,1020px);max-height:90vh"><h3>🗺️ Mapa SKED</h3><p>Mapa mundial real estilo PSK Reporter: continentes, océanos y países nombrados, con zoom y desplazamiento. Añade una cita por su locator Maidenhead y se dibujará el arco desde EB1F · IN52MO.</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"><input id="eb1fSkedText" type="text" placeholder="Indicativo / frecuencia / hora UTC" style="flex:2 1 220px;min-width:0;padding:10px;border-radius:10px;border:2px solid #ff8c1a;box-sizing:border-box"><input id="eb1fSkedLoc" type="text" maxlength="6" placeholder="Locator (ej. JO62)" style="flex:1 1 130px;min-width:0;padding:10px;border-radius:10px;border:2px solid #ff8c1a;box-sizing:border-box;text-transform:uppercase"><button id="eb1fSkedAdd" type="button" style="padding:10px 14px;border-radius:10px;border:2px solid #ff8c1a;background:#ff8c1a;color:#111;font-weight:bold;cursor:pointer">➕ Añadir cita</button><button id="eb1fSkedClear" type="button" style="padding:10px 14px;border-radius:10px;border:2px solid #4da3ff;background:transparent;color:inherit;font-weight:bold;cursor:pointer">🗑️ Borrar citas</button></div><div id="eb1fSkedMap" role="img" aria-label="SKED" style="width:100%;height:min(62vh,560px);min-height:380px;border:2px solid #4da3ff;border-radius:12px;overflow:hidden;box-sizing:border-box;background:#dcebf7"></div><div id="eb1fSkedFallback" hidden style="border:2px solid #ff8c1a;border-radius:12px;padding:12px;margin-top:10px">Mapa no disponible en este navegador; las citas quedan en la lista inferior.</div><p style="border:2px solid #4da3ff;border-radius:10px;padding:8px 12px;margin:10px 0;box-sizing:border-box;overflow-wrap:anywhere">● EB1F · IN52MO &nbsp; ● Cita SKED &nbsp; — arco de propagación (círculo máximo)</p><ul id="eb1fSkedList"></ul></div>
 <div class="eb1fPanel" id="eb1fCalPanel"><h3>Próximos concursos</h3><div id="eb1fContests"></div></div>
