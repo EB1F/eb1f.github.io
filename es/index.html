@@ -62,7 +62,7 @@ section[id]{scroll-margin-top:120px}
 #eb1fSidebar>a.active{background:linear-gradient(90deg,#ff8c1a,#ffb347);color:#14100a!important;border-color:#fff0d6;border-left-color:#fff;box-shadow:0 0 16px rgba(255,140,26,.75)}
 #eb1fSidebar>a.active::before{background:#0a2650;color:#ffb347}
 section[id]{scroll-margin-top:24px}
-</style>
+@media (max-width:900px){#eb1fIndexBar{display:block!important}#eb1fSoundPanel{display:flex!important;flex-wrap:wrap!important;justify-content:flex-end!important}}@media (min-width:901px){#eb1fIndexBar{display:none!important}}</style>
 <!-- EB1F SEO -->
 <meta name="keywords" content="EB1F, EB-1-F, EB1DJ, Alex, radioafición, amateur radio, indicativo, callsign, DX, Meteor Scatter, concursos, contests, IN52MO, QRZ">
 <meta name="author" content="EB1F – Alex">
@@ -2774,8 +2774,9 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
 })();
 </script>
 <!-- Sonidos de fondo generados con WebAudio, sin archivos externos -->
+<div id="eb1fIndexBar" style="position:fixed;left:14px;right:14px;bottom:calc(120px + env(safe-area-inset-bottom,0px));z-index:2147483647;display:none"><button id="eb1fSideToggle" type="button" aria-controls="eb1fSidebar" aria-expanded="false" style="width:100%;min-height:48px;background:linear-gradient(180deg,#ffb347,#ff8c1a);color:#14100a;border:2px solid #fff0d6;border-radius:999px;font:700 1rem Verdana,Geneva,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.55);cursor:pointer">☰ Índice</button></div>
 <div id="eb1fSoundPanel" role="group" aria-label="Sonidos de fondo" style="position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));box-sizing:border-box;z-index:2147483000;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100vw - 28px)">
-  <button id="eb1fSideToggle" type="button" aria-controls="eb1fSidebar" aria-expanded="false">☰ Índice</button>
+  
   <button id="musicBtn" type="button" aria-pressed="false" title="EB1F 90's Synth" style="background:rgba(6,24,54,.92);color:#ffb347;border:1px solid #ff8c1a;border-radius:999px;padding:7px 11px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)">▶ EB1F 90's Synth</button>
   <button id="dugaBtn" type="button" aria-pressed="false" title="Sonido de fondo tipo radar Duga-3 (pájaro carpintero)" style="background:rgba(6,24,54,.92);color:#ffb347;border:1px solid #ff8c1a;border-radius:999px;padding:7px 11px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)">▶ Duga-3</button>
   <button id="sputnikBtn" type="button" aria-pressed="false" title="Pitidos periódicos tipo baliza Sputnik" style="background:rgba(6,24,54,.92);color:#ffb347;border:1px solid #ff8c1a;border-radius:999px;padding:7px 11px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)">▶ Sputnik</button>
