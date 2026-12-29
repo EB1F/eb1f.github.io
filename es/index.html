@@ -3119,4 +3119,20 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
  sync();
 })();
 </script>
-<style>@media (max-width:900px){#eb1fSidebar{display:none!important}#eb1fIndexBar{display:block!important}}@media (min-width:901px){#eb1fIndexBar{display:none!important}}</style></body></html>
+<style>@media (max-width:900px){#eb1fSidebar{display:none!important}#eb1fIndexBar{display:block!important}}@media (min-width:901px){#eb1fIndexBar{display:none!important}}</style><style id="eb1f-mobile-overflow-fix">
+@media (max-width:900px){
+ html,body{overflow-x:hidden!important;max-width:100%!important}
+ body{width:100%!important;box-sizing:border-box!important}
+ #eb1fIndexBar{left:14px!important;right:14px!important;width:auto!important;max-width:calc(100vw - 28px)!important;box-sizing:border-box!important}
+ #eb1fIndexSelect{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+ .langsel{max-width:100%!important;box-sizing:border-box!important}
+ #langSelect{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+ img,table,video,iframe,svg{max-width:100%!important}
+ img,video{height:auto!important}
+ table{width:100%!important;box-sizing:border-box!important}
+ th,td{overflow-wrap:anywhere!important;word-break:break-word!important}
+ .scroll{max-width:100%!important;overflow-x:auto!important;box-sizing:border-box!important}
+ main,section,article{max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+ #software,#software *{max-width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow-wrap:anywhere!important}
+}
+</style></body></html>
