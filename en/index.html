@@ -484,9 +484,104 @@ main figcaption,section figcaption{text-align:center!important;margin-left:auto!
 <tr><td>SSB / CW</td><td>—</td><td>Only on overdense bursts in major showers; the top prize.</td></tr>
 </tbody></table>
 <h3>Complete QSO procedure and reports</h3>
-<p>Standard sequence: 1) call with callsigns and locator (CQ EB1F IN52, or EB1F and the other station); 2) reply with report; 3) confirmation with R and report; 4) RR73; 5) 73. Never advance a step until the previous message has been copied over the air: each step may take several periods and several pings, and a complete QSO can take 2 to 30 minutes, sometimes more. Classic meteor-scatter reports: two figures, burst duration (2 = up to 0.5 s; 3 = 0.5–1 s; 4 = 1–2 s; 5 = over 2 s) and signal strength (6 = weak; 7 = medium; 8 = strong; 9 = very strong); so a "26" is a short weak ping and a "59" a long, very strong burst. In MSK144 the software also gives signal-to-noise ratio in dB. Non-negotiable ethics: chat is for arranging frequency, period and time, never for completing over the internet what radio has not brought.</p>
+<p>A meteor-scatter QSO is nothing like an HF QSO: there is no continuous conversation, only alternating transmit and receive periods, and the information travels in pings lasting tenths of a second or bursts of a few seconds. The golden, non-negotiable rule: <strong>never advance a step until the previous message has been copied over the air</strong>. Each step may take several periods and several pings, and a complete QSO can take 2 to 30 minutes, sometimes more. Chat is for arranging frequency, period and time, never for completing over the internet what radio has not brought.</p>
+<h4>Before the QSO: skeds and chat</h4>
+<p>Most European meteor-scatter QSOs are arranged beforehand in the <a href="https://www.on4kst.com" target="_blank" rel="noopener">ON4KST</a> VHF/UHF chat or on Ping Jockey. A sked agrees, unambiguously:</p>
+<ul>
+<li><strong>Exact frequency</strong>: the calling frequency (50.280 MHz on 6 m, 144.360 MHz on 2 m, MSK144) or a working frequency clear of it; skeds usually move a few kHz away so as not to sit on general calling.</li>
+<li><strong>Mode</strong>: MSK144 today; FSK441 or JTMS if the other station is a veteran and proposes it.</li>
+<li><strong>Period</strong>: 15 s on 6 m, 30 s on 2 m, and who transmits in the first period (TX First) and who in the second (TX Second).</li>
+<li><strong>Start time and duration</strong> in UTC, and what to do if nothing is copied in 10–15 minutes: carry on, change heading, or end the sked.</li>
+<li><strong>Antenna heading</strong>: each station points at the path hot spot, not necessarily at each other.</li>
+</ul>
+<p>During the sked, chat is only for operational notes ("starting", "changing frequency", "finishing"); never for saying "I copied your report" and treating the step as done. If you copy it over the air, you advance; if not, you repeat. That discipline is what gives the QSO and the awards their value.</p>
+<h4>Periods and convention</h4>
+<p>Time is divided into UTC-synchronised periods: on 6 m, 15 s periods (00–15, 15–30, 30–45, 45–60); on 2 m, 30 s periods (00–30 and 30–60). One station transmits in the even periods and listens in the odd ones, the other the reverse; that is why the PC clock must be NTP-synchronised to a fraction of a second. The classic European convention on 144 MHz assigns the first period by geography (generally the more westerly/northerly station transmits first), but on a sked what was agreed in chat always rules: state it clearly, "me TX First" or "me TX Second", and check it in the first period before trusting the sked. Both stations transmitting at once is the error that ruins most skeds: if you hear nothing in your receive period and neither does the other station, suspect periods and clock first.</p>
+<h4>The complete sequence, step by step</h4>
+<table><thead><tr><th>Step</th><th>Message</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>1. Call</td><td>CQ EB1F IN52</td><td>General call with callsign and locator, or on a sked both callsigns directly: "DL1ABC EB1F IN52".</td></tr>
+<tr><td>2. Reply with report</td><td>EB1F DL1ABC 37</td><td>The other station replies with its callsign and the report of how it copied you.</td></tr>
+<tr><td>3. Confirmation with R and report</td><td>DL1ABC EB1F R37</td><td>You confirm you copied its report (the R) and give yours.</td></tr>
+<tr><td>4. RR73</td><td>EB1F DL1ABC RR73</td><td>The other station confirms it copied your R+report: the exchange is complete.</td></tr>
+<tr><td>5. Final 73</td><td>DL1ABC EB1F 73</td><td>Courteous close; if the other station repeats RR73, repeat your 73.</td></tr>
+</tbody></table>
+<p>On a general CQ without a sked, the answering station takes the opposite period to yours and the sequence is the same. On a sked, you start directly at step 1 with both callsigns. No step is skipped: without the R there is no confirmation, and without RR73 the QSO is not complete even if both stations have copied reports.</p>
+<h4>Classic two-figure reports</h4>
+<p>The classic meteor-scatter report is two figures: the first, burst duration; the second, signal strength.</p>
+<table><thead><tr><th>First figure: duration</th><th>Second figure: strength</th></tr></thead><tbody>
+<tr><td>2 = up to 0.5 s (short ping)</td><td>6 = weak</td></tr>
+<tr><td>3 = 0.5–1 s</td><td>7 = medium</td></tr>
+<tr><td>4 = 1–2 s</td><td>8 = strong</td></tr>
+<tr><td>5 = over 2 s (long burst)</td><td>9 = very strong</td></tr>
+</tbody></table>
+<p>So a "26" is a short, weak ping, the minimum copyable, and a "59" a long, very strong burst, typical of major showers. The report reflects the best copied so far and is never "improved" out of courtesy: an honest 27 is worth more than an invented 59. On SSB/CW the report remains the classic two figures, because there is no software measuring anything.</p>
+<h4>Digital report: SNR in dB</h4>
+<p>In MSK144, MSHV also shows the signal-to-noise ratio (SNR) of each decode, in dB referred to 2,500 Hz: typical weak-ping values between −5 and +5 dB, strong bursts above +10 dB. Many stations now exchange the dB report FT8-style, but in European meteor scatter the classic two-figure report still rules the sequence; log both if you like: the two figures are what was exchanged, the SNR is your local measurement. Do not confuse a high-SNR but very brief ping with a long burst: duration and strength say different things, which is why the classic report has two figures.</p>
+<h4>Partial pings: what to repeat and when to advance</h4>
+<ul>
+<li><strong>Ping with no decode</strong> (heard, or seen on the waterfall, but no text): zero information for sequence purposes; repeat your current step.</li>
+<li><strong>Partial decode</strong> (your callsign or part of the message, no report): you know the other station is there and which step it is on, but you do not advance until you copy its complete message for that step.</li>
+<li><strong>Complete message copied</strong>: advance to the next step in your next period.</li>
+<li><strong>The other station repeats its step</strong>: it has not copied yours; repeat yours too, without changing the report unless you copy something clearly better.</li>
+<li><strong>Repeated RR73</strong>: answer 73 every time; the QSO was already complete for you when you copied the first RR73.</li>
+</ul>
+<p>Keep doubtful decodes and check your partner's column in MSHV before deciding: a good ping can be buried among decodes of other stations on the calling frequency.</p>
+<h4>Differences between 6 m and 2 m</h4>
+<ul>
+<li><strong>6 m (50 MHz)</strong>: 15 s periods, calling on 50.280 MHz MSK144. Longer, more frequent pings, typical distances of 800 to 2,300 km and faster QSOs; in a strong shower, even SSB/CW. Beware sporadic E: if Es opens, the band fills up and MS is masked; on a sked, move away from the calling frequency.</li>
+<li><strong>2 m (144 MHz)</strong>: 30 s periods, calling on 144.360 MHz MSK144. Shorter, scarcer pings: QRO, a serious Yagi, masthead preamplifier, low-loss feeder and patience are required. It is the classic European meteor-scatter band, where procedure and period convention are applied most rigorously.</li>
+<li>On both: heading on the hot spot, the good radiant hours (early morning), and an exact NTP clock.</li>
+</ul>
+<h4>SSB and CW: the top prize</h4>
+<p>In the major showers (Perseids, Geminids, Quadrantids), overdense bursts can last seconds and sustain voice: call on SSB with callsign and locator repeated slowly, exchange the two-figure report and confirm with R and 73, all inside one burst or spread over several. On CW, the same at moderate speed, with repeated callsigns. The sequence is identical to digital; what changes is that you copy by ear, and that an SSB meteor-scatter QSO is one you remember for years.</p>
+<h4>Complete example with times (2 m, 30 s periods)</h4>
+<table><thead><tr><th>UTC time</th><th>Who</th><th>Message</th><th>What happens</th></tr></thead><tbody>
+<tr><td>05:00:00</td><td>EB1F TX</td><td>DL1ABC EB1F IN52</td><td>Start of sked agreed on ON4KST; EB1F TX First.</td></tr>
+<tr><td>05:00:30</td><td>DL1ABC TX</td><td>—</td><td>No ping: EB1F copies nothing and repeats its step.</td></tr>
+<tr><td>05:01:00</td><td>EB1F TX</td><td>DL1ABC EB1F IN52</td><td>Repeat of step 1.</td></tr>
+<tr><td>05:01:30</td><td>DL1ABC TX</td><td>EB1F DL1ABC 26</td><td>Short weak ping decoded: report 26. EB1F advances.</td></tr>
+<tr><td>05:02:00</td><td>EB1F TX</td><td>DL1ABC EB1F R37</td><td>R + own report.</td></tr>
+<tr><td>05:02:30</td><td>DL1ABC TX</td><td>EB1F DL1ABC 26</td><td>Repeats: it has not copied the R37. EB1F repeats too.</td></tr>
+<tr><td>05:03:00</td><td>EB1F TX</td><td>DL1ABC EB1F R37</td><td>A 1.5 s burst at the far end.</td></tr>
+<tr><td>05:03:30</td><td>DL1ABC TX</td><td>EB1F DL1ABC RR73</td><td>Complete confirmation copied: valid QSO.</td></tr>
+<tr><td>05:04:00</td><td>EB1F TX</td><td>DL1ABC EB1F 73</td><td>Close and log entry.</td></tr>
+</tbody></table>
+<p>On 6 m the same example would run in 15 s periods and, in a good shower, could close in two or three minutes. Log the QSO only when the sequence has completed over the air, with the UTC time of the RR73, band, mode and report exchanged.</p>
 <h3>MSHV in depth</h3>
 <p>EB1F works with <a href="http://lz2hv.org/mshv" target="_blank" rel="noopener">MSHV</a> by Christo, LZ2HV, not WSJT-X for this mode. MSHV supports MSK144, FSK441, JTMS, ISCAT, JT6M, FT8/FT4, JT65, Q65 and PI4; every setting — audio, CAT, mode — applies instantly without restarting, very practical mid-session. Recommended setup: PC clock NTP-synchronised to a fraction of a second; USB with wide filters; no speech processor or compressor; audio levels with no saturation on TX or RX; Deep decode level in MSK144 if the PC allows; correct period for band and agreement; TX First/Second per convention and sked; log the QSO only when the sequence has completed over the air. The user group is at <a href="https://groups.io/g/mshv" target="_blank" rel="noopener">groups.io/g/mshv</a>.</p>
+<h4>Installing and first setup of MSHV</h4>
+<p>Always download the latest version from <a href="http://lz2hv.org/mshv" target="_blank" rel="noopener">lz2hv.org/mshv</a> (Windows and Linux). Install it in a writable folder so it can save settings, logs and decodes. On first start: Options → General: your callsign EB1F, locator IN52MO. Options → Sound: pick the interface sound card and keep Windows volume fixed, with no enhancements or echo cancellation. Options → Rig Control: rig, COM port, speed and PTT via CAT or RTS/DTR; test frequency change and clean PTT before your first sked. Every change applies instantly, without restarting: a real advantage mid-session.</p>
+<h4>The interface, window by window</h4>
+<p>Main window: frequency, mode and period at the top; two decode columns in the middle (left: everything decoded; right: only your correspondent); TX1–TX6 sequence messages and call/reply/73 buttons below. The waterfall shows the audio spectrum: in Meteor Scatter you are not looking for a steady signal, but for the brief flash of a ping inside the period. Keep audio levels out of the red: comfortable noise on RX, ALC barely moving on TX, no speech processor or compressor, because MSK144 is already a constant-envelope signal and any clipping destroys decoding at the far end.</p>
+<svg viewBox="0 0 640 170" role="img" aria-label="MSK144 sequence" style="max-width:100%;height:auto;background:#0b1226;border:2px solid #f97316;border-radius:10px"><text x="320" y="26" fill="#fff" font-size="16" text-anchor="middle" font-weight="bold">MSK144: periods and QSO sequence</text><rect x="30" y="50" width="130" height="44" fill="#f97316"/><rect x="180" y="50" width="130" height="44" fill="#1e3a5f" stroke="#7dd3fc"/><rect x="330" y="50" width="130" height="44" fill="#f97316"/><rect x="480" y="50" width="130" height="44" fill="#1e3a5f" stroke="#7dd3fc"/><text x="95" y="77" fill="#fff" font-size="13" text-anchor="middle">TX 15/30 s</text><text x="245" y="77" fill="#fff" font-size="13" text-anchor="middle">RX</text><text x="395" y="77" fill="#fff" font-size="13" text-anchor="middle">TX</text><text x="545" y="77" fill="#fff" font-size="13" text-anchor="middle">RX</text><text x="320" y="125" fill="#cbd5e1" font-size="13" text-anchor="middle">CQ → report → R+report → RR73 → 73 · never advance without copying by radio</text><text x="320" y="148" fill="#94a3b8" font-size="12" text-anchor="middle">6 m: 15 s · 2 m: 30 s · exact NTP clock</text></svg>
+<h4>Modes inside MSHV</h4>
+<ul>
+<li><strong>MSK144</strong>: today's standard on 6 and 2 m. A 72 ms frame repeated about 200 times per 15 s period; decodes tenth-of-a-second pings with error correction. Decode level: Normal to start, Deep if your PC can handle it.</li>
+<li><strong>FSK441</strong>: the previous classic, 147 characters/s, still alive in 144 MHz skeds. Typical 30 s periods on 2 m.</li>
+<li><strong>JTMS</strong>: 197 characters/s, sensitive on weak pings, now a minority mode.</li>
+<li><strong>ISCAT and JT6M</strong>: designed for 6 m, now almost historical.</li>
+<li>MSHV also includes FT8/FT4, JT65, Q65 and PI4, but at EB1F its job is Meteor Scatter.</li>
+</ul>
+<h4>Settings by band: 6 m and 2 m</h4>
+<table><thead><tr><th>Band</th><th>Calling frequency</th><th>Period</th><th>Practical notes</th></tr></thead><tbody>
+<tr><td>6 m (50 MHz)</td><td>50.280 MHz MSK144</td><td>15 s</td><td>Longer, more frequent pings; 800–2,300 km paths. In major showers, also try SSB/CW on bursts. Watch sporadic E mixing with MS.</td></tr>
+<tr><td>2 m (144 MHz)</td><td>144.360 MHz MSK144</td><td>30 s</td><td>The European classic. Period convention by locator, agreed on chat. Shorter pings: QRO, a good antenna and patience are required.</td></tr>
+<tr><td>4 m / 70 cm</td><td>By sked</td><td>30 s</td><td>Possible but demanding; 70 cm only in major showers with very well equipped stations.</td></tr>
+</tbody></table>
+<h4>Macros, messages and step-by-step QSO</h4>
+<p>Set the standard messages: TX1 CQ EB1F IN52, TX2 correspondent callsign and your locator, TX3 report, TX4 R+report, TX5 RR73, TX6 73. For a sked, agree beforehand on ON4KST or Ping Jockey: exact frequency, mode, period, who transmits first and UTC start time. Listen for one full period first, then enter on your period. Never advance a step until you have copied the previous message by radio. When you copy RR73, reply 73 and log the QSO; if RR73 repeats, send 73 again. A QSO can take 2 to 30 minutes: patience is part of the mode.</p>
+<h4>Reports and decoding</h4>
+<p>MSK144 reports SNR in dB for each decode, but the classic Meteor Scatter report is still two digits: burst duration (2 = up to 0.5 s; 3 = 0.5–1 s; 4 = 1–2 s; 5 = over 2 s) and strength (6 = weak; 7 = medium; 8 = strong; 9 = very strong). A “26” is a short weak ping; a “59” a long, very strong burst. Watch the right-hand column so you do not miss your correspondent's decode, and never complete by chat what radio did not bring.</p>
+<h4>Filters, CAT, PTT and audio</h4>
+<ul>
+<li>USB, widest filter available (2.7–3 kHz or more), no notch, no aggressive NB, slow AGC or AGC off depending on the rig: the ping must get through whole.</li>
+<li>No speech processor or compressor; constant power through the whole period.</li>
+<li>Test CAT before the sked: frequency, mode and PTT.</li>
+<li>TX audio: raise level until ALC barely moves; more level means distortion, not more signal. RX audio: no saturation on strong bursts.</li>
+<li>PC clock synchronised by NTP to a fraction of a second; check before every session.</li>
+</ul>
+<h4>ADIF logging and common mistakes</h4>
+<p>MSHV saves the log as ADIF, ready to import and upload to LoTW/eQSL/HRDLog/ClubLog. Log only QSOs completed by radio, with UTC time, band, MSK144/FSK441 mode and exchanged report. Typical mistakes: clock offset; wrong period; narrow filter or notch eating the ping; compressor on; saturated audio; advancing without copying; completing by chat; giving up after five minutes before the radiant has risen. EB1F QRO advice: power helps, but antenna, height, heading to the hot spot and operating at the radiant's good hours matter more; on 2 m a masthead preamplifier and low-loss feeder are worth as much as watts.</p>
 <h3>Other software and tools</h3>
 <ul>
 <li><a href="http://lz2hv.org/mshv" target="_blank" rel="noopener">MSHV</a> — EB1F's program for MSK144/FSK441/JTMS.</li>
