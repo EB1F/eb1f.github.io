@@ -418,7 +418,7 @@ main figcaption,section figcaption{text-align:center!important;margin-left:auto!
 <p style="border:2px solid #ff8c1a;border-radius:12px;padding:12px 16px;background:rgba(255,140,26,.08)">💾 <strong>Descargas:</strong> el software de Meteor Scatter (MSHV, WSJT-X, Stellarium, ON4KST y seguimiento en tiempo real) se puede descargar desde el apartado <a href="#software">Software</a> y también desde <a href="#digitales">Modos digitales</a>, subapartado Meteor Scatter.</p>
 <img src="../assets/eb1f-ilustracion-meteor-scatter.jpg" alt="Ilustración de Meteor Scatter de EB1F" style="display:block;margin-left:auto;margin-right:auto;max-width:100%;height:auto;object-position:center;">
 <p>El Meteor Scatter es el modo de propagación favorito de EB1F. Tiene algo que ningún otro modo ofrece igual: el contacto no depende de una ionosfera estable ni de una apertura que dure horas, sino de destellos brevísimos creados por meteoros que se desintegran a unos 80-120 km de altura. Durante una fracción de segundo, y a veces durante varios segundos, la estela ionizada que deja el meteoro actúa como un espejo para las ondas de radio en VHF. En ese instante una señal que normalmente se perdería en el espacio se refleja hacia una estación situada a cientos o miles de kilómetros, muy por debajo del horizonte radioeléctrico habitual.</p>
-<p style="text-align:center"><button type="button" class="btn" data-ms-sound="ping-example">▶ Escuchar un ping (ejemplo)</button> <button type="button" class="btn" data-ms-sound="burst-example">▶ Escuchar un burst (ejemplo)</button> <button type="button" class="btn" data-ms-sound="ping-real">▶ Escuchar un ping real</button> <button type="button" class="btn" data-ms-sound="burst-real">▶ Escuchar un burst real</button></p><p style="text-align:center"><em>Ejemplos simples con WebAudio sobre ruido de banda suave y versiones reales como en recepción: el ping es un tono breve que se desvanece; el burst dura varios segundos con desvanecimiento irregular, flutter y deriva Doppler.</em></p>
+<p style="text-align:center"><button type="button" class="btn" data-ms-sound="ping-example">▶ Escuchar un ping (ejemplo)</button> <button type="button" class="btn" data-ms-sound="burst-example">▶ Escuchar un burst (ejemplo)</button> <button type="button" class="btn" data-ms-sound="ping-real">▶ Escuchar un ping real</button> <button type="button" class="btn" data-ms-sound="burst-real">▶ Escuchar un burst real</button></p><p style="text-align:center"><em>Ejemplos simples con WebAudio sobre ruido de banda suave y versiones reales como en recepción MSK144/FSK441 sobre ruido de banda: el ping es un fragmento FSK441 de 0,34 s que emerge y se desvanece; el burst es MSK144 de casi 4 s con fading irregular, flutter, ecos y deriva Doppler.</em></p>
 <svg viewBox="0 0 640 260" role="img" aria-label="Geometría especular del Meteor Scatter" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="260" fill="#0b1d33"/><path d="M40 220 Q320 150 600 220" fill="none" stroke="#4da3ff" stroke-width="3"/><text x="320" y="245" fill="#fff" text-anchor="middle">Superficie terrestre</text><circle cx="90" cy="205" r="6" fill="#ffd166"/><text x="90" y="190" fill="#fff" text-anchor="middle">EB1F IN52MO</text><circle cx="550" cy="205" r="6" fill="#ffd166"/><text x="550" y="190" fill="#fff" text-anchor="middle">Corresponsal</text><line x1="90" y1="205" x2="320" y2="70" stroke="#ff9f43" stroke-width="3"/><line x1="320" y1="70" x2="550" y2="205" stroke="#ff9f43" stroke-width="3"/><ellipse cx="320" cy="70" rx="70" ry="12" fill="#c084fc" opacity="0.8" transform="rotate(-18 320 70)"/><text x="320" y="45" fill="#fff" text-anchor="middle">Estela ionizada 80-120 km</text><text x="185" y="120" fill="#ffd166">Trayecto de ida</text><text x="400" y="120" fill="#ffd166">Reflexión especular</text><text x="320" y="150" fill="#a5d8ff" text-anchor="middle">500-2300 km · óptimo 800-2000 km</text></svg>
 <img src="../assets/eb1f-foto-meteor-scatter.jpg" alt="Fotografía de trabajo en Meteor Scatter">
 <h3>La física: pings y bursts</h3>
@@ -2866,54 +2866,8 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
   src.connect(hp);hp.connect(lp);lp.connect(g);g.connect(master);src.start(t0);src.stop(t0+dur+0.05);
   return g;
  }
- function ping(){
-  var t=ctx.currentTime+0.35; // ruido previo, como escucha real
-  bandNoise(ctx.currentTime,1.7,0.055);
-  var dur=0.55,osc=ctx.createOscillator(),g=ctx.createGain();
-  osc.type='sine';
-  // leve Doppler: entra alto y cae unos Hz al expandirse la estela
-  osc.frequency.setValueAtTime(1520,t);
-  osc.frequency.exponentialRampToValueAtTime(1445,t+dur);
-  // ataque casi instantaneo y caida exponencial de estela underdense
-  g.gain.setValueAtTime(0.0001,t);
-  g.gain.exponentialRampToValueAtTime(0.42,t+0.008);
-  g.gain.exponentialRampToValueAtTime(0.16,t+0.12);
-  g.gain.exponentialRampToValueAtTime(0.045,t+0.30);
-  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-  // flutter leve por viento en la estela
-  var lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=23;lg.gain.value=0.035;
-  lfo.connect(lg);lg.connect(g.gain);
-  osc.connect(g);g.connect(master);osc.start(t);osc.stop(t+dur+0.05);lfo.start(t);lfo.stop(t+dur+0.05);
-  // soplo de ruido con la misma envolvente: la senal llega con su ruido
-  var ng=bandNoise(t,dur+0.15,0.10);
- }
- function burst(){
-  var t=ctx.currentTime+0.4,dur=3.8;
-  bandNoise(ctx.currentTime,dur+0.9,0.05);
-  var osc=ctx.createOscillator(),g=ctx.createGain(),bp=ctx.createBiquadFilter();
-  osc.type='sawtooth'; // armonicos como voz SSB reflejada, filtrados
-  bp.type='bandpass';bp.frequency.value=1350;bp.Q.value=1.1;
-  // deriva Doppler irregular mientras la estela overdense se deforma
-  osc.frequency.setValueAtTime(720,t);
-  var f=720;
-  for(var i=1;i<=16;i++){ f+= (Math.random()-0.58)*26; f=Math.max(640,Math.min(790,f));
-    osc.frequency.linearRampToValueAtTime(f,t+dur*i/16); }
-  // envolvente irregular: subidas, caidas y recuperaciones
-  g.gain.setValueAtTime(0.0001,t);
-  g.gain.exponentialRampToValueAtTime(0.30,t+0.05);
-  var lvl=0.30;
-  for(var j=1;j<=22;j++){ lvl*= (0.55+Math.random()*1.15); lvl=Math.max(0.012,Math.min(0.34,lvl));
-    if(j>17)lvl*=0.55; // muerte final de la estela
-    g.gain.exponentialRampToValueAtTime(lvl,t+dur*j/22); }
-  g.gain.exponentialRampToValueAtTime(0.0001,t+dur+0.15);
-  // flutter rapido caracteristico
-  var lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=11;lg.gain.value=0.05;
-  var lfo2=ctx.createOscillator(),lg2=ctx.createGain();lfo2.frequency.value=27;lg2.gain.value=0.025;
-  lfo.connect(lg);lg.connect(g.gain);lfo2.connect(lg2);lg2.connect(g.gain);
-  osc.connect(bp);bp.connect(g);g.connect(master);
-  osc.start(t);osc.stop(t+dur+0.25);lfo.start(t);lfo.stop(t+dur+0.25);lfo2.start(t);lfo2.stop(t+dur+0.25);
-  bandNoise(t,dur+0.2,0.085);
- }
+ function ping(){ var a=new Audio('../assets/eb1f-ms-ping-real.mp3'); a.play(); }
+ function burst(){ var a=new Audio('../assets/eb1f-ms-burst-real.mp3'); a.play(); }
  function pingExample(){
   var t=ctx.currentTime+0.15; bandNoise(ctx.currentTime,1.2,0.04);
   var osc=ctx.createOscillator(),g=ctx.createGain(); osc.type='sine'; osc.frequency.value=1500;
