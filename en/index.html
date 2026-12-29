@@ -330,7 +330,7 @@ html.eb1f-light #eb1fGuestList{border-color:#7a3200}html.eb1f-light #eb1fGuestLi
 <div class="eb1f-card"><h3>📐 Antenna calculator</h3><p>Starting lengths for dipole, λ/4 vertical, 5/8λ vertical, delta loop and Yagi element. Always trim with an analyser.</p><label>Frequency (MHz)<input id="eb1fCalcF" type="number" step="0.001" value="144.300"></label><label>Antenna<select id="eb1fCalcT"><option value="dipole">Dipole λ/2</option><option value="qwave">Vertical λ/4</option><option value="five8">Vertical 5/8λ</option><option value="delta">Delta loop λ</option><option value="yagi">Yagi driven λ/2</option></select></label><label>Velocity factor<input id="eb1fCalcVf" type="number" step="0.01" min="0.5" max="1" value="0.95"></label><div class="eb1f-out" id="eb1fCalcOut"></div></div>
 <div class="eb1f-card"><h3>✍️ Guestbook</h3><p>Leave your callsign and a greeting. No registration; shared live and backed up in this browser.</p><form id="eb1fGuestForm"><input id="eb1fGuestCall" maxlength="30" placeholder="Callsign / name" required><textarea id="eb1fGuestMsg" maxlength="240" placeholder="Message" required></textarea><button type="submit">Sign</button></form><div id="eb1fGuestList"></div></div>
 <div class="eb1f-card"><h3>🎬 EB1F videos</h3><p>Station presentation, without leaving the site.</p><iframe class="vid" loading="lazy" title="EB1F video" src="https://www.youtube-nocookie.com/embed/qusBRsvQ_Ow" allowfullscreen></iframe><iframe class="vid" loading="lazy" title="EB1F short" src="https://www.youtube-nocookie.com/embed/Y2_dN-qF5xg" allowfullscreen></iframe><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/@EB1Fox">YouTube @EB1Fox ↗</a></div>
-<div class="eb1f-card"><h3>🚨 6 m / 2 m opening alerts</h3><p>Enable browser notifications and sound. NOAA Kp index is monitored and live VHF maps are linked.</p><div class="eb1f-out" id="eb1fKp">Kp: …</div><label><input id="eb1fAlertSound" type="checkbox" checked style="width:auto"> Sound</label><br><button id="eb1fAlertOn" type="button">Enable alerts</button><button id="eb1fAlertTest" type="button">Test alert</button><br>
+<div class="eb1f-card"><h3>🚨 6 m / 2 m opening alerts</h3><p>Enable browser notifications and sound. NOAA Kp index is monitored and live VHF maps are linked.</p><div class="eb1f-out" id="eb1fKp">Kp: …</div><label><input id="eb1fAlertSound" type="checkbox" checked style="width:auto"> CW sound “DX ALERT DX ALERT” · 30 wpm · 800 Hz</label><br><button id="eb1fAlertOn" type="button">Enable alerts</button><button id="eb1fAlertTest" type="button">Test alert</button><br>
 <a class="btn" target="_blank" rel="noopener" href="https://www.dxmaps.com/spots/map.php?Lan=E&amp;Frec=50&amp;ML=M&amp;Map=EU&amp;HF=S&amp;DXC=N&amp;GL=N">DXMaps 50 MHz ↗</a>
 <a class="btn" target="_blank" rel="noopener" href="https://www.dxmaps.com/spots/map.php?Lan=E&amp;Frec=144&amp;ML=M&amp;Map=EU&amp;HF=S&amp;DXC=N&amp;GL=N">DXMaps 144 MHz ↗</a>
 <a class="btn" target="_blank" rel="noopener" href="https://www.g7rau.co.uk/">LiveMUF G7RAU ↗</a></div>
@@ -382,7 +382,54 @@ pollGuest();setInterval(pollGuest,8000);
 $('eb1fGuestForm').addEventListener('submit',function(e){e.preventDefault();var m={uid:Date.now()+'-'+Math.random().toString(16).slice(2),call:$('eb1fGuestCall').value.trim(),msg:$('eb1fGuestMsg').value.trim(),t:Date.now()};
 if(!m.call||!m.msg)return;addGuest(m);$('eb1fGuestMsg').value='';
 fetch('https://ps.pndsn.com/publish/demo/demo/0/eb1f-guestbook-v1/0/'+encodeURIComponent(JSON.stringify(m))).catch(function(){});});
-function beep(){if(!$('eb1fAlertSound').checked)return;try{var a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.12;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.35)}catch(e){}}
+var eb1fAlertAudio=null,eb1fAlertPlaying=false;
+function beep(){
+  // Alerta 6 m / 2 m en telegrafía: «DX ALERT DX ALERT» a 30 wpm
+  // (punto = 40 ms, raya = 120 ms), tono puro de 800 Hz y volumen
+  // alto. Mientras suena, avisa al motor de música para atenuar
+  // EB1F 90's Synth y que la telegrafía se oiga por encima.
+  if(!$('eb1fAlertSound').checked||eb1fAlertPlaying)return;
+  try{
+    eb1fAlertAudio=eb1fAlertAudio||new(window.AudioContext||window.webkitAudioContext)();
+    var a=eb1fAlertAudio;
+    var play=function(){
+      eb1fAlertPlaying=true;
+      window.dispatchEvent(new Event('eb1f:dx-alert-start'));
+      var unit=1.2/30; // 30 wpm: punto de 0,040 s
+      var code={'D':'-..','X':'-..-','A':'.-','L':'.-..','E':'.','R':'.-.','T':'-'};
+      var master=a.createGain();master.gain.value=.9;
+      var comp=a.createDynamicsCompressor();
+      comp.threshold.value=-6;comp.knee.value=12;comp.ratio.value=12;
+      comp.attack.value=.002;comp.release.value=.12;
+      master.connect(comp);comp.connect(a.destination);
+      var t=a.currentTime+.05;
+      'DX ALERT DX ALERT'.split(' ').forEach(function(word,wi,words){
+        word.split('').forEach(function(ch,ci,letters){
+          code[ch].split('').forEach(function(el){
+            var dur=(el==='-'?3:1)*unit;
+            var o=a.createOscillator(),g=a.createGain();
+            o.type='sine';o.frequency.value=800;
+            g.gain.setValueAtTime(0,t);
+            g.gain.linearRampToValueAtTime(.95,t+.004);
+            g.gain.setValueAtTime(.95,Math.max(t+.004,t+dur-.004));
+            g.gain.linearRampToValueAtTime(0,t+dur);
+            o.connect(g);g.connect(master);
+            o.start(t);o.stop(t+dur+.02);
+            t+=dur+unit; // separación entre elementos: 1 punto
+          });
+          if(ci<letters.length-1)t+=2*unit; // entre letras: 3 puntos
+        });
+        if(wi<words.length-1)t+=4*unit; // entre palabras: 7 puntos
+      });
+      setTimeout(function(){
+        eb1fAlertPlaying=false;
+        window.dispatchEvent(new Event('eb1f:dx-alert-end'));
+      },Math.max(0,(t-a.currentTime)*1000)+80);
+    };
+    if(a.state==='suspended'){a.resume().then(play).catch(function(){});}
+    else play();
+  }catch(e){eb1fAlertPlaying=false;}
+}
 function notify(txt){beep();if('Notification' in window&&Notification.permission==='granted')new Notification('EB1F 6m/2m',{body:txt});else alert(txt)}
 $('eb1fAlertOn').onclick=function(){if('Notification' in window)Notification.requestPermission();localStorage.setItem('eb1fAlerts','1');notify(L==='es'?'Alertas 6 m / 2 m activadas':'6 m / 2 m alerts enabled')};
 $('eb1fAlertTest').onclick=function(){notify(L==='es'?'Prueba de alerta EB1F':'EB1F alert test')};
@@ -3434,7 +3481,7 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
 
 
   // EB1F 90's Synth: HTMLAudioElement directo, sin AudioContext.
-  var msSoundCount=0,musicPausedForMs=false;
+  var msSoundCount=0,musicPausedForMs=false,dxAlertCount=0;
   var musicAudio=new Audio('../assets/eb1f-90s-synth.mp3');
   musicAudio.loop=true;musicAudio.preload='auto';musicAudio.volume=1;musicAudio.muted=false;
   if('playsInline' in musicAudio)musicAudio.playsInline=true;
@@ -3454,7 +3501,7 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
   }
   function startMusic(){
     if(msSoundCount>0){ if(active.music)musicPausedForMs=true; paint('music'); return; }
-    musicAudio.volume=1;musicAudio.muted=false;
+    musicAudio.volume=(dxAlertCount>0?0.06:1);musicAudio.muted=false;
     if(musicAudio.readyState===0){try{musicAudio.load();}catch(e){}}
     var pp=musicAudio.play();
     if(pp&&pp.then)pp.then(function(){hideWaiting();paint('music');}).catch(function(){paint('music');});
@@ -3477,6 +3524,18 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
       musicPausedForMs=false;
       if(active.music)startMusic(); else paint('music');
     }
+  });
+
+  // Alerta DX en telegrafía (6 m / 2 m): EB1F 90's Synth se atenúa
+  // al 6 % mientras suena «DX ALERT DX ALERT» para que el tono de
+  // 800 Hz se oiga claramente por encima, y se restaura al terminar.
+  window.addEventListener('eb1f:dx-alert-start',function(){
+    dxAlertCount++;
+    if(dxAlertCount===1&&!musicAudio.paused)musicAudio.volume=0.06;
+  });
+  window.addEventListener('eb1f:dx-alert-end',function(){
+    dxAlertCount=Math.max(0,dxAlertCount-1);
+    if(dxAlertCount===0&&!musicAudio.paused)musicAudio.volume=1;
   });
 
   function start(name,remember){
@@ -3923,11 +3982,27 @@ html.eb1f-light section p,html.eb1f-light section li,html.eb1f-light section td,
 
 #eb1fLiveProp{border:2px solid #ff8c1a;border-radius:16px;padding:12px;margin:16px auto;max-width:760px;background:rgba(10,25,47,.75);color:#fff;box-sizing:border-box;overflow-wrap:anywhere;text-align:center}
 #eb1fLiveProp img{max-width:100%;height:auto}
+
+/* SKED map visibility/contrast */
+#eb1fMapPanel{box-shadow:0 18px 55px rgba(0,0,0,.65)}#eb1fMapPanel h3{font-size:1.45rem}
+#eb1fSkedCount{font-size:.95rem;background:#ff8c1a;color:#111;border:2px solid #fff;border-radius:999px;padding:2px 10px;vertical-align:middle}
+.eb1fSkedView{padding:9px 13px;border-radius:999px;border:3px solid #ffd166;background:#082f57;color:#fff;font-weight:900;cursor:pointer}
+.eb1fSkedView:hover,.eb1fSkedView:focus{background:#ffd166;color:#111;outline:3px solid #e65100}
+#eb1fSkedList li{border:2px solid #ff8c1a;border-radius:11px;padding:9px 12px;background:rgba(255,140,26,.14);font-weight:700;overflow-wrap:anywhere}
+#eb1fSkedList button{float:right;border:2px solid #e65100;border-radius:8px;background:#fff;color:#b71c1c;font-weight:900;cursor:pointer;padding:2px 9px}
+@keyframes eb1fSkedPulse{0%{box-shadow:0 0 0 0 rgba(255,140,26,.75)}100%{box-shadow:0 0 0 18px rgba(255,140,26,0)}}
+.eb1fSkedHome{animation:eb1fSkedPulse 1.6s ease-out infinite}
+html.eb1f-light #eb1fMapPanel{background:#fff!important;color:#0d1b2a!important}
+html.eb1f-light #eb1fMapPanel .eb1fSkedView{background:#0d3b66!important;color:#fff!important;border-color:#7a3200!important}
+html.eb1f-light #eb1fMapPanel .eb1fSkedView:hover,html.eb1f-light #eb1fMapPanel .eb1fSkedView:focus{background:#ffd166!important;color:#111!important}
+html.eb1f-light #eb1fSkedList li{background:#fff4e5!important;color:#0d1b2a!important}
+html.eb1f-light #eb1fSkedCount{color:#111!important}
+@media (prefers-reduced-motion:reduce){.eb1fSkedHome{animation:none}}
 @media print{#eb1fTools,#eb1fSearchResults,.eb1fPanel,#eb1fChatToggle,#eb1fChatPanel,nav,.sidebar,#indice{display:none!important}body{background:#fff!important;color:#000!important}section{break-inside:avoid;background:#fff!important;color:#000!important}}
 </style>
 <div id="eb1fTools"><input id="eb1fSearch" type="search" placeholder="Search the site…" aria-label="Search the site…"><a href="#live-centre" style="display:inline-block;margin:4px;padding:9px 13px;border:2px solid #ff8c1a;border-radius:999px;background:#102a44;color:#fff;font-weight:700;text-decoration:none">🔴 Live centre</a><button id="eb1fTheme" type="button">☀️ Light</button><button id="eb1fMapBtn" type="button">🗺️ SKED map</button><button id="eb1fCalBtn" type="button">🏆 Contests</button><button id="eb1fQslBtn" type="button">⬇️ Digital QSL</button><button onclick="window.print()" type="button">🖨️ Print station</button></div>
 <div id="eb1fSearchResults"></div>
-<div class="eb1fPanel" id="eb1fMapPanel" style="width:min(97vw,1020px);max-height:90vh"><h3>🗺️ SKED map</h3><p>Real world map in PSK Reporter style: named continents, oceans and countries, with zoom and pan. Add a SKED by its Maidenhead locator and the arc from EB1F · IN52MO will be drawn.</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"><input id="eb1fSkedText" type="text" placeholder="Callsign / frequency / UTC time" style="flex:2 1 220px;min-width:0;padding:10px;border-radius:10px;border:2px solid #ff8c1a;box-sizing:border-box"><input id="eb1fSkedLoc" type="text" maxlength="6" placeholder="Locator (e.g. JO62)" style="flex:1 1 130px;min-width:0;padding:10px;border-radius:10px;border:2px solid #ff8c1a;box-sizing:border-box;text-transform:uppercase"><button id="eb1fSkedAdd" type="button" style="padding:10px 14px;border-radius:10px;border:2px solid #ff8c1a;background:#ff8c1a;color:#111;font-weight:bold;cursor:pointer">➕ Add SKED</button><button id="eb1fSkedClear" type="button" style="padding:10px 14px;border-radius:10px;border:2px solid #4da3ff;background:transparent;color:inherit;font-weight:bold;cursor:pointer">🗑️ Clear SKEDs</button></div><div id="eb1fSkedMap" role="img" aria-label="SKED" style="width:100%;height:min(62vh,560px);min-height:380px;border:2px solid #4da3ff;border-radius:12px;overflow:hidden;box-sizing:border-box;background:#dcebf7"></div><div id="eb1fSkedFallback" hidden style="border:2px solid #ff8c1a;border-radius:12px;padding:12px;margin-top:10px">Map unavailable in this browser; SKEDs remain in the list below.</div><p style="border:2px solid #4da3ff;border-radius:10px;padding:8px 12px;margin:10px 0;box-sizing:border-box;overflow-wrap:anywhere">● EB1F · IN52MO &nbsp; ● SKED appointment &nbsp; — propagation arc (great circle)</p><ul id="eb1fSkedList"></ul></div>
+<div class="eb1fPanel" id="eb1fMapPanel" style="width:min(98vw,1180px);max-height:94vh"><h3>🗺️ SKED map · EB1F <span id="eb1fSkedCount"></span></h3><p>Real world map in PSK Reporter style: named continents, oceans and countries. Zoom with the wheel, pinch or the view buttons; drag to pan. Add a SKED by its Maidenhead locator and the great-circle arc from EB1F · IN52MO will be drawn, with distance and bearing.</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"><input id="eb1fSkedText" type="text" placeholder="Callsign / frequency / UTC time" style="flex:2 1 220px;min-width:0;padding:11px;border-radius:10px;border:3px solid #e65100;box-sizing:border-box;font-weight:700"><input id="eb1fSkedLoc" type="text" maxlength="6" placeholder="Locator (e.g. JO62)" style="flex:1 1 130px;min-width:0;padding:11px;border-radius:10px;border:3px solid #e65100;box-sizing:border-box;text-transform:uppercase;font-weight:700"><button id="eb1fSkedAdd" type="button" style="padding:11px 16px;border-radius:10px;border:3px solid #7a3200;background:#ff8c1a;color:#111;font-weight:900;cursor:pointer">➕ Add SKED</button><button id="eb1fSkedClear" type="button" style="padding:11px 16px;border-radius:10px;border:3px solid #4da3ff;background:#082f57;color:#fff;font-weight:900;cursor:pointer">🗑️ Clear SKEDs</button></div><div style="display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px"><button type="button" class="eb1fSkedView" data-view="world">🌍 World</button><button type="button" class="eb1fSkedView" data-view="europe">🇪🇺 Europe</button><button type="button" class="eb1fSkedView" data-view="home">📍 EB1F close-up</button><button type="button" class="eb1fSkedView" data-view="americas">🌎 Americas</button><button type="button" class="eb1fSkedView" data-view="asia">🌏 Asia-Pacific</button><button type="button" class="eb1fSkedView" data-view="full">⛶ Full screen</button></div><div id="eb1fSkedMap" role="img" aria-label="SKED" style="width:100%;height:min(68vh,640px);min-height:420px;border:3px solid #e65100;border-radius:14px;overflow:hidden;box-sizing:border-box;background:#dcebf7;box-shadow:0 8px 28px rgba(0,0,0,.45)"></div><div id="eb1fSkedFallback" hidden style="border:2px solid #ff8c1a;border-radius:12px;padding:12px;margin-top:10px">Map unavailable in this browser; SKEDs remain in the list below.</div><p style="border:2px solid #4da3ff;border-radius:10px;padding:9px 12px;margin:10px 0;box-sizing:border-box;overflow-wrap:anywhere;font-weight:700"><span style="color:#e65100">⬤</span> EB1F · IN52MO &nbsp; <span style="color:#f9a825">⬤</span> SKED appointment &nbsp; <span style="color:#e65100;font-weight:900">━━</span> propagation arc (great circle) &nbsp; click an arc or marker for distance and bearing</p><ul id="eb1fSkedList" style="list-style:none;margin:0;padding:0;display:grid;gap:7px"></ul></div>
 <div class="eb1fPanel" id="eb1fCalPanel"><h3>Upcoming contests</h3><div id="eb1fContests"></div></div>
 <script>
 (function(){
@@ -3956,26 +4031,31 @@ function esc(x){return String(x).replace(/[&<>"']/g,function(c){return{'&':'&amp
 function save(){try{localStorage.eb1fSkedV2=JSON.stringify(pts)}catch(e){}}
 function loc2ll(loc){loc=String(loc||'').trim().toUpperCase();if(!/^[A-R]{2}[0-9]{2}([A-X]{2})?$/.test(loc))return null;var lng=(loc.charCodeAt(0)-65)*20-180+(+loc[2])*2,lat=(loc.charCodeAt(1)-65)*10-90+(+loc[3]);if(loc.length===6){lng+=(loc.charCodeAt(4)-65)*(2/24)+1/24;lat+=(loc.charCodeAt(5)-65)*(1/24)+0.5/24}else{lng+=1;lat+=0.5}return{lat:lat,lng:lng}}
 function gc(a,b){var r=Math.PI/180,la1=a.lat*r,lo1=a.lng*r,la2=b.lat*r,lo2=b.lng*r,d=2*Math.asin(Math.sqrt(Math.pow(Math.sin((la2-la1)/2),2)+Math.cos(la1)*Math.cos(la2)*Math.pow(Math.sin((lo2-lo1)/2),2)));if(!d)return[[a.lng,a.lat],[b.lng,b.lat]];var out=[],seg=[],prev=null;for(var i=0;i<=72;i++){var f=i/72,A=Math.sin((1-f)*d)/Math.sin(d),B=Math.sin(f*d)/Math.sin(d),x=A*Math.cos(la1)*Math.cos(lo1)+B*Math.cos(la2)*Math.cos(lo2),y=A*Math.cos(la1)*Math.sin(lo1)+B*Math.cos(la2)*Math.sin(lo2),z=A*Math.sin(la1)+B*Math.sin(la2),lat=Math.atan2(z,Math.sqrt(x*x+y*y))/r,lng=Math.atan2(y,x)/r;if(prev!==null&&Math.abs(lng-prev)>180){out.push(seg);seg=[]}seg.push([lng,lat]);prev=lng}out.push(seg);return out}
-function drawList(){document.getElementById('eb1fSkedList').innerHTML=pts.map(function(p){return '<li>'+esc(p.t)+(p.loc?' · '+esc(p.loc):'')+'</li>'}).join('')}
-var mounted=false;
+function distBrg(p){var r=Math.PI/180,dLa=(p.lat-HOME.lat)*r,dLo=(p.lng-HOME.lng)*r,a=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(HOME.lat*r)*Math.cos(p.lat*r)*Math.sin(dLo/2)*Math.sin(dLo/2),km=6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a)),y=Math.sin(dLo)*Math.cos(p.lat*r),x=Math.cos(HOME.lat*r)*Math.sin(p.lat*r)-Math.sin(HOME.lat*r)*Math.cos(p.lat*r)*Math.cos(dLo),brg=(Math.atan2(y,x)/r+360)%360;return{km:Math.round(km),brg:Math.round(brg)}}
+function info(p){var d=distBrg(p);return p.t+(p.loc?' · '+p.loc:'')+' · '+d.km.toLocaleString()+' km · '+d.brg+'°'}
+function drawList(){var c=document.getElementById('eb1fSkedCount');if(c)c.textContent=pts.length;document.getElementById('eb1fSkedList').innerHTML=pts.map(function(p,i){return '<li>📍 '+esc(info(p))+' <button type="button" data-del="'+i+'" title="✕">✕</button></li>'}).join('')}
+var mounted=false,view={lat:24,lng:8,zoom:1.25};
 function mount(){var el=document.getElementById('eb1fSkedMap');if(!el||el.offsetParent===null&&document.getElementById('eb1fMapPanel').style.display==='none')return;drawList();
  if(!window.MapHelpers||!window.HatchMaps){el.hidden=true;document.getElementById('eb1fSkedFallback').hidden=false;return}
  el.hidden=false;document.getElementById('eb1fSkedFallback').hidden=true;el.innerHTML='';
- var places=[{label:'EB1F · IN52MO',lat:HOME.lat,lng:HOME.lng}].concat(pts.map(function(p){return{label:p.t,lat:p.lat,lng:p.lng}}));
- var lines={type:'FeatureCollection',features:pts.map(function(p){return{type:'Feature',geometry:{type:'MultiLineString',coordinates:gc(HOME,p)},properties:{name:p.t}}})};
- var points={type:'FeatureCollection',features:pts.map(function(p){return{type:'Feature',geometry:{type:'Point',coordinates:[p.lng,p.lat]},properties:{name:p.t}}})};
+ var places=[{label:'EB1F · IN52MO',lat:HOME.lat,lng:HOME.lng}].concat(pts.map(function(p){return{label:info(p),lat:p.lat,lng:p.lng}}));
+ var lines={type:'FeatureCollection',features:pts.map(function(p){return{type:'Feature',geometry:{type:'MultiLineString',coordinates:gc(HOME,p)},properties:{name:info(p)}}})};
+ var points={type:'FeatureCollection',features:pts.map(function(p){return{type:'Feature',geometry:{type:'Point',coordinates:[p.lng,p.lat]},properties:{name:info(p)}}})};
  MapHelpers.mountMap(el,{places:places,
-  marker:function(place,i){return i===0?'<div title="EB1F · IN52MO" style="background:#ff8c1a;color:#111;border:2px solid #fff;border-radius:999px;padding:3px 9px;font:700 12px Arial;box-shadow:0 2px 8px rgba(0,0,0,.45);white-space:nowrap">EB1F · IN52MO</div>':'<div title="'+esc(place.label)+'" style="width:16px;height:16px;border-radius:50%;background:#ffd166;border:3px solid #b35400;box-shadow:0 1px 6px rgba(0,0,0,.5)"></div>'},
-  center:{lat:24,lng:8},zoom:1.15,minZoom:0,maxZoom:12,baseStyle:'light',
+  marker:function(place,i){return i===0?'<div class="eb1fSkedHome" title="EB1F · IN52MO" style="background:#e65100;color:#fff;border:3px solid #fff;border-radius:999px;padding:5px 12px;font:900 14px Arial;box-shadow:0 3px 12px rgba(0,0,0,.6);white-space:nowrap">📍 EB1F · IN52MO</div>':'<div title="'+esc(place.label)+'" style="background:#ffd166;color:#111;border:3px solid #b35400;border-radius:999px;padding:4px 10px;font:900 12px Arial;box-shadow:0 3px 10px rgba(0,0,0,.55);white-space:nowrap;max-width:230px;overflow:hidden;text-overflow:ellipsis">● '+esc(place.label)+'</div>'},
+  center:{lat:view.lat,lng:view.lng},zoom:view.zoom,minZoom:0,maxZoom:14,baseStyle:'light',
   tooltip:function(f){return f.properties.name},
   overlays:[
-   {id:'sked-arcs',data:lines,layers:[{id:'sked-arcs-glow',type:'line',source:'sked-arcs',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ff8c1a','line-width':6,'line-opacity':0.22,'line-blur':2}},{id:'sked-arcs-main',type:'line',source:'sked-arcs',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#e65100','line-width':2.4,'line-opacity':0.95}}]},
-   {id:'sked-points',data:points,layers:[{id:'sked-points-glow',type:'circle',source:'sked-points',paint:{'circle-radius':13,'circle-color':'#ffd166','circle-opacity':0.3,'circle-blur':0.6}},{id:'sked-points-main',type:'circle',source:'sked-points',paint:{'circle-radius':6,'circle-color':'#ffd166','circle-stroke-color':'#b35400','circle-stroke-width':2}}]}
+   {id:'sked-arcs',data:lines,layers:[{id:'sked-arcs-case',type:'line',source:'sked-arcs',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ffffff','line-width':7,'line-opacity':0.85}},{id:'sked-arcs-glow',type:'line',source:'sked-arcs',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ff8c1a','line-width':9,'line-opacity':0.28,'line-blur':2}},{id:'sked-arcs-main',type:'line',source:'sked-arcs',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#d84315','line-width':3.6,'line-opacity':1,'line-dasharray':[2,1.2]}}]},
+   {id:'sked-points',data:points,layers:[{id:'sked-points-glow',type:'circle',source:'sked-points',paint:{'circle-radius':17,'circle-color':'#ffd166','circle-opacity':0.3,'circle-blur':0.6}},{id:'sked-points-main',type:'circle',source:'sked-points',paint:{'circle-radius':8,'circle-color':'#ffd166','circle-stroke-color':'#b35400','circle-stroke-width':2}}]}
   ]},function(){el.hidden=true;document.getElementById('eb1fSkedFallback').hidden=false});
  mounted=true}
 document.getElementById('eb1fMapBtn').addEventListener('click',function(){setTimeout(mount,80)});
 document.getElementById('eb1fSkedAdd').onclick=function(){var txt=document.getElementById('eb1fSkedText').value.trim(),loc=document.getElementById('eb1fSkedLoc').value.trim().toUpperCase();if(!txt||!loc){alert('Enter callsign/frequency and locator.');return}var ll=loc2ll(loc);if(!ll){alert('Invalid locator: use 4 or 6 characters, for example JO62 or JO62QM.');return}pts.push({lat:ll.lat,lng:ll.lng,t:txt,loc:loc});save();document.getElementById('eb1fSkedText').value='';document.getElementById('eb1fSkedLoc').value='';mount()};
 document.getElementById('eb1fSkedClear').onclick=function(){pts=[];save();mount()};
+document.querySelectorAll('.eb1fSkedView').forEach(function(b){b.onclick=function(){var v=b.getAttribute('data-view');if(v==='full'){var p=document.getElementById('eb1fMapPanel');if(p.requestFullscreen)p.requestFullscreen();return}view={world:{lat:24,lng:8,zoom:1.25},europe:{lat:49,lng:12,zoom:3.4},home:{lat:HOME.lat,lng:HOME.lng,zoom:6},americas:{lat:18,lng:-92,zoom:2.2},asia:{lat:24,lng:118,zoom:2.2}}[v]||view;mount()}});
+document.getElementById('eb1fSkedList').addEventListener('click',function(e){var i=e.target.getAttribute&&e.target.getAttribute('data-del');if(i!==null&&i!==undefined){pts.splice(+i,1);save();mount()}});
+['eb1fSkedText','eb1fSkedLoc'].forEach(function(id){document.getElementById(id).addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('eb1fSkedAdd').click()})});
 drawList();
 })();
 // concursos con cuenta atrás (fechas anuales aprox. último fin de semana)
