@@ -298,16 +298,25 @@ main figcaption,section figcaption{text-align:center!important;margin-left:auto!
 .eb1f-card{border:2px solid #ff8c1a;border-radius:14px;padding:14px;background:rgba(255,255,255,.06);min-width:0}
 .eb1f-card h3{margin-top:0;color:#ffb15e}.eb1f-card iframe{width:100%;height:300px;border:2px solid #ff8c1a;border-radius:10px;background:#fff}
 .eb1f-card .vid{aspect-ratio:16/9;height:auto}
-.eb1f-live a.btn,.eb1f-live button{display:inline-block;margin:4px;padding:9px 13px;border:2px solid #ff8c1a;border-radius:999px;background:#102a44;color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+.eb1f-live a.btn,.eb1f-live a.btn:visited,.eb1f-live button{display:inline-block;margin:4px;padding:10px 14px;border:3px solid #ffd166;border-radius:999px;background:#082f57;color:#ffffff!important;font-weight:800;cursor:pointer;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.55);text-shadow:none}
+.eb1f-live a.btn:hover,.eb1f-live button:hover,.eb1f-live a.btn:focus-visible,.eb1f-live button:focus-visible{background:#ffd166;color:#111111!important;border-color:#ffffff;outline:3px solid #ff8c1a;outline-offset:2px}
+.eb1f-live a.btn:active,.eb1f-live button:active{background:#ff8c1a;color:#111111!important;border-color:#111111}
 .eb1f-live input,.eb1f-live select,.eb1f-live textarea{width:100%;margin:5px 0 10px;padding:10px;border:2px solid #ff8c1a;border-radius:9px;background:#fff;color:#0d1b2a}
 .eb1f-live canvas{width:100%;height:auto;border:2px solid #ff8c1a;border-radius:10px;background:#07192b}
+.eb1f-grey-map{width:100%;height:390px;min-height:320px;border:3px solid #ff8c1a;border-radius:12px;overflow:hidden;background:#dcebf7;color:#0d1b2a;box-sizing:border-box}
+.eb1f-grey-legend{border:2px solid #ffd166;border-radius:10px;padding:8px 11px;margin:10px 0;background:#082f57;color:#ffffff;font-weight:700;overflow-wrap:anywhere}
+.eb1f-live input[type=range]{accent-color:#ff8c1a}.eb1f-live input[type=checkbox]{accent-color:#ff8c1a;width:22px;height:22px;vertical-align:middle}
 .eb1f-clock{font:700 clamp(1.5rem,6vw,2.6rem) ui-monospace,monospace;text-align:center;color:#7dff8a;text-shadow:0 0 12px #19d94f}
 .eb1f-out{border:2px dashed #ff8c1a;border-radius:10px;padding:10px;white-space:pre-line}
 #eb1fGuestList{max-height:220px;overflow:auto;border:2px solid #ff8c1a;border-radius:10px;padding:8px}
 #eb1fGuestList div{border-bottom:1px solid rgba(255,255,255,.25);padding:6px 2px}
 html.eb1f-light .eb1f-live{background:rgba(255,255,255,.96);color:#0d1b2a}
 html.eb1f-light .eb1f-card{background:#fff;color:#0d1b2a}html.eb1f-light .eb1f-card h3{color:#7a3200}
-html.eb1f-light .eb1f-live a.btn,html.eb1f-light .eb1f-live button{background:#fff4e5;color:#0d1b2a}
+html.eb1f-light .eb1f-live a.btn,html.eb1f-light .eb1f-live a.btn:visited,html.eb1f-light .eb1f-live button{background:#0d3b66;color:#ffffff!important;border-color:#7a3200;box-shadow:0 2px 8px rgba(13,27,42,.35)}
+html.eb1f-light .eb1f-live a.btn:hover,html.eb1f-light .eb1f-live button:hover,html.eb1f-light .eb1f-live a.btn:focus-visible,html.eb1f-light .eb1f-live button:focus-visible{background:#ffd166;color:#111111!important;border-color:#7a3200;outline:3px solid #0d3b66;outline-offset:2px}
+html.eb1f-light .eb1f-clock{color:#005c1f;text-shadow:none}html.eb1f-light .eb1f-grey-legend{background:#ffffff;color:#0d1b2a;border-color:#7a3200}
+html.eb1f-light .eb1f-live input,html.eb1f-light .eb1f-live select,html.eb1f-light .eb1f-live textarea{border-color:#7a3200;color:#0d1b2a;background:#ffffff}
+html.eb1f-light #eb1fGuestList{border-color:#7a3200}html.eb1f-light #eb1fGuestList div{border-bottom-color:rgba(13,27,42,.35)}
 </style>
 <section class="eb1f-live" id="centro-vivo"><h2>🔴 CENTRO EN VIVO EB1F</h2><p class="sub2">DX, spots, greyline, calculadora, vídeos y alertas 6 m / 2 m en un solo panel interactivo.</p>
 <div class="eb1f-live-grid">
@@ -317,7 +326,7 @@ html.eb1f-light .eb1f-live a.btn,html.eb1f-light .eb1f-live button{background:#f
 <a class="btn" target="_blank" rel="noopener" href="https://www.reversebeacon.net/dxsd1/dxsd1.php?f=0&amp;c=eb1f&amp;t=dx">RBN EB1F ↗</a>
 <a class="btn" target="_blank" rel="noopener" href="https://www.dxmaps.com/spots/map.php?Lan=E&amp;Frec=144&amp;ML=M&amp;Map=EU&amp;HF=S&amp;DXC=N&amp;GL=N">DXMaps 144 ↗</a>
 <iframe loading="lazy" title="PSK Reporter EB1F" src="https://pskreporter.info/pskmap.html?preset&amp;callsign=EB1F&amp;txrx=tx&amp;timerange=86400"></iframe></div>
-<div class="eb1f-card"><h3>🌍 Reloj UTC y greyline</h3><div class="eb1f-clock" id="eb1fLiveClock">--:--:-- UTC</div><canvas id="eb1fGrey" width="720" height="360"></canvas><p>Terminador día/noche en tiempo real. Mueve el deslizador para ver la greyline a otra hora UTC.</p><label>+/- h <input id="eb1fGreyH" type="range" min="-12" max="12" step="0.25" value="0"></label><button id="eb1fGreyNow" type="button">Ahora</button></div>
+<div class="eb1f-card"><h3>🌍 Reloj UTC y greyline</h3><div class="eb1f-clock" id="eb1fLiveClock">--:--:-- UTC</div><div class="eb1f-grey-map" id="eb1fGrey" role="img" aria-label="Mapa mundial estilo PSK Reporter con greyline en tiempo real"></div><p class="eb1f-grey-legend">☀️ Día &nbsp; 🌙 Noche sombreada &nbsp; 🟠 Greyline (terminador) &nbsp; 📍 EB1F · IN52MO</p><p>Mapa mundial real estilo PSK Reporter: continentes, países y océanos nombrados, con zoom y desplazamiento. Terminador día/noche en tiempo real; mueve el deslizador para ver la greyline a otra hora UTC.</p><label>+/- h <input id="eb1fGreyH" type="range" min="-12" max="12" step="0.25" value="0"></label><button id="eb1fGreyNow" type="button">Ahora</button></div>
 <div class="eb1f-card"><h3>📐 Calculadora de antenas</h3><p>Longitudes de partida para dipolo, vertical λ/4, vertical 5/8λ, loop delta y elemento Yagi. Ajusta siempre con analizador.</p><label>Frecuencia (MHz)<input id="eb1fCalcF" type="number" step="0.001" value="144.300"></label><label>Antena<select id="eb1fCalcT"><option value="dipole">Dipole λ/2</option><option value="qwave">Vertical λ/4</option><option value="five8">Vertical 5/8λ</option><option value="delta">Delta loop λ</option><option value="yagi">Yagi driven λ/2</option></select></label><label>Factor de velocidad<input id="eb1fCalcVf" type="number" step="0.01" min="0.5" max="1" value="0.95"></label><div class="eb1f-out" id="eb1fCalcOut"></div></div>
 <div class="eb1f-card"><h3>✍️ Libro de visitas</h3><p>Deja tu indicativo y un saludo. Sin registro; se comparte en vivo y queda en este navegador como respaldo.</p><form id="eb1fGuestForm"><input id="eb1fGuestCall" maxlength="30" placeholder="Indicativo / nombre" required><textarea id="eb1fGuestMsg" maxlength="240" placeholder="Mensaje" required></textarea><button type="submit">Firmar</button></form><div id="eb1fGuestList"></div></div>
 <div class="eb1f-card"><h3>🎬 Vídeos EB1F</h3><p>Presentación de la estación, sin salir de la web.</p><iframe class="vid" loading="lazy" title="EB1F video" src="https://www.youtube-nocookie.com/embed/qusBRsvQ_Ow" allowfullscreen></iframe><iframe class="vid" loading="lazy" title="EB1F short" src="https://www.youtube-nocookie.com/embed/Y2_dN-qF5xg" allowfullscreen></iframe><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/@EB1Fox">YouTube @EB1Fox ↗</a></div>
@@ -330,18 +339,33 @@ html.eb1f-light .eb1f-live a.btn,html.eb1f-light .eb1f-live button{background:#f
 var L="es";
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function drawGrey(){var c=$('eb1fGrey');if(!c)return;var x=c.getContext('2d'),off=parseFloat($('eb1fGreyH').value||0),d=new Date(Date.now()+off*3600000);
-$('eb1fLiveClock').textContent=new Date().toISOString().slice(11,19)+' UTC';
-var start=Date.UTC(d.getUTCFullYear(),0,0),day=(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-start)/86400000;
-var decl=-23.44*Math.cos((360/365*(day+10))*Math.PI/180),sunLon=(12-(d.getUTCHours()+d.getUTCMinutes()/60))*15;
-for(var px=0;px<720;px+=6)for(var py=0;py<360;py+=6){var lon=px/2-180,lat=90-py/2;
-var cz=Math.sin(lat*Math.PI/180)*Math.sin(decl*Math.PI/180)+Math.cos(lat*Math.PI/180)*Math.cos(decl*Math.PI/180)*Math.cos((lon-sunLon)*Math.PI/180);
-x.fillStyle=cz>0.08?'#1d6fa5':(cz>-0.08?'#ff8c1a':'#07192b');x.fillRect(px,py,6,6)}
-x.strokeStyle='rgba(255,255,255,.35)';for(var i=0;i<=12;i++){x.beginPath();x.moveTo(i*60,0);x.lineTo(i*60,360);x.stroke();x.beginPath();x.moveTo(0,i*30);x.lineTo(720,i*30);x.stroke()}
-var mx=(-8.9+180)*2,my=(90-42.6)*2;x.fillStyle='#ff8c1a';x.beginPath();x.arc(mx,my,7,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();
-x.fillStyle='#fff';x.font='bold 17px sans-serif';x.fillText('EB1F · IN52MO',mx+10,my-8);}
-setInterval(drawGrey,1000);drawGrey();$('eb1fGreyH').addEventListener('input',drawGrey);
-$('eb1fGreyNow').onclick=function(){$('eb1fGreyH').value=0;drawGrey()};
+var greyMounted=false,greyDeb=null,greyMinute=-1;
+function greySun(d){var start=Date.UTC(d.getUTCFullYear(),0,0),day=(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-start)/86400000;
+var decl=-23.44*Math.cos((360/365*(day+10))*Math.PI/180),sunLon=(12-(d.getUTCHours()+d.getUTCMinutes()/60+d.getUTCSeconds()/3600))*15;
+sunLon=((sunLon+540)%360)-180;return{decl:decl,sunLon:sunLon}}
+function greyTerm(decl,sunLon){var pts=[],dc=Math.abs(decl)<0.6?(decl<0?-0.6:0.6):decl,td=Math.tan(dc*Math.PI/180);
+for(var lon=-180;lon<=180;lon+=2){var h=(lon-sunLon)*Math.PI/180,lat=Math.atan(-Math.cos(h)/td)*180/Math.PI;pts.push([lon,Math.max(-89,Math.min(89,lat))])}return pts}
+function drawGrey(force){var el=$('eb1fGrey');if(!el)return;var off=parseFloat($('eb1fGreyH').value||0),d=new Date(Date.now()+off*3600000),s=greySun(d);
+if(!window.MapHelpers||!window.HatchMaps){el.textContent=(L==='es'?'Cargando mapa mundial…':'Loading world map…');setTimeout(function(){drawGrey(true)},700);return}
+if(greyMounted&&!force)return;el.innerHTML='';
+var term=greyTerm(s.decl,s.sunLon),pole=s.decl>=0?-89:89;
+var night={type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'Polygon',coordinates:[term.concat([[180,pole],[-180,pole],term[0]])]},properties:{name:(L==='es'?'Noche':'Night')}}]};
+var line={type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'LineString',coordinates:term},properties:{name:'Greyline'}}]};
+MapHelpers.mountMap(el,{places:[{label:'EB1F · IN52MO',lat:42.604,lng:-8.958},{label:(L==='es'?'Sol':'Sun'),lat:s.decl,lng:s.sunLon}],
+ marker:function(place,i){return i===0?'<div title="EB1F · IN52MO" style="background:#ff8c1a;color:#111;border:2px solid #fff;border-radius:999px;padding:3px 9px;font:800 12px Arial;box-shadow:0 2px 8px rgba(0,0,0,.5);white-space:nowrap">📍 EB1F · IN52MO</div>':'<div title="'+(L==='es'?'Sol':'Sun')+'" style="width:34px;height:34px;border-radius:50%;background:#ffd166;border:3px solid #b35400;color:#111;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 0 18px #ffd166">☀️</div>'},
+ center:{lat:22,lng:8},zoom:1.05,minZoom:0,maxZoom:12,baseStyle:'light',
+ tooltip:function(f){return f.properties.name},
+ overlays:[
+  {id:'grey-night',data:night,layers:[{id:'grey-night-fill',type:'fill',source:'grey-night',paint:{'fill-color':'#061a3a','fill-opacity':0.46}}]},
+  {id:'grey-line',data:line,layers:[{id:'grey-line-glow',type:'line',source:'grey-line',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ffd166','line-width':11,'line-opacity':0.34,'line-blur':3}},{id:'grey-line-main',type:'line',source:'grey-line',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#e65100','line-width':3,'line-opacity':0.98}}]}
+ ]},function(){el.textContent=(L==='es'?'Mapa no disponible en este navegador.':'Map unavailable in this browser.')});
+greyMounted=true}
+function greyTick(){var now=new Date();$('eb1fLiveClock').textContent=now.toISOString().slice(11,19)+' UTC';
+if(parseFloat($('eb1fGreyH').value||0)===0&&now.getUTCMinutes()!==greyMinute){greyMinute=now.getUTCMinutes();if(greyMounted)drawGrey(true)}}
+setInterval(greyTick,1000);greyTick();drawGrey(true);
+$('eb1fGreyH').addEventListener('input',function(){clearTimeout(greyDeb);greyDeb=setTimeout(function(){drawGrey(true)},350)});
+$('eb1fGreyH').addEventListener('change',function(){drawGrey(true)});
+$('eb1fGreyNow').onclick=function(){$('eb1fGreyH').value=0;greyMinute=-1;drawGrey(true)};
 function calc(){var f=parseFloat($('eb1fCalcF').value),vf=parseFloat($('eb1fCalcVf').value),t=$('eb1fCalcT').value;if(!f||f<=0)return;
 var lam=299.792458/f,k={dipole:.5,qwave:.25,five8:.625,delta:1,yagi:.5}[t],len=lam*k*vf;
 var extra=(t==='dipole'||t==='yagi')?'\n2 × '+(len/2).toFixed(3)+' m':(t==='delta'?'\n3 × '+(len/3).toFixed(3)+' m':'');
