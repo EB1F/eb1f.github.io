@@ -3833,20 +3833,100 @@ function setStatus(){
   statusEl.textContent='● '+(on?(en?'Online — no registration':'En línea — sin registro'):(en?'Connecting…':'Conectando…'));
   statusEl.style.color=on?'#8dff9a':'#ffd166';
 }
-function beep(){
-  if(!soundOn)return;
+/* Aviso de mensaje nuevo del SKED CHAT: voz femenina que dice
+   «SKED ALERT» a volumen maximo en cada mensaje recibido. Mientras
+   habla se reutiliza el bus de atenuacion de la alerta DX para bajar
+   EB1F 90's Synth al 6 %, de modo que la voz se oiga claramente por
+   encima de la musica; al terminar, la musica se restaura sola. */
+var skedAlertCount=0,skedAlertGeneration=0,skedVoice=null;
+function pickSkedVoice(){
+  try{
+    if(!('speechSynthesis' in window))return null;
+    var voices=speechSynthesis.getVoices()||[];
+    if(!voices.length)return skedVoice;
+    var female=/female|samantha|zira|aria|jenny|sonia|libby|hazel|susan|catherine|helena|laura|paulina|monica|mónica|lucia|lucía|elvira/i;
+    var male=/\bmale\b|david|daniel|george|mark|james|ryan|guy|christopher|eric|pablo|jorge|diego|carlos/i;
+    var english=voices.filter(function(v){return /^en([-_]|$)/i.test(v.lang||'');});
+    var pool=english.length?english:voices;
+    skedVoice=pool.filter(function(v){return female.test(v.name||'');})[0]||
+      pool.filter(function(v){return !male.test(v.name||'');})[0]||pool[0]||null;
+  }catch(e){}
+  return skedVoice;
+}
+try{
+  if('speechSynthesis' in window){
+    pickSkedVoice();
+    if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',pickSkedVoice);
+    else speechSynthesis.onvoiceschanged=pickSkedVoice;
+  }
+}catch(e){}
+function skedDuckStart(){
+  skedAlertCount++;
+  if(skedAlertCount===1)window.dispatchEvent(new Event('eb1f:dx-alert-start'));
+}
+function skedDuckEnd(){
+  skedAlertCount=Math.max(0,skedAlertCount-1);
+  if(skedAlertCount===0)window.dispatchEvent(new Event('eb1f:dx-alert-end'));
+}
+function stopSkedAlert(){
+  skedAlertGeneration++;
+  try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){}
+  if(skedAlertCount>0){
+    skedAlertCount=0;
+    window.dispatchEvent(new Event('eb1f:dx-alert-end'));
+  }
+}
+function skedFallbackBeep(generation){
+  var done=false;
+  function finish(){
+    if(done||generation!==skedAlertGeneration)return;
+    done=true;skedDuckEnd();
+  }
+  skedDuckStart();
   try{
     audio=audio||new (window.AudioContext||window.webkitAudioContext)();
     if(audio.state==='suspended')audio.resume();
-    [880,1318].forEach(function(f,i){
-      var o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.16;
+    [880,1318,880].forEach(function(f,i){
+      var o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.18;
       o.type='sine';o.frequency.value=f;
-      g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.28);
-      o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.3);
+      g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);
+      o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.34);
     });
-  }catch(e){}
+    setTimeout(finish,750);
+  }catch(e){finish();}
 }
-document.addEventListener('pointerdown',function(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();}catch(e){}},{passive:true});
+function beep(){
+  if(!soundOn)return;
+  var generation=skedAlertGeneration;
+  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){
+    skedFallbackBeep(generation);return;
+  }
+  try{
+    var utterance=new SpeechSynthesisUtterance('SKED ALERT');
+    utterance.lang='en-US';
+    utterance.volume=1;      /* volumen maximo permitido por el navegador */
+    utterance.rate=.92;
+    utterance.pitch=1.2;     /* refuerza el timbre femenino si la voz es neutra */
+    var voice=pickSkedVoice();
+    if(voice){utterance.voice=voice;if(voice.lang)utterance.lang=voice.lang;}
+    var done=false;
+    function finish(){
+      if(done||generation!==skedAlertGeneration)return;
+      done=true;skedDuckEnd();
+    }
+    utterance.onend=finish;
+    utterance.onerror=finish;
+    skedDuckStart();
+    speechSynthesis.resume();
+    speechSynthesis.speak(utterance);
+    /* Seguridad: si el navegador no emite onend/onerror, no dejar la
+       musica atenuada para siempre. */
+    setTimeout(finish,12000);
+  }catch(e){
+    skedFallbackBeep(generation);
+  }
+}
+document.addEventListener('pointerdown',function(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();}catch(e){}try{if('speechSynthesis' in window){pickSkedVoice();speechSynthesis.resume();}}catch(e){}},{passive:true});
 toggle.onclick=function(){
   box.classList.toggle('open');unread=0;toggle.textContent='💬 SKED CHAT';
   if(box.classList.contains('open')){msgs.scrollTop=msgs.scrollHeight;text.focus();}
@@ -3901,7 +3981,8 @@ chatHead.addEventListener('keydown',function(ev){
 });
 window.addEventListener('resize',function(){if(box.style.left)clampChat();});
 document.getElementById('eb1fChatSound').onclick=function(){
-  soundOn=!soundOn;this.textContent=(soundOn?'🔊 ':'🔇 ')+(en?'Sound':'Sonido');if(soundOn)beep();
+  soundOn=!soundOn;this.textContent=(soundOn?'🔊 ':'🔇 ')+(en?'Sound':'Sonido');
+  if(soundOn)beep();else stopSkedAlert();
 };
 function esc(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML;}
 function add(m,own,silent){
