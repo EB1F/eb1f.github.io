@@ -1,11 +1,54 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EB1F – Alex, radioaficionado | DX y concursos internacionales</title>
-<meta name="description" content="EB1F es el indicativo de radioaficionado de Alex, radioaficionado español activo en DX y concursos internacionales desde IN52MO, España, de 160 m a 432 MHz, con Meteor Scatter.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EB1F – Alex, Amateur Radio Operator | DX & International Contests</title>
+<meta name="description" content="EB1F is the amateur radio callsign of Alex, a Spanish amateur radio operator active in DX and international contests from IN52MO, Spain, from 160 m to 432 MHz, with Meteor Scatter. Versión en español disponible.">
 <link rel="canonical" href="https://eb1f.github.io/">
+<!-- EB1F hreflang: Spanish-speaking -> /es/ ; rest of world (x-default) -> English /en/ -->
 <link rel="alternate" hreflang="es" href="https://eb1f.github.io/es/">
+<link rel="alternate" hreflang="es-ES" href="https://eb1f.github.io/es/">
+<link rel="alternate" hreflang="es-MX" href="https://eb1f.github.io/es/">
+<link rel="alternate" hreflang="es-AR" href="https://eb1f.github.io/es/">
+<link rel="alternate" hreflang="es-CO" href="https://eb1f.github.io/es/">
+<link rel="alternate" hreflang="es-CL" href="https://eb1f.github.io/es/">
+<link rel="alternate" hreflang="es-PE" href="https://eb1f.github.io/es/">
+<link rel="alternate" hreflang="es-VE" href="https://eb1f.github.io/es/">
+<link rel="alternate" hreflang="es-EC" href="https://eb1f.github.io/es/">
+<link rel="alternate" hreflang="es-GT" href="https://eb1f.github.io/es/">
+<link rel="alternate" hreflang="es-CU" href="https://eb1f.github.io/es/">
+<link rel="alternate" hreflang="es-BO" href="https://eb1f.github.io/es/">
+<link rel="alternate" hreflang="es-DO" href="https://eb1f.github.io/es/">
+<link rel="alternate" hreflang="es-HN" href="https://eb1f.github.io/es/">
+<link rel="alternate" hreflang="es-PY" href="https://eb1f.github.io/es/">
+<link rel="alternate" hreflang="es-SV" href="https://eb1f.github.io/es/">
+<link rel="alternate" hreflang="es-NI" href="https://eb1f.github.io/es/">
+<link rel="alternate" hreflang="es-CR" href="https://eb1f.github.io/es/">
+<link rel="alternate" hreflang="es-PA" href="https://eb1f.github.io/es/">
+<link rel="alternate" hreflang="es-UY" href="https://eb1f.github.io/es/">
+<link rel="alternate" hreflang="es-PR" href="https://eb1f.github.io/es/">
+<link rel="alternate" hreflang="es-GQ" href="https://eb1f.github.io/es/">
 <link rel="alternate" hreflang="en" href="https://eb1f.github.io/en/">
-<link rel="alternate" hreflang="x-default" href="https://eb1f.github.io/">
+<link rel="alternate" hreflang="en-GB" href="https://eb1f.github.io/en/">
+<link rel="alternate" hreflang="en-US" href="https://eb1f.github.io/en/">
+<link rel="alternate" hreflang="en-CA" href="https://eb1f.github.io/en/">
+<link rel="alternate" hreflang="en-AU" href="https://eb1f.github.io/en/">
+<link rel="alternate" hreflang="en-NZ" href="https://eb1f.github.io/en/">
+<link rel="alternate" hreflang="en-IE" href="https://eb1f.github.io/en/">
+<link rel="alternate" hreflang="en-ZA" href="https://eb1f.github.io/en/">
+<link rel="alternate" hreflang="en-IN" href="https://eb1f.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://eb1f.github.io/en/">
+<script>
+/* EB1F root language routing: Spanish-speaking browsers -> /es/, everyone else -> English /en/ (x-default). */
+(function(){try{
+ var q=new URLSearchParams(location.search).get('lang');
+ if(q==='es'||q==='en'){location.replace(q+'/'+location.hash);return;}
+ if(/[?&]noredirect=1/.test(location.search))return;
+ var langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']);
+ var spanish=langs.some(function(l){return /^(es|ca|gl|eu)(-|$)/i.test(l||'');});
+ location.replace((spanish?'es/':'en/')+location.hash);
+}catch(e){location.replace('en/'+location.hash);}})();
+</script>
+<noscript><p style="text-align:center;font-family:Verdana,sans-serif"><a href="en/">English</a> · <a href="es/">Español</a></p></noscript>
+
 
 
 <style>
@@ -71,6 +114,7 @@ section[id]{scroll-margin-top:24px}
 <meta property="og:url" content="https://eb1f.github.io/">
 <meta property="og:site_name" content="EB1F – Alex">
 <meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:image" content="https://eb1f.github.io/assets/eb1f-tarjeta-compartir.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EB1F – Alex, radioaficionado | DX y concursos internacionales">

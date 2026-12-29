@@ -2,21 +2,110 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://eb1f.github.io/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-AR" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-CL" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-VE" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-EC" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-GT" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-CU" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-BO" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-HN" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-PY" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-SV" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-NI" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-CR" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-PA" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-UY" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-PR" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-GQ" href="https://eb1f.github.io/es/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://eb1f.github.io/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eb1f.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-NZ" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eb1f.github.io/en/"/>
   </url>
   <url>
     <loc>https://eb1f.github.io/es/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-AR" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-CL" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-VE" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-EC" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-GT" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-CU" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-BO" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-HN" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-PY" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-SV" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-NI" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-CR" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-PA" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-UY" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-PR" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-GQ" href="https://eb1f.github.io/es/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-NZ" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eb1f.github.io/en/"/>
   </url>
   <url>
     <loc>https://eb1f.github.io/en/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-AR" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-CL" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-VE" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-EC" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-GT" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-CU" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-BO" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-HN" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-PY" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-SV" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-NI" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-CR" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-PA" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-UY" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-PR" href="https://eb1f.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="es-GQ" href="https://eb1f.github.io/es/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-NZ" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://eb1f.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eb1f.github.io/en/"/>
   </url>
 </urlset>
