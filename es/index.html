@@ -3466,4 +3466,56 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
 })();
 </script>
 <!-- EB1F SKED CHAT END -->
+
+<!-- EB1F EXTRAS START -->
+<style>
+#eb1fTools{position:fixed;top:10px;right:10px;z-index:9998;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:min(96vw,560px);font-family:Arial,sans-serif}
+#eb1fTools button,#eb1fTools input{background:rgba(10,25,47,.92);color:#fff;border:2px solid #ff8c1a;border-radius:10px;padding:7px 10px;font-weight:bold;box-sizing:border-box}
+#eb1fSearchResults{position:fixed;top:52px;right:10px;z-index:9999;width:min(92vw,420px);max-height:60vh;overflow:auto;background:#0a192f;color:#fff;border:2px solid #ff8c1a;border-radius:12px;padding:10px;display:none;box-sizing:border-box;overflow-wrap:anywhere}
+#eb1fSearchResults a{display:block;color:#ffd166;padding:7px;border-bottom:1px solid #335}
+.eb1fPanel{position:fixed;right:10px;bottom:76px;z-index:9998;width:min(94vw,460px);max-height:72vh;overflow:auto;background:rgba(8,20,38,.97);color:#fff;border:2px solid #ff8c1a;border-radius:16px;padding:14px;display:none;box-sizing:border-box;overflow-wrap:anywhere;font-family:Arial,sans-serif}
+.eb1fPanel h3{margin:0 0 10px;color:#ffd166}
+.eb1fVisit{display:inline-block;margin-left:10px;font-size:.55em;background:rgba(255,140,26,.18);border:1px solid #ff8c1a;border-radius:999px;padding:3px 9px;vertical-align:middle}
+html.eb1f-light body{background:#eef2f6!important;color:#14202e!important}
+html.eb1f-light section,html.eb1f-light header,html.eb1f-light .card{background:#fff!important;color:#14202e!important}
+html.eb1f-light p,html.eb1f-light li,html.eb1f-light td,html.eb1f-light th{color:#14202e!important}
+#eb1fLiveProp{border:2px solid #ff8c1a;border-radius:16px;padding:12px;margin:16px auto;max-width:760px;background:rgba(10,25,47,.75);color:#fff;box-sizing:border-box;overflow-wrap:anywhere;text-align:center}
+#eb1fLiveProp img{max-width:100%;height:auto}
+@media print{#eb1fTools,#eb1fSearchResults,.eb1fPanel,#eb1fChatToggle,#eb1fChatPanel,nav,.sidebar,#indice{display:none!important}body{background:#fff!important;color:#000!important}section{break-inside:avoid;background:#fff!important;color:#000!important}}
+</style>
+<div id="eb1fTools"><input id="eb1fSearch" type="search" placeholder="Buscar en la web…" aria-label="Buscar en la web…"><button id="eb1fTheme" type="button">☀️ Claro</button><button id="eb1fMapBtn" type="button">🗺️ Mapa SKED</button><button id="eb1fCalBtn" type="button">🏆 Concursos</button><button id="eb1fQslBtn" type="button">⬇️ QSL digital</button><button onclick="window.print()" type="button">🖨️ Imprimir estación</button></div>
+<div id="eb1fSearchResults"></div>
+<div class="eb1fPanel" id="eb1fMapPanel"><h3>🗺️ Mapa SKED</h3><p>Pulsa el mapa para marcar una cita SKED</p><svg id="eb1fSkedMap" viewBox="0 0 720 360" style="width:100%;background:#0b2a4a;border:2px solid #4da3ff;border-radius:12px;cursor:crosshair"><rect x="40" y="70" width="150" height="90" rx="30" fill="#1d5c38"/><rect x="150" y="190" width="90" height="120" rx="30" fill="#1d5c38"/><rect x="320" y="60" width="120" height="80" rx="25" fill="#2e7d4f"/><rect x="330" y="150" width="110" height="120" rx="30" fill="#8a6d1d"/><rect x="450" y="55" width="220" height="110" rx="35" fill="#1d5c38"/><rect x="560" y="230" width="110" height="70" rx="25" fill="#8a6d1d"/><circle cx="345" cy="92" r="7" fill="#ff8c1a" stroke="#fff" stroke-width="2"/><text x="360" y="88" fill="#fff" font-size="16" font-weight="bold">EB1F · IN52MO</text><g id="eb1fSkedPoints"></g></svg><ul id="eb1fSkedList"></ul></div>
+<div class="eb1fPanel" id="eb1fCalPanel"><h3>Próximos concursos</h3><div id="eb1fContests"></div></div>
+<script>
+(function(){
+var L='es';
+// propagación en vivo en portada
+var hero=document.querySelector('header'); if(hero&&!document.getElementById('eb1fLiveProp')){var d=document.createElement('div');d.id='eb1fLiveProp';d.innerHTML='<h3 style="color:#ffd166;margin:0 0 8px">Propagación en vivo · <span id="eb1fUtc"></span> UTC</h3><a href="https://www.hamqsl.com/solar.html" target="_blank" rel="noopener"><img src="https://www.hamqsl.com/solar101vhf.php" alt="Propagación en vivo"></a>';hero.appendChild(d);setInterval(function(){var e=document.getElementById('eb1fUtc');if(e)e.textContent=new Date().toISOString().slice(11,19)},1000);}
+// tema
+var th=document.getElementById('eb1fTheme');function setTheme(light){document.documentElement.classList.toggle('eb1f-light',light);th.textContent=light?'🌙 Oscuro':'☀️ Claro';try{localStorage.eb1fTheme=light?'light':'dark'}catch(e){}} setTheme(localStorage.eb1fTheme==='light');th.onclick=function(){setTheme(!document.documentElement.classList.contains('eb1f-light'))};
+// buscador
+var inp=document.getElementById('eb1fSearch'),res=document.getElementById('eb1fSearchResults'),secs=[].slice.call(document.querySelectorAll('section[id],header[id]'));
+inp.oninput=function(){var q=inp.value.trim().toLowerCase();if(q.length<2){res.style.display='none';return}var out=[];secs.forEach(function(s){var tx=s.innerText||'';var i=tx.toLowerCase().indexOf(q);if(i>-1){var h=s.querySelector('h2,h1');out.push('<a href="#'+s.id+'"><b>'+(h?h.innerText:s.id)+'</b><br><small>'+tx.slice(Math.max(0,i-40),i+90).replace(/</g,'&lt;')+'…</small></a>')}});res.innerHTML=out.slice(0,12).join('')||'<p>—</p>';res.style.display='block'};
+res.onclick=function(){res.style.display='none'};
+// contador por apartado (local)
+var counts={};try{counts=JSON.parse(localStorage.eb1fVisits||'{}')}catch(e){}
+var seen={};var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!seen[en.target.id]){seen[en.target.id]=1;counts[en.target.id]=(counts[en.target.id]||0)+1;try{localStorage.eb1fVisits=JSON.stringify(counts)}catch(e){}var h=en.target.querySelector('h2');if(h&&!h.querySelector('.eb1fVisit')){var b=document.createElement('span');b.className='eb1fVisit';b.textContent='👁 '+counts[en.target.id]+' visitas en este navegador';h.appendChild(b)}}})},{threshold:.25});secs.forEach(function(s){io.observe(s)});
+// paneles
+function toggle(id){var p=document.getElementById(id);p.style.display=p.style.display==='block'?'none':'block'}
+document.getElementById('eb1fMapBtn').onclick=function(){toggle('eb1fMapPanel')};
+document.getElementById('eb1fCalBtn').onclick=function(){toggle('eb1fCalPanel')};
+// mapa SKED
+var pts=[];try{pts=JSON.parse(localStorage.eb1fSked||'[]')}catch(e){}
+function drawPts(){var g=document.getElementById('eb1fSkedPoints'),ul=document.getElementById('eb1fSkedList');g.innerHTML=pts.map(function(p){return '<circle cx="'+p.x+'" cy="'+p.y+'" r="6" fill="#ffd166" stroke="#fff" stroke-width="2"/>'}).join('');ul.innerHTML=pts.map(function(p){return '<li>'+p.t.replace(/</g,'&lt;')+'</li>'}).join('')}
+drawPts();document.getElementById('eb1fSkedMap').onclick=function(ev){var r=this.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*720,y=(ev.clientY-r.top)/r.height*360;var t=prompt('Indicativo / frecuencia');if(!t)return;pts.push({x:Math.round(x),y:Math.round(y),t:t});try{localStorage.eb1fSked=JSON.stringify(pts)}catch(e){}drawPts()};
+// concursos con cuenta atrás (fechas anuales aprox. último fin de semana)
+function lastSat(y,m){var d=new Date(Date.UTC(y,m+1,0));while(d.getUTCDay()!==6)d.setUTCDate(d.getUTCDate()-1);return d}
+function contests(){var now=new Date(),y=now.getUTCFullYear(),list=[['CQ WW SSB',lastSat(y,9)],['CQ WW CW',lastSat(y,10)],['ARRL 10m',new Date(Date.UTC(y,11,13))],['CQ WPX SSB',lastSat(y,2)],['IARU HF',new Date(Date.UTC(y,6,11))],['CQ WW RTTY',lastSat(y,8)]];list=list.map(function(c){if(c[1]<now)c[1]=new Date(Date.UTC(c[1].getUTCFullYear()+1,c[1].getUTCMonth(),c[1].getUTCDate()));return c}).sort(function(a,b){return a[1]-b[1]});document.getElementById('eb1fContests').innerHTML=list.map(function(c){var ms=c[1]-now,dd=Math.floor(ms/864e5),hh=Math.floor(ms/36e5)%24,mm=Math.floor(ms/6e4)%60;return '<p style="border:1px solid #ff8c1a;border-radius:10px;padding:9px"><b>'+c[0]+'</b><br>'+c[1].toISOString().slice(0,10)+' UTC · ⏳ '+dd+'d '+hh+'h '+mm+'m</p>'}).join('')}
+contests();setInterval(contests,60000);
+// QSL digital descargable
+document.getElementById('eb1fQslBtn').onclick=function(){var c=document.createElement('canvas');c.width=1200;c.height=700;var x=c.getContext('2d');var g=x.createLinearGradient(0,0,1200,700);g.addColorStop(0,'#081426');g.addColorStop(1,'#12365e');x.fillStyle=g;x.fillRect(0,0,1200,700);x.strokeStyle='#ff8c1a';x.lineWidth=10;x.strokeRect(25,25,1150,650);x.textAlign='center';x.fillStyle='#ff8c1a';x.font='bold 150px Arial';x.fillText('EB-1-F',600,220);x.fillStyle='#fff';x.font='bold 54px Arial';x.fillText('Alex · IN52MO',600,320);x.font='38px Arial';x.fillText('Spanish Amateur Radio Station',600,400);x.fillText('DX & Contesting · 160 m – 432 MHz',600,470);x.fillStyle='#ffd166';x.font='bold 44px Arial';x.fillText('73 & Good DX!',600,580);var a=document.createElement('a');a.download='QSL-EB1F.png';a.href=c.toDataURL('image/png');a.click()};
+})();
+</script>
+<!-- EB1F EXTRAS END -->
 </body></html>
