@@ -3579,11 +3579,15 @@ root.querySelector('.logdx-map').addEventListener('click',function(e){
 <script id="eb1f-skedchat-js">
 (function(){
 'use strict';
-/* EB1F SKED CHAT v2: sin registro, sin SDK ni librerias externas.
-   Transporte principal: PubNub (claves publicas "demo" de su tutorial oficial)
-   por REST/long-poll HTTPS, que funciona desde GitHub Pages.
-   Transporte paralelo de reserva: MQTT 3.1.1 minimo sobre WebSocket nativo
-   contra brokers publicos gratuitos. Los mensajes se deduplican por uid. */
+/* EB1F SKED CHAT v3: sin registro, sin SDK ni librerias externas.
+   Diagnostico v2: publicar en PubNub (claves demo) funcionaba y los mensajes
+   quedaban en el historial, pero el long-poll de suscripcion devolvia siempre
+   vacio y el historial se parseaba mal (j.messages no existe: la respuesta
+   v3 es {channels:{canal:[{message,timetoken}]}}), asi que nada cruzaba.
+   Transporte principal ahora: publicar + sondear el historial PubNub cada
+   2,5 s (HTTPS, funciona desde GitHub Pages). Transporte instantaneo en
+   paralelo: MQTT 3.1.1 minimo sobre WebSocket nativo contra brokers
+   publicos gratuitos. Los mensajes se deduplican por uid. */
 var box=document.getElementById('eb1fChat'),msgs=document.getElementById('eb1fChatMsgs'),
     statusEl=document.getElementById('eb1fChatStatus'),toggle=document.getElementById('eb1fChatToggle'),
     nick=document.getElementById('eb1fChatNick'),text=document.getElementById('eb1fChatText');
@@ -3609,7 +3613,7 @@ function beep(){
     });
   }catch(e){}
 }
-document.addEventListener('pointerdown',function(){try{if(audio&&audio.state==='suspended')audio.resume();}catch(e){}},{passive:true});
+document.addEventListener('pointerdown',function(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();}catch(e){}},{passive:true});
 toggle.onclick=function(){
   box.classList.toggle('open');unread=0;toggle.textContent='💬 SKED CHAT';
   if(box.classList.contains('open')){msgs.scrollTop=msgs.scrollHeight;text.focus();}
@@ -3647,31 +3651,18 @@ function pnPublish(m,tries){
     pnOnline=false;setStatus();return false;
   });
 }
-function pnHistory(){
+var pnFirst=true,pnPolling=false;
+function pnPoll(){
+  if(pnPolling)return;pnPolling=true;
   fetch(PN+'/v3/history/sub-key/demo/channel/'+PN_CH+'?max=30&uuid='+encodeURIComponent(myId),{cache:'no-store'})
-  .then(function(r){return r.ok?r.json():null;})
-  .then(function(j){
-    if(j&&Array.isArray(j.messages))j.messages.forEach(function(x){if(x&&x.message)add(x.message,x.message.id===myId,true);});
-  }).catch(function(){});
-}
-function pnSubscribe(tt,backoff){
-  var url=PN+'/v2/subscribe/demo/'+PN_CH+'/0?timetoken='+encodeURIComponent(tt||'0')+'&uuid='+encodeURIComponent(myId);
-  var ctrl=('AbortController' in window)?new AbortController():null;
-  var timer=ctrl?setTimeout(function(){ctrl.abort();},40000):null;
-  fetch(url,{cache:'no-store',signal:ctrl?ctrl.signal:undefined})
-  .then(function(r){if(timer)clearTimeout(timer);if(!r.ok)throw new Error('pnsub '+r.status);return r.json();})
+  .then(function(r){if(!r.ok)throw new Error('pnhist '+r.status);return r.json();})
   .then(function(j){
     pnOnline=true;setStatus();
-    var next=tt;
-    if(j&&j.t&&j.t.t)next=j.t.t;
-    if(j&&Array.isArray(j.m))j.m.forEach(function(x){if(x&&x.d)add(x.d,x.d.id===myId,false);});
-    else if(Array.isArray(j)&&Array.isArray(j[0])){j[0].forEach(function(m){add(m,m&&m.id===myId,false);});if(j[1])next=j[1];}
-    pnSubscribe(next||'0',1000);
-  })
-  .catch(function(){
-    if(timer)clearTimeout(timer);pnOnline=false;setStatus();
-    setTimeout(function(){pnSubscribe(tt,Math.min((backoff||1000)*2,15000));},backoff||1000);
-  });
+    var list=(j&&j.channels&&Array.isArray(j.channels[PN_CH]))?j.channels[PN_CH]:[];
+    list.forEach(function(x){if(x&&x.message)add(x.message,x.message.id===myId,pnFirst);});
+    pnFirst=false;
+  }).catch(function(){pnOnline=false;setStatus();})
+  .then(function(){pnPolling=false;});
 }
 
 /* ---------- MQTT minimo nativo (reserva, sin libreria) ---------- */
@@ -3683,10 +3674,13 @@ function encRL(n){var o=[];do{var b=n%128;n=Math.floor(n/128);if(n>0)b|=128;o.pu
 function encStr(s){var b=new TextEncoder().encode(s);return [b.length>>8,b.length&255].concat(Array.prototype.slice.call(b));}
 function packet(type,body){return new Uint8Array([type].concat(encRL(body.length),body));}
 function mqttSend(bytes){if(ws&&ws.readyState===1)ws.send(bytes);}
-function mqttPublish(m){
-  if(!ws||ws.readyState!==1||!mqttOnline)return false;
-  var payload=Array.prototype.slice.call(new TextEncoder().encode(JSON.stringify(m)));
-  mqttSend(packet(0x30,encStr(MQTT_TOPIC).concat(payload)));return true;
+function mqttPublish(m,tries){
+  if(ws&&ws.readyState===1&&mqttOnline){
+    var payload=Array.prototype.slice.call(new TextEncoder().encode(JSON.stringify(m)));
+    mqttSend(packet(0x30,encStr(MQTT_TOPIC).concat(payload)));return true;
+  }
+  if(tries>0)setTimeout(function(){mqttPublish(m,tries-1);},1500);
+  return false;
 }
 function handlePacket(type,body){
   if(type===2){ /* CONNACK */
@@ -3694,7 +3688,7 @@ function handlePacket(type,body){
       mqttOnline=true;setStatus();clearTimeout(connTimer);
       mqttSend(packet(0x82,[0,1].concat(encStr(MQTT_TOPIC),[0])));
       clearInterval(pingTimer);pingTimer=setInterval(function(){mqttSend(new Uint8Array([0xc0,0]));},45000);
-    }else{mqttNext();}
+    }else{mqttNext(ws);}
   }else if(type===3){ /* PUBLISH */
     if(body.length<2)return;
     var tl=(body[0]<<8)|body[1],pos=2+tl,qos=(body._qos||0);
@@ -3712,25 +3706,28 @@ function feedData(chunk){
     wsBuf=wsBuf.slice(idx+rl);handlePacket(type,body);
   }
 }
-function mqttNext(){
+function mqttNext(sock){
+  if(sock&&ws!==sock)return; /* socket viejo: ignorar */
   mqttOnline=false;setStatus();clearTimeout(connTimer);clearInterval(pingTimer);
-  try{if(ws){ws.onclose=null;ws.close();}}catch(e){}
-  bi=(bi+1)%brokers.length;setTimeout(mqttConnect,1500);
+  try{if(ws){ws.onopen=ws.onmessage=ws.onerror=ws.onclose=null;ws.close();}}catch(e){}
+  ws=null;bi=(bi+1)%brokers.length;setTimeout(mqttConnect,1500);
 }
 function mqttConnect(){
-  try{ws=new WebSocket(brokers[bi],['mqtt']);}catch(e){mqttNext();return;}
-  ws.binaryType='arraybuffer';wsBuf=new Uint8Array(0);
-  clearTimeout(connTimer);connTimer=setTimeout(function(){if(!mqttOnline)mqttNext();},8000);
-  ws.onopen=function(){
+  if(ws&&(ws.readyState===0||ws.readyState===1))return;
+  var sock;try{sock=new WebSocket(brokers[bi],['mqtt']);}catch(e){bi=(bi+1)%brokers.length;setTimeout(mqttConnect,1500);return;}
+  ws=sock;sock.binaryType='arraybuffer';wsBuf=new Uint8Array(0);
+  clearTimeout(connTimer);connTimer=setTimeout(function(){if(ws===sock&&!mqttOnline)mqttNext(sock);},8000);
+  sock.onopen=function(){
+    if(ws!==sock)return;
     var vh=[0,4,77,81,84,84,4,2,0,60]; /* MQTT, nivel 4, clean session, keepalive 60 */
-    mqttSend(packet(0x10,vh.concat(encStr(myId+'-'+bi))));
+    sock.send(packet(0x10,vh.concat(encStr(myId+'-'+bi))));
   };
-  ws.onmessage=function(ev){feedData(new Uint8Array(ev.data));};
-  ws.onerror=function(){if(!mqttOnline)mqttNext();};
-  ws.onclose=function(){if(mqttOnline){mqttOnline=false;setStatus();}setTimeout(mqttConnect,3000);};
+  sock.onmessage=function(ev){if(ws===sock)feedData(new Uint8Array(ev.data));};
+  sock.onerror=function(){if(ws===sock&&!mqttOnline)mqttNext(sock);};
+  sock.onclose=function(){if(ws!==sock)return;ws=null;if(mqttOnline){mqttOnline=false;setStatus();}clearTimeout(connTimer);clearInterval(pingTimer);setTimeout(mqttConnect,3000);};
 }
 
-setStatus();pnHistory();pnSubscribe('0',1000);mqttConnect();
+setStatus();pnPoll();setInterval(pnPoll,2500);mqttConnect();
 
 document.getElementById('eb1fChatForm').onsubmit=function(e){
   e.preventDefault();
@@ -3738,9 +3735,10 @@ document.getElementById('eb1fChatForm').onsubmit=function(e){
   try{localStorage.setItem('eb1fChatNick',n);}catch(err){}
   var m={id:myId,uid:myId+'-'+Date.now(),nick:n.slice(0,24),text:v.slice(0,300),ts:Date.now()};
   add(m,true,false);text.value='';
-  var sentMqtt=mqttPublish(m);
+  mqttPublish(m,8);
   pnPublish(m,2).then(function(ok){
-    if(!ok&&!sentMqtt)statusEl.textContent='● '+(en?'No connection — message not sent':'Sin conexión — mensaje no enviado');
+    if(ok)setTimeout(pnPoll,700);
+    else if(!mqttOnline)statusEl.textContent='● '+(en?'No connection — message not sent':'Sin conexión — mensaje no enviado');
   });
 };
 })();
@@ -3799,7 +3797,7 @@ html.eb1f-light section p,html.eb1f-light section li,html.eb1f-light section td,
 </style>
 <div id="eb1fTools"><input id="eb1fSearch" type="search" placeholder="Search the site…" aria-label="Search the site…"><button id="eb1fTheme" type="button">☀️ Light</button><button id="eb1fMapBtn" type="button">🗺️ SKED map</button><button id="eb1fCalBtn" type="button">🏆 Contests</button><button id="eb1fQslBtn" type="button">⬇️ Digital QSL</button><button onclick="window.print()" type="button">🖨️ Print station</button></div>
 <div id="eb1fSearchResults"></div>
-<div class="eb1fPanel" id="eb1fMapPanel"><h3>🗺️ SKED map</h3><p>Click the map to mark a SKED</p><svg id="eb1fSkedMap" viewBox="0 0 1000 500" role="img" aria-label="SKED" style="width:100%;height:auto;display:block;background:linear-gradient(180deg,#062a4d,#041a33);border:2px solid #4da3ff;border-radius:12px;cursor:crosshair;box-sizing:border-box"><line x1="0" y1="0" x2="0" y2="500" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="50" y1="0" x2="50" y2="500" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="100" y1="0" x2="100" y2="500" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="150" y1="0" x2="150" y2="500" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="200" y1="0" x2="200" y2="500" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="250" y1="0" x2="250" y2="500" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="300" y1="0" x2="300" y2="500" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="350" y1="0" x2="350" y2="500" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="400" y1="0" x2="400" y2="500" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="450" y1="0" x2="450" y2="500" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="500" y1="0" x2="500" y2="500" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="550" y1="0" x2="550" y2="500" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="600" y1="0" x2="600" y2="500" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="650" y1="0" x2="650" y2="500" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="700" y1="0" x2="700" y2="500" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="750" y1="0" x2="750" y2="500" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="800" y1="0" x2="800" y2="500" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="850" y1="0" x2="850" y2="500" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="900" y1="0" x2="900" y2="500" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="950" y1="0" x2="950" y2="500" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="1000" y1="0" x2="1000" y2="500" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="0" y1="0" x2="1000" y2="0" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="0" y1="50" x2="1000" y2="50" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="0" y1="100" x2="1000" y2="100" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="0" y1="150" x2="1000" y2="150" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="0" y1="200" x2="1000" y2="200" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="0" y1="250" x2="1000" y2="250" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="0" y1="300" x2="1000" y2="300" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="0" y1="350" x2="1000" y2="350" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="0" y1="400" x2="1000" y2="400" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="0" y1="450" x2="1000" y2="450" stroke="rgba(120,190,255,.18)" stroke-width="1"/><line x1="0" y1="500" x2="1000" y2="500" stroke="rgba(120,190,255,.18)" stroke-width="1"/><path d="M28 118 L55 92 L92 78 L128 62 L168 55 L205 48 L238 58 L262 72 L285 66 L305 82 L292 98 L308 112 L296 128 L278 124 L268 140 L250 138 L238 154 L252 168 L240 184 L224 178 L210 192 L196 184 L188 202 L172 214 L158 202 L146 216 L132 204 L118 214 L104 196 L88 190 L76 172 L58 160 L42 142 Z" fill="#2e6b46" stroke="#9fd8ae" stroke-width="1.4" stroke-linejoin="round"/><path d="M292 42 L330 34 L356 48 L348 72 L318 82 L296 68 Z" fill="#2e6b46" stroke="#9fd8ae" stroke-width="1.4" stroke-linejoin="round"/><path d="M196 252 L224 238 L252 246 L272 268 L282 296 L272 330 L256 372 L240 416 L226 452 L214 420 L206 378 L196 336 L186 296 L186 268 Z" fill="#2e6b46" stroke="#9fd8ae" stroke-width="1.4" stroke-linejoin="round"/><path d="M452 92 L466 74 L486 66 L502 54 L524 58 L536 74 L552 70 L566 84 L556 98 L566 110 L548 118 L536 108 L524 122 L512 112 L500 126 L488 114 L474 124 L462 110 L450 106 Z" fill="#2e6b46" stroke="#9fd8ae" stroke-width="1.4" stroke-linejoin="round"/><path d="M446 84 L458 74 L464 88 L454 100 L444 96 Z" fill="#2e6b46" stroke="#9fd8ae" stroke-width="1.4" stroke-linejoin="round"/><path d="M462 168 L492 152 L528 152 L556 166 L574 192 L566 224 L576 252 L560 292 L542 336 L522 368 L504 340 L490 300 L474 262 L458 226 L452 192 Z" fill="#2e6b46" stroke="#9fd8ae" stroke-width="1.4" stroke-linejoin="round"/><path d="M566 84 L606 58 L656 44 L716 40 L782 48 L838 62 L872 84 L856 104 L876 120 L848 132 L824 120 L806 142 L788 128 L772 152 L748 142 L730 166 L706 150 L688 172 L664 154 L642 168 L624 146 L600 150 L584 128 L566 112 Z" fill="#2e6b46" stroke="#9fd8ae" stroke-width="1.4" stroke-linejoin="round"/><path d="M646 168 L674 160 L690 184 L678 222 L660 238 L648 204 Z" fill="#2e6b46" stroke="#9fd8ae" stroke-width="1.4" stroke-linejoin="round"/><path d="M716 176 L744 168 L756 196 L738 232 L722 206 Z" fill="#2e6b46" stroke="#9fd8ae" stroke-width="1.4" stroke-linejoin="round"/><path d="M842 118 L862 102 L876 112 L858 136 L844 132 Z" fill="#2e6b46" stroke="#9fd8ae" stroke-width="1.4" stroke-linejoin="round"/><path d="M700 262 L748 252 L800 260 L846 276 L800 288 L742 282 L704 276 Z" fill="#2e6b46" stroke="#9fd8ae" stroke-width="1.4" stroke-linejoin="round"/><path d="M778 318 L824 300 L868 308 L884 340 L862 372 L812 378 L782 356 Z" fill="#2e6b46" stroke="#9fd8ae" stroke-width="1.4" stroke-linejoin="round"/><path d="M918 392 L944 378 L952 392 L926 414 Z" fill="#2e6b46" stroke="#9fd8ae" stroke-width="1.4" stroke-linejoin="round"/><text x="150" y="130" fill="rgba(255,255,255,.92)" font-size="15" font-weight="bold" text-anchor="middle" style="paint-order:stroke" stroke="rgba(0,20,40,.85)" stroke-width="3">NORTH AMERICA</text><text x="232" y="320" fill="rgba(255,255,255,.92)" font-size="15" font-weight="bold" text-anchor="middle" style="paint-order:stroke" stroke="rgba(0,20,40,.85)" stroke-width="3">SOUTH AMERICA</text><text x="505" y="96" fill="rgba(255,255,255,.92)" font-size="15" font-weight="bold" text-anchor="middle" style="paint-order:stroke" stroke="rgba(0,20,40,.85)" stroke-width="3">EUROPE</text><text x="516" y="248" fill="rgba(255,255,255,.92)" font-size="15" font-weight="bold" text-anchor="middle" style="paint-order:stroke" stroke="rgba(0,20,40,.85)" stroke-width="3">AFRICA</text><text x="712" y="104" fill="rgba(255,255,255,.92)" font-size="15" font-weight="bold" text-anchor="middle" style="paint-order:stroke" stroke="rgba(0,20,40,.85)" stroke-width="3">ASIA</text><text x="830" y="344" fill="rgba(255,255,255,.92)" font-size="15" font-weight="bold" text-anchor="middle" style="paint-order:stroke" stroke="rgba(0,20,40,.85)" stroke-width="3">OCEANIA</text><text x="120" y="250" fill="rgba(255,255,255,.92)" font-size="15" font-weight="bold" text-anchor="middle" style="paint-order:stroke" stroke="rgba(0,20,40,.85)" stroke-width="3">Pacific Ocean</text><text x="392" y="262" fill="rgba(255,255,255,.92)" font-size="15" font-weight="bold" text-anchor="middle" style="paint-order:stroke" stroke="rgba(0,20,40,.85)" stroke-width="3">Atlantic Ocean</text><text x="660" y="292" fill="rgba(255,255,255,.92)" font-size="15" font-weight="bold" text-anchor="middle" style="paint-order:stroke" stroke="rgba(0,20,40,.85)" stroke-width="3">Indian Ocean</text><text x="482" y="138" fill="rgba(255,255,255,.92)" font-size="15" font-weight="bold" text-anchor="middle" style="paint-order:stroke" stroke="rgba(0,20,40,.85)" stroke-width="3">Spain</text><g id="eb1fSkedArcs" fill="none" stroke="#ffd166" stroke-width="2" stroke-dasharray="6 4" opacity=".9"></g><circle cx="475" cy="132" r="16" fill="none" stroke="#ff8c1a" stroke-width="2" opacity=".8"><animate attributeName="r" values="8;22" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2s" repeatCount="indefinite"/></circle><circle cx="475" cy="132" r="7" fill="#ff8c1a" stroke="#fff" stroke-width="2"/><g><rect x="486" y="106" width="150" height="30" rx="7" fill="rgba(3,18,38,.92)" stroke="#ff8c1a"/><text x="561" y="126" fill="#fff" font-size="16" font-weight="bold" text-anchor="middle">EB1F · IN52MO</text></g><g id="eb1fSkedPoints"></g><g><rect x="14" y="448" width="330" height="38" rx="8" fill="rgba(3,18,38,.92)" stroke="#4da3ff"/><circle cx="36" cy="467" r="6" fill="#ffd166" stroke="#fff" stroke-width="2"/><text x="50" y="473" fill="#fff" font-size="15">EB1F · IN52MO — SKED appointment</text></g></svg><ul id="eb1fSkedList"></ul></div>
+<div class="eb1fPanel" id="eb1fMapPanel" style="width:min(97vw,1020px);max-height:90vh"><h3>🗺️ SKED map</h3><p>Real world map in PSK Reporter style: named continents, oceans and countries, with zoom and pan. Add a SKED by its Maidenhead locator and the arc from EB1F · IN52MO will be drawn.</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"><input id="eb1fSkedText" type="text" placeholder="Callsign / frequency / UTC time" style="flex:2 1 220px;min-width:0;padding:10px;border-radius:10px;border:2px solid #ff8c1a;box-sizing:border-box"><input id="eb1fSkedLoc" type="text" maxlength="6" placeholder="Locator (e.g. JO62)" style="flex:1 1 130px;min-width:0;padding:10px;border-radius:10px;border:2px solid #ff8c1a;box-sizing:border-box;text-transform:uppercase"><button id="eb1fSkedAdd" type="button" style="padding:10px 14px;border-radius:10px;border:2px solid #ff8c1a;background:#ff8c1a;color:#111;font-weight:bold;cursor:pointer">➕ Add SKED</button><button id="eb1fSkedClear" type="button" style="padding:10px 14px;border-radius:10px;border:2px solid #4da3ff;background:transparent;color:inherit;font-weight:bold;cursor:pointer">🗑️ Clear SKEDs</button></div><div id="eb1fSkedMap" role="img" aria-label="SKED" style="width:100%;height:min(62vh,560px);min-height:380px;border:2px solid #4da3ff;border-radius:12px;overflow:hidden;box-sizing:border-box;background:#dcebf7"></div><div id="eb1fSkedFallback" hidden style="border:2px solid #ff8c1a;border-radius:12px;padding:12px;margin-top:10px">Map unavailable in this browser; SKEDs remain in the list below.</div><p style="border:2px solid #4da3ff;border-radius:10px;padding:8px 12px;margin:10px 0;box-sizing:border-box;overflow-wrap:anywhere">● EB1F · IN52MO &nbsp; ● SKED appointment &nbsp; — propagation arc (great circle)</p><ul id="eb1fSkedList"></ul></div>
 <div class="eb1fPanel" id="eb1fCalPanel"><h3>Upcoming contests</h3><div id="eb1fContests"></div></div>
 <script>
 (function(){
@@ -3819,10 +3817,37 @@ var seen={};var io=new IntersectionObserver(function(es){es.forEach(function(en)
 function toggle(id){var p=document.getElementById(id);p.style.display=p.style.display==='block'?'none':'block'}
 document.getElementById('eb1fMapBtn').onclick=function(){toggle('eb1fMapPanel')};
 document.getElementById('eb1fCalBtn').onclick=function(){toggle('eb1fCalPanel')};
-// mapa SKED
-var pts=[];try{pts=JSON.parse(localStorage.eb1fSked||'[]')}catch(e){}
-function drawPts(){var g=document.getElementById('eb1fSkedPoints'),a=document.getElementById('eb1fSkedArcs'),ul=document.getElementById('eb1fSkedList');function X(p){return p.x<=720&&p.y<=360?p.x*1000/720:p.x}function Y(p){return p.x<=720&&p.y<=360?p.y*500/360:p.y}g.innerHTML=pts.map(function(p){return '<circle cx="'+X(p)+'" cy="'+Y(p)+'" r="7" fill="#ffd166" stroke="#fff" stroke-width="2"><title>'+p.t.replace(/</g,'&lt;')+'</title></circle>'}).join('');if(a)a.innerHTML=pts.map(function(p){var x=X(p),y=Y(p),mx=(475+x)/2,my=Math.min(132,y)-Math.max(30,Math.abs(x-475)/4);return '<path d="M475 132 Q'+mx+' '+my+' '+x+' '+y+'"/>'}).join('');ul.innerHTML=pts.map(function(p){return '<li>'+p.t.replace(/</g,'&lt;')+'</li>'}).join('')}
-drawPts();document.getElementById('eb1fSkedMap').onclick=function(ev){var r=this.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*1000,y=(ev.clientY-r.top)/r.height*500;var t=prompt('Callsign / frequency');if(!t)return;pts.push({x:Math.round(x),y:Math.round(y),t:t});try{localStorage.eb1fSked=JSON.stringify(pts)}catch(e){}drawPts()};
+// mapa SKED estilo PSK Reporter (mapa real HatchMaps, zoom, arcos great-circle)
+(function(){
+var HOME={lat:42.604,lng:-8.958},pts=[];
+try{pts=JSON.parse(localStorage.eb1fSkedV2||'null')||[]}catch(e){pts=[]}
+if(!pts.length){try{var old=JSON.parse(localStorage.eb1fSked||'[]');pts=old.filter(function(p){return isFinite(p.x)&&isFinite(p.y)}).map(function(p){var x=p.x<=720&&p.y<=360?p.x*1000/720:p.x,y=p.x<=720&&p.y<=360?p.y*500/360:p.y;return{lat:90-y/500*180,lng:x/1000*360-180,t:p.t||''}})}catch(e){}}
+function esc(x){return String(x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function save(){try{localStorage.eb1fSkedV2=JSON.stringify(pts)}catch(e){}}
+function loc2ll(loc){loc=String(loc||'').trim().toUpperCase();if(!/^[A-R]{2}[0-9]{2}([A-X]{2})?$/.test(loc))return null;var lng=(loc.charCodeAt(0)-65)*20-180+(+loc[2])*2,lat=(loc.charCodeAt(1)-65)*10-90+(+loc[3]);if(loc.length===6){lng+=(loc.charCodeAt(4)-65)*(2/24)+1/24;lat+=(loc.charCodeAt(5)-65)*(1/24)+0.5/24}else{lng+=1;lat+=0.5}return{lat:lat,lng:lng}}
+function gc(a,b){var r=Math.PI/180,la1=a.lat*r,lo1=a.lng*r,la2=b.lat*r,lo2=b.lng*r,d=2*Math.asin(Math.sqrt(Math.pow(Math.sin((la2-la1)/2),2)+Math.cos(la1)*Math.cos(la2)*Math.pow(Math.sin((lo2-lo1)/2),2)));if(!d)return[[a.lng,a.lat],[b.lng,b.lat]];var out=[],seg=[],prev=null;for(var i=0;i<=72;i++){var f=i/72,A=Math.sin((1-f)*d)/Math.sin(d),B=Math.sin(f*d)/Math.sin(d),x=A*Math.cos(la1)*Math.cos(lo1)+B*Math.cos(la2)*Math.cos(lo2),y=A*Math.cos(la1)*Math.sin(lo1)+B*Math.cos(la2)*Math.sin(lo2),z=A*Math.sin(la1)+B*Math.sin(la2),lat=Math.atan2(z,Math.sqrt(x*x+y*y))/r,lng=Math.atan2(y,x)/r;if(prev!==null&&Math.abs(lng-prev)>180){out.push(seg);seg=[]}seg.push([lng,lat]);prev=lng}out.push(seg);return out}
+function drawList(){document.getElementById('eb1fSkedList').innerHTML=pts.map(function(p){return '<li>'+esc(p.t)+(p.loc?' · '+esc(p.loc):'')+'</li>'}).join('')}
+var mounted=false;
+function mount(){var el=document.getElementById('eb1fSkedMap');if(!el||el.offsetParent===null&&document.getElementById('eb1fMapPanel').style.display==='none')return;drawList();
+ if(!window.MapHelpers||!window.HatchMaps){el.hidden=true;document.getElementById('eb1fSkedFallback').hidden=false;return}
+ el.hidden=false;document.getElementById('eb1fSkedFallback').hidden=true;el.innerHTML='';
+ var places=[{label:'EB1F · IN52MO',lat:HOME.lat,lng:HOME.lng}].concat(pts.map(function(p){return{label:p.t,lat:p.lat,lng:p.lng}}));
+ var lines={type:'FeatureCollection',features:pts.map(function(p){return{type:'Feature',geometry:{type:'MultiLineString',coordinates:gc(HOME,p)},properties:{name:p.t}}})};
+ var points={type:'FeatureCollection',features:pts.map(function(p){return{type:'Feature',geometry:{type:'Point',coordinates:[p.lng,p.lat]},properties:{name:p.t}}})};
+ MapHelpers.mountMap(el,{places:places,
+  marker:function(place,i){return i===0?'<div title="EB1F · IN52MO" style="background:#ff8c1a;color:#111;border:2px solid #fff;border-radius:999px;padding:3px 9px;font:700 12px Arial;box-shadow:0 2px 8px rgba(0,0,0,.45);white-space:nowrap">EB1F · IN52MO</div>':'<div title="'+esc(place.label)+'" style="width:16px;height:16px;border-radius:50%;background:#ffd166;border:3px solid #b35400;box-shadow:0 1px 6px rgba(0,0,0,.5)"></div>'},
+  center:{lat:24,lng:8},zoom:1.15,minZoom:0,maxZoom:12,baseStyle:'light',
+  tooltip:function(f){return f.properties.name},
+  overlays:[
+   {id:'sked-arcs',data:lines,layers:[{id:'sked-arcs-glow',type:'line',source:'sked-arcs',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ff8c1a','line-width':6,'line-opacity':0.22,'line-blur':2}},{id:'sked-arcs-main',type:'line',source:'sked-arcs',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#e65100','line-width':2.4,'line-opacity':0.95}}]},
+   {id:'sked-points',data:points,layers:[{id:'sked-points-glow',type:'circle',source:'sked-points',paint:{'circle-radius':13,'circle-color':'#ffd166','circle-opacity':0.3,'circle-blur':0.6}},{id:'sked-points-main',type:'circle',source:'sked-points',paint:{'circle-radius':6,'circle-color':'#ffd166','circle-stroke-color':'#b35400','circle-stroke-width':2}}]}
+  ]},function(){el.hidden=true;document.getElementById('eb1fSkedFallback').hidden=false});
+ mounted=true}
+document.getElementById('eb1fMapBtn').addEventListener('click',function(){setTimeout(mount,80)});
+document.getElementById('eb1fSkedAdd').onclick=function(){var txt=document.getElementById('eb1fSkedText').value.trim(),loc=document.getElementById('eb1fSkedLoc').value.trim().toUpperCase();if(!txt||!loc){alert('Enter callsign/frequency and locator.');return}var ll=loc2ll(loc);if(!ll){alert('Invalid locator: use 4 or 6 characters, for example JO62 or JO62QM.');return}pts.push({lat:ll.lat,lng:ll.lng,t:txt,loc:loc});save();document.getElementById('eb1fSkedText').value='';document.getElementById('eb1fSkedLoc').value='';mount()};
+document.getElementById('eb1fSkedClear').onclick=function(){pts=[];save();mount()};
+drawList();
+})();
 // concursos con cuenta atrás (fechas anuales aprox. último fin de semana)
 function lastSat(y,m){var d=new Date(Date.UTC(y,m+1,0));while(d.getUTCDay()!==6)d.setUTCDate(d.getUTCDate()-1);return d}
 function contests(){var now=new Date(),y=now.getUTCFullYear(),list=[['CQ WW SSB',lastSat(y,9)],['CQ WW CW',lastSat(y,10)],['ARRL 10m',new Date(Date.UTC(y,11,13))],['CQ WPX SSB',lastSat(y,2)],['IARU HF',new Date(Date.UTC(y,6,11))],['CQ WW RTTY',lastSat(y,8)]];list=list.map(function(c){if(c[1]<now)c[1]=new Date(Date.UTC(c[1].getUTCFullYear()+1,c[1].getUTCMonth(),c[1].getUTCDate()));return c}).sort(function(a,b){return a[1]-b[1]});document.getElementById('eb1fContests').innerHTML=list.map(function(c){var ms=c[1]-now,dd=Math.floor(ms/864e5),hh=Math.floor(ms/36e5)%24,mm=Math.floor(ms/6e4)%60;return '<p style="border:1px solid #ff8c1a;border-radius:10px;padding:9px"><b>'+c[0]+'</b><br>'+c[1].toISOString().slice(0,10)+' UTC · ⏳ '+dd+'d '+hh+'h '+mm+'m</p>'}).join('')}
