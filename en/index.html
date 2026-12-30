@@ -4776,4 +4776,191 @@ if($('eb1fBeaconBand')){$('eb1fBeaconBand').addEventListener('change',beacon);be
 function logSearch(){var input=$('eb1fLogCall'),out=$('eb1fLogOut'),links=$('eb1fLogLinks');if(!input||!out||!links)return;var call=cleanCall(input.value);if(!call){out.textContent=L==='es'?'Escribe un indicativo para generar enlaces.':'Type a callsign to generate links.';links.innerHTML='';return}var q=encodeURIComponent(call);out.innerHTML=(L==='es'?'Buscar ':'Search ')+'<strong>'+esc(call)+'</strong> '+(L==='es'?'en los logbooks EB1F / EB1DJ:':'in the EB1F / EB1DJ logbooks:');links.innerHTML='<a class="btn" target="_blank" rel="noopener noreferrer" href="https://clublog.org/logsearch/EB1F?callsign='+q+'">Club Log EB1F ↗</a><a class="btn" target="_blank" rel="noopener noreferrer" href="https://clublog.org/logsearch/EB1DJ?callsign='+q+'">Club Log EB1DJ ↗</a><a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.hrdlog.net/log/EB1F">HRDLog EB1F ↗</a><a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.hrdlog.net/log/EB1DJ">HRDLog EB1DJ ↗</a><a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.qrz.com/db/'+q+'">QRZ '+esc(call)+' ↗</a>'}
 if($('eb1fLogCall'))$('eb1fLogCall').addEventListener('input',logSearch);
 })();</script>
+
+<!-- EB1F NO-OVERLAP FIX 2026-12-30 -->
+<style id="eb1f-no-overlap-fix">
+/* Texto siempre dentro de su recuadro; botones sin salirse */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+section,header,footer,.card,li,td,th,p,div{overflow-wrap:anywhere}
+button,a.btn,.btn,input,select,textarea{max-width:100%;min-width:0;overflow-wrap:anywhere;white-space:normal;line-height:1.2}
+img,iframe,video,canvas,svg{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto}
+pre,code{max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+#eb1fSoundPanel button{position:static!important;transform:none!important;margin:0!important}
+/* PC: índice izquierdo reservado, herramientas arriba sin tapar contenido, audio abajo */
+@media(min-width:901px){
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+ body:has(#eb1fTools){padding-top:88px!important;padding-bottom:calc(430px + env(safe-area-inset-bottom,0px))!important}
+ #eb1fIndexBar{display:none!important}
+ #eb1fTools{top:10px!important;right:14px!important;left:auto!important;max-width:calc(100vw - var(--eb1f-side,280px) - 28px)!important;max-height:68px;overflow:auto;z-index:2147482500!important}
+ #eb1fSearchResults{top:86px!important;right:14px!important;max-height:calc(100dvh - 180px)!important;z-index:2147482600!important}
+ #eb1fSoundPanel{left:calc(var(--eb1f-side,280px) + 14px)!important;right:14px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;max-width:none!important;flex-wrap:nowrap!important;z-index:2147483000!important}
+ #eb1fSoundPanel button{flex:1 1 0;min-height:44px}
+ #eb1fBackIndex{right:14px!important;bottom:calc(68px + env(safe-area-inset-bottom,0px))!important;min-height:44px!important;z-index:2147483001!important}
+ #eb1fAlertShortcut{right:14px!important;bottom:calc(124px + env(safe-area-inset-bottom,0px))!important;z-index:2147483002!important}
+ #eb1fChat{right:14px!important;bottom:calc(180px + env(safe-area-inset-bottom,0px))!important;z-index:2147483003!important}
+ #eb1fChat.open{right:242px!important;bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
+ #eb1fChatPanel{max-height:calc(100dvh - 190px);overflow:auto}
+ #eb1fToolStack{right:14px!important;bottom:calc(236px + env(safe-area-inset-bottom,0px))!important;gap:10px!important;z-index:2147483004!important}
+ .eb1fToolCatBtn{width:214px!important;min-height:44px}
+ .eb1fToolPanel{right:242px!important;bottom:calc(236px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100dvh - 330px)!important;z-index:2147483005!important}
+ #eb1fAlertWindow{right:242px!important;bottom:calc(124px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100dvh - 220px)!important;z-index:2147483005!important}
+ .eb1fPanel{right:14px!important;bottom:calc(68px + env(safe-area-inset-bottom,0px))!important;width:min(760px,calc(100vw - var(--eb1f-side,280px) - 28px))!important;max-height:calc(100dvh - 170px)!important;z-index:2147482600!important}
+ #eb1fMapPanel{width:min(1180px,calc(100vw - var(--eb1f-side,280px) - 28px))!important}
+}
+/* Móvil: índice arriba, herramientas debajo en una fila desplazable, audio abajo, pila derecha sin solapes */
+@media(max-width:900px){
+ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 140px)!important}
+ body{padding-top:calc(env(safe-area-inset-top,0px) + 72px)!important;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;padding-left:0!important}
+ body:has(#eb1fTools){padding-top:calc(env(safe-area-inset-top,0px) + 132px)!important;padding-bottom:calc(380px + env(safe-area-inset-bottom,0px))!important}
+ section[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 140px)!important}
+ #eb1fIndexBar{height:calc(env(safe-area-inset-top,0px) + 64px)!important;z-index:2147483647!important}
+ #eb1fTools{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 70px)!important;left:10px!important;right:10px!important;max-width:none!important;height:54px;max-height:54px;overflow-x:auto!important;overflow-y:hidden!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:6px!important;padding:4px;background:rgba(4,20,48,.96);border:2px solid #ff8c1a;border-radius:14px;z-index:2147483400!important;scrollbar-width:thin}
+ #eb1fTools>*{flex:0 0 auto!important;margin:0!important;min-height:40px}
+ #eb1fTools input{width:150px}
+ #eb1fSearchResults{top:calc(env(safe-area-inset-top,0px) + 132px)!important;left:10px!important;right:10px!important;width:auto!important;max-height:calc(100dvh - 230px)!important;z-index:2147483500!important}
+ #eb1fSidebar{display:none!important}
+ #eb1fSoundPanel{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:auto!important;gap:6px!important;left:10px!important;right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;max-width:none!important;z-index:2147483400!important}
+ #eb1fSoundPanel #eb1fSideToggle{display:none!important}
+ #eb1fSoundPanel button{grid-row:auto!important;width:100%!important;min-height:48px!important;padding:6px 3px!important;font-size:11px!important}
+ #eb1fBackIndex{right:10px!important;bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;min-height:40px!important;padding:9px 13px!important;font-size:13px!important;z-index:2147483401!important}
+ #eb1fAlertShortcut{right:10px!important;bottom:calc(120px + env(safe-area-inset-bottom,0px))!important;width:auto!important;z-index:2147483402!important}
+ #eb1fChat{right:10px!important;bottom:calc(168px + env(safe-area-inset-bottom,0px))!important;width:auto!important;z-index:2147483403!important}
+ #eb1fAlertShortcutBtn,#eb1fChatToggle{min-height:40px!important;padding:9px 14px!important;font-size:13px!important;max-width:calc(100vw - 20px)!important}
+ #eb1fToolStack{right:10px!important;bottom:calc(216px + env(safe-area-inset-bottom,0px))!important;gap:8px!important;z-index:2147483404!important}
+ .eb1fToolCatBtn{width:min(196px,calc(100vw - 20px))!important;min-height:40px;padding:9px 12px!important;font-size:13px!important}
+ /* Ventanas abiertas: entre herramientas y audio, con scroll interno; la pila se oculta para que nada quede tapado */
+ .eb1fToolPanel,#eb1fAlertWindow,.eb1fPanel{left:10px!important;right:10px!important;width:auto!important;top:calc(env(safe-area-inset-top,0px) + 132px)!important;bottom:auto!important;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 210px)!important;overflow:auto!important;z-index:2147483600!important}
+ #eb1fChat.open{left:10px!important;right:10px!important;width:auto!important;bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;z-index:2147483600!important}
+ #eb1fChatPanel{max-height:calc(100dvh - 260px);overflow:auto}
+ #eb1fChatMsgs{height:min(240px,32dvh)!important}
+ body:has(#eb1fChat.open) #eb1fToolStack,body:has(#eb1fChat.open) #eb1fAlertShortcut,body:has(#eb1fChat.open) #eb1fBackIndex,
+ body:has(#eb1fAlertWindow:not([hidden])) #eb1fToolStack,body:has(#eb1fAlertWindow:not([hidden])) #eb1fChat,body:has(#eb1fAlertWindow:not([hidden])) #eb1fBackIndex,
+ body:has(.eb1fToolPanel:not([hidden])) #eb1fToolStack,body:has(.eb1fToolPanel:not([hidden])) #eb1fChat,body:has(.eb1fToolPanel:not([hidden])) #eb1fAlertShortcut,body:has(.eb1fToolPanel:not([hidden])) #eb1fBackIndex{visibility:hidden!important;pointer-events:none!important}
+ /* Botones de sección: filas que envuelven, nunca encima de otro */
+ section [style*="display:flex"],section [style*="display: flex"]{flex-wrap:wrap!important;min-width:0}
+ section button,section a.btn,section .btn{position:static;transform:none}
+ .eb1fWinBar{flex-wrap:wrap!important}
+ .eb1fWinBtn{flex:1 1 120px}
+}
+@media(max-width:420px){
+ #eb1fSoundPanel button{font-size:10px!important}
+ .eb1fToolCatBtn{width:min(178px,calc(100vw - 20px))!important}
+}
+</style>
+
+<style id="eb1f-mobile-dock-fix">
+/* Móvil: ningún botón flotante sobre el texto. Herramientas, EN VIVO/CÁLCULOS/DX·QSL,
+   SKED CHAT, ALERTAS y Volver pasan a una barra compacta EN EL FLUJO, bajo el índice
+   fijo (que conserva su espacio reservado). Los paneles abiertos también van en flujo. */
+#eb1fMobileDock{display:none}
+@media(max-width:900px){
+ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)!important}
+ body,body:has(#eb1fTools){padding-top:calc(env(safe-area-inset-top,0px) + 72px)!important;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+ section[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 76px)!important}
+ #eb1fMobileDock{display:flex!important;flex-direction:column;gap:8px;position:relative;z-index:1;
+  margin:8px 10px 4px;padding:8px;box-sizing:border-box;max-width:calc(100vw - 20px);
+  background:rgba(4,20,48,.96);border:2px solid #ff8c1a;border-radius:16px}
+ #eb1fMobileDock:empty{display:none!important}
+ /* Todo lo reubicado: estático, sin coordenadas flotantes */
+ #eb1fMobileDock #eb1fTools,#eb1fMobileDock #eb1fToolStack,#eb1fMobileDock #eb1fChat,
+ #eb1fMobileDock #eb1fAlertShortcut,#eb1fMobileDock #eb1fBackIndex,
+ #eb1fMobileDock #eb1fSearchResults,#eb1fMobileDock .eb1fToolPanel,
+ #eb1fMobileDock #eb1fAlertWindow,#eb1fMobileDock .eb1fPanel{
+  position:static!important;inset:auto!important;left:auto!important;right:auto!important;
+  top:auto!important;bottom:auto!important;transform:none!important;margin:0!important;
+  width:100%!important;max-width:100%!important;visibility:visible;pointer-events:auto}
+ /* Herramientas (Claro/Mapa SKED/Concursos/QSL digital/Imprimir/buscar): filas que envuelven */
+ #eb1fMobileDock #eb1fTools{display:flex!important;flex-wrap:wrap!important;height:auto!important;
+  max-height:none!important;overflow:visible!important;justify-content:center!important;
+  gap:6px!important;padding:2px!important;background:none!important;border:0!important;box-shadow:none!important}
+ #eb1fMobileDock #eb1fTools>*{flex:1 1 30%!important;min-height:40px;min-width:0}
+ #eb1fMobileDock #eb1fTools input{flex:1 1 55%!important;width:auto!important}
+ /* EN VIVO / CÁLCULOS / DX·QSL y demás categorías: rejilla compacta */
+ #eb1fMobileDock #eb1fToolStack{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:6px!important}
+ #eb1fMobileDock .eb1fToolCatBtn{flex:1 1 30%!important;width:auto!important;min-height:42px!important;
+  padding:8px 6px!important;font-size:13px!important;white-space:normal!important}
+ /* SKED CHAT + ALERTAS + Volver al índice en la misma fila envolvente */
+ #eb1fMobileDock #eb1fChat,#eb1fMobileDock #eb1fAlertShortcut{width:auto!important;flex:1 1 30%}
+ #eb1fMobileDock #eb1fChatToggle,#eb1fMobileDock #eb1fAlertShortcutBtn{
+  width:100%!important;min-height:42px!important;padding:8px 6px!important;font-size:13px!important;white-space:normal!important}
+ #eb1fMobileDock #eb1fBackIndex{display:inline-flex!important;align-items:center;justify-content:center;
+  flex:1 1 30%;width:auto!important;min-height:42px!important;padding:8px 6px!important;font-size:13px!important}
+ #eb1fMobileDock .eb1fDockRow{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+ /* Paneles abiertos: en flujo, empujan el contenido, nunca lo tapan */
+ #eb1fMobileDock .eb1fToolPanel:not([hidden]),#eb1fMobileDock #eb1fAlertWindow:not([hidden]),
+ #eb1fMobileDock .eb1fPanel:not([hidden]),#eb1fMobileDock #eb1fSearchResults:not([hidden]){
+  max-height:72dvh!important;overflow:auto!important}
+ #eb1fMobileDock #eb1fChat.open{flex:1 1 100%!important;width:100%!important}
+ #eb1fMobileDock #eb1fChatPanel{max-height:64dvh;overflow:auto}
+ body:has(#eb1fChat.open) #eb1fToolStack,body:has(#eb1fAlertWindow:not([hidden])) #eb1fToolStack,
+ body:has(.eb1fToolPanel:not([hidden])) #eb1fToolStack,body:has(#eb1fChat.open) #eb1fAlertShortcut,
+ body:has(.eb1fToolPanel:not([hidden])) #eb1fChat,body:has(.eb1fToolPanel:not([hidden])) #eb1fAlertShortcut{
+  visibility:visible!important;pointer-events:auto!important}
+}
+</style>
+<script id="eb1f-mobile-dock-js">
+(function(){
+ var SEL=['#eb1fTools','#eb1fSearchResults','#eb1fToolStack','.eb1fToolPanel','#eb1fAlertWindow','.eb1fPanel'];
+ var mq=window.matchMedia('(max-width:900px)');
+ var dock=null,orig=[];
+ function collect(){
+   var els=[];
+   SEL.forEach(function(s){document.querySelectorAll(s).forEach(function(e){if(els.indexOf(e)<0)els.push(e);});});
+   return els;
+ }
+ function ensureDock(){
+   if(dock&&document.body.contains(dock))return dock;
+   dock=document.createElement('div');dock.id='eb1fMobileDock';
+   dock.setAttribute('aria-label','EB1F');
+   var header=document.querySelector('header');
+   if(header&&header.parentNode)header.parentNode.insertBefore(dock,header);
+   else document.body.insertBefore(dock,document.body.firstChild);
+   return dock;
+ }
+ function toMobile(){
+   var d=ensureDock();
+   collect().forEach(function(e){
+     if(e.parentNode===d)return;
+     orig.push({e:e,p:e.parentNode,n:e.nextSibling});
+     d.appendChild(e);
+   });
+   /* SKED CHAT, ALERTAS y Volver: una fila compacta dentro de la barra */
+   var row=d.querySelector('.eb1fDockRow');
+   if(!row){row=document.createElement('div');row.className='eb1fDockRow';d.appendChild(row);}
+   ['eb1fChat','eb1fAlertShortcut','eb1fBackIndex'].forEach(function(id){
+     var e=document.getElementById(id);
+     if(e&&e.parentNode!==row){
+       if(!orig.some(function(o){return o.e===e;}))orig.push({e:e,p:e.parentNode,n:e.nextSibling});
+       row.appendChild(e);
+     }
+   });
+   if(row.parentNode!==d||d.lastElementChild!==row)d.appendChild(row);
+ }
+ function toDesktop(){
+   /* Restaurar cada elemento a su sitio original (diseño PC intacto) */
+   orig.slice().reverse().forEach(function(o){
+     if(o.p&&document.contains(o.p)){
+       if(o.n&&o.n.parentNode===o.p)o.p.insertBefore(o.e,o.n);else o.p.appendChild(o.e);
+     }
+   });
+   orig=[];
+   if(dock&&dock.parentNode)dock.parentNode.removeChild(dock);
+   dock=null;
+ }
+ function apply(){ if(mq.matches)toMobile(); else toDesktop(); }
+ apply();
+ if(mq.addEventListener)mq.addEventListener('change',apply);
+ else if(mq.addListener)mq.addListener(apply);
+ /* Si algún script crea paneles después, reubicarlos también en móvil */
+ if(window.MutationObserver){
+   var pending=false;
+   new MutationObserver(function(){
+     if(!mq.matches||pending)return;pending=true;
+     setTimeout(function(){pending=false;if(mq.matches)toMobile();},60);
+   }).observe(document.body,{childList:true});
+ }
+})();
+</script>
 </body></html>
