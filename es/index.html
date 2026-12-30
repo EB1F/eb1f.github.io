@@ -4856,20 +4856,28 @@ pre,code{max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywh
 #eb1fMobileDock{display:none}
 @media(max-width:900px){
  html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)!important}
- body,body:has(#eb1fTools){padding-top:calc(env(safe-area-inset-top,0px) + 72px)!important;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+ body,body:has(#eb1fTools){padding-top:calc(env(safe-area-inset-top,0px) + 72px)!important;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))!important}
  section[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 76px)!important}
  #eb1fMobileDock{display:flex!important;flex-direction:column;gap:8px;position:relative;z-index:1;
   margin:8px 10px 4px;padding:8px;box-sizing:border-box;max-width:calc(100vw - 20px);
   background:rgba(4,20,48,.96);border:2px solid #ff8c1a;border-radius:16px}
  #eb1fMobileDock:empty{display:none!important}
  /* Todo lo reubicado: estático, sin coordenadas flotantes */
- #eb1fMobileDock #eb1fTools,#eb1fMobileDock #eb1fToolStack,#eb1fMobileDock #eb1fChat,
+ #eb1fMobileDock #eb1fSoundPanel,#eb1fMobileDock #eb1fTools,#eb1fMobileDock #eb1fToolStack,#eb1fMobileDock #eb1fChat,
  #eb1fMobileDock #eb1fAlertShortcut,#eb1fMobileDock #eb1fBackIndex,
  #eb1fMobileDock #eb1fSearchResults,#eb1fMobileDock .eb1fToolPanel,
  #eb1fMobileDock #eb1fAlertWindow,#eb1fMobileDock .eb1fPanel{
   position:static!important;inset:auto!important;left:auto!important;right:auto!important;
   top:auto!important;bottom:auto!important;transform:none!important;margin:0!important;
   width:100%!important;max-width:100%!important;visibility:visible;pointer-events:auto}
+ /* Audio (EB1F 90's Synth/Duga-3/Sputnik/Ruido): fila EN EL FLUJO dentro de la barra,
+    ya no fija abajo, así nunca tapa el texto al hacer scroll */
+ #eb1fMobileDock #eb1fSoundPanel{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-template-rows:auto!important;gap:6px!important;z-index:auto!important}
+ #eb1fMobileDock #eb1fSoundPanel #eb1fSideToggle{display:none!important}
+ #eb1fMobileDock #eb1fSoundPanel button{grid-row:auto!important;width:100%!important;min-width:0!important;
+  min-height:48px!important;margin:0!important;padding:6px 3px!important;font-size:11px!important;
+  line-height:1.15!important;white-space:normal!important;overflow-wrap:anywhere!important}
  /* Herramientas (Claro/Mapa SKED/Concursos/QSL digital/Imprimir/buscar): filas que envuelven */
  #eb1fMobileDock #eb1fTools{display:flex!important;flex-wrap:wrap!important;height:auto!important;
   max-height:none!important;overflow:visible!important;justify-content:center!important;
@@ -4899,9 +4907,10 @@ pre,code{max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywh
   visibility:visible!important;pointer-events:auto!important}
 }
 </style>
+<noscript><style>@media(max-width:900px){body{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))!important}}</style></noscript>
 <script id="eb1f-mobile-dock-js">
 (function(){
- var SEL=['#eb1fTools','#eb1fSearchResults','#eb1fToolStack','.eb1fToolPanel','#eb1fAlertWindow','.eb1fPanel'];
+ var SEL=['#eb1fSoundPanel','#eb1fTools','#eb1fSearchResults','#eb1fToolStack','.eb1fToolPanel','#eb1fAlertWindow','.eb1fPanel'];
  var mq=window.matchMedia('(max-width:900px)');
  var dock=null,orig=[];
  function collect(){
