@@ -683,4 +683,77 @@ main figcaption,section figcaption{text-align:center!important;margin-left:auto!
  sync();
 })();
 </script>
-<style>@media (max-width:900px){#eb1fSidebar{display:none!important}}@media (min-width:901px){}</style></body></html>
+<style>@media (max-width:900px){#eb1fSidebar{display:none!important}}@media (min-width:901px){}</style>
+<!-- EB1F NO-OVERLAP FIX 2026-12-30 -->
+<style id="eb1f-no-overlap-fix">
+/* Texto siempre dentro de su recuadro; botones sin salirse */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+section,header,footer,.card,li,td,th,p,div{overflow-wrap:anywhere}
+button,a.btn,.btn,input,select,textarea{max-width:100%;min-width:0;overflow-wrap:anywhere;white-space:normal;line-height:1.2}
+img,iframe,video,canvas,svg{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto}
+pre,code{max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+#eb1fSoundPanel button{position:static!important;transform:none!important;margin:0!important}
+/* PC: índice izquierdo reservado, herramientas arriba sin tapar contenido, audio abajo */
+@media(min-width:901px){
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+ body:has(#eb1fTools){padding-top:88px!important;padding-bottom:calc(430px + env(safe-area-inset-bottom,0px))!important}
+ #eb1fIndexBar{display:none!important}
+ #eb1fTools{top:10px!important;right:14px!important;left:auto!important;max-width:calc(100vw - var(--eb1f-side,280px) - 28px)!important;max-height:68px;overflow:auto;z-index:2147482500!important}
+ #eb1fSearchResults{top:86px!important;right:14px!important;max-height:calc(100dvh - 180px)!important;z-index:2147482600!important}
+ #eb1fSoundPanel{left:calc(var(--eb1f-side,280px) + 14px)!important;right:14px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;max-width:none!important;flex-wrap:nowrap!important;z-index:2147483000!important}
+ #eb1fSoundPanel button{flex:1 1 0;min-height:44px}
+ #eb1fBackIndex{right:14px!important;bottom:calc(68px + env(safe-area-inset-bottom,0px))!important;min-height:44px!important;z-index:2147483001!important}
+ #eb1fAlertShortcut{right:14px!important;bottom:calc(124px + env(safe-area-inset-bottom,0px))!important;z-index:2147483002!important}
+ #eb1fChat{right:14px!important;bottom:calc(180px + env(safe-area-inset-bottom,0px))!important;z-index:2147483003!important}
+ #eb1fChat.open{right:242px!important;bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
+ #eb1fChatPanel{max-height:calc(100dvh - 190px);overflow:auto}
+ #eb1fToolStack{right:14px!important;bottom:calc(236px + env(safe-area-inset-bottom,0px))!important;gap:10px!important;z-index:2147483004!important}
+ .eb1fToolCatBtn{width:214px!important;min-height:44px}
+ .eb1fToolPanel{right:242px!important;bottom:calc(236px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100dvh - 330px)!important;z-index:2147483005!important}
+ #eb1fAlertWindow{right:242px!important;bottom:calc(124px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100dvh - 220px)!important;z-index:2147483005!important}
+ .eb1fPanel{right:14px!important;bottom:calc(68px + env(safe-area-inset-bottom,0px))!important;width:min(760px,calc(100vw - var(--eb1f-side,280px) - 28px))!important;max-height:calc(100dvh - 170px)!important;z-index:2147482600!important}
+ #eb1fMapPanel{width:min(1180px,calc(100vw - var(--eb1f-side,280px) - 28px))!important}
+}
+/* Móvil: índice arriba, herramientas debajo en una fila desplazable, audio abajo, pila derecha sin solapes */
+@media(max-width:900px){
+ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 140px)!important}
+ body{padding-top:calc(env(safe-area-inset-top,0px) + 72px)!important;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;padding-left:0!important}
+ body:has(#eb1fTools){padding-top:calc(env(safe-area-inset-top,0px) + 132px)!important;padding-bottom:calc(380px + env(safe-area-inset-bottom,0px))!important}
+ section[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 140px)!important}
+ #eb1fIndexBar{height:calc(env(safe-area-inset-top,0px) + 64px)!important;z-index:2147483647!important}
+ #eb1fTools{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 70px)!important;left:10px!important;right:10px!important;max-width:none!important;height:54px;max-height:54px;overflow-x:auto!important;overflow-y:hidden!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:6px!important;padding:4px;background:rgba(4,20,48,.96);border:2px solid #ff8c1a;border-radius:14px;z-index:2147483400!important;scrollbar-width:thin}
+ #eb1fTools>*{flex:0 0 auto!important;margin:0!important;min-height:40px}
+ #eb1fTools input{width:150px}
+ #eb1fSearchResults{top:calc(env(safe-area-inset-top,0px) + 132px)!important;left:10px!important;right:10px!important;width:auto!important;max-height:calc(100dvh - 230px)!important;z-index:2147483500!important}
+ #eb1fSidebar{display:none!important}
+ #eb1fSoundPanel{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:auto!important;gap:6px!important;left:10px!important;right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;max-width:none!important;z-index:2147483400!important}
+ #eb1fSoundPanel #eb1fSideToggle{display:none!important}
+ #eb1fSoundPanel button{grid-row:auto!important;width:100%!important;min-height:48px!important;padding:6px 3px!important;font-size:11px!important}
+ #eb1fBackIndex{right:10px!important;bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;min-height:40px!important;padding:9px 13px!important;font-size:13px!important;z-index:2147483401!important}
+ #eb1fAlertShortcut{right:10px!important;bottom:calc(120px + env(safe-area-inset-bottom,0px))!important;width:auto!important;z-index:2147483402!important}
+ #eb1fChat{right:10px!important;bottom:calc(168px + env(safe-area-inset-bottom,0px))!important;width:auto!important;z-index:2147483403!important}
+ #eb1fAlertShortcutBtn,#eb1fChatToggle{min-height:40px!important;padding:9px 14px!important;font-size:13px!important;max-width:calc(100vw - 20px)!important}
+ #eb1fToolStack{right:10px!important;bottom:calc(216px + env(safe-area-inset-bottom,0px))!important;gap:8px!important;z-index:2147483404!important}
+ .eb1fToolCatBtn{width:min(196px,calc(100vw - 20px))!important;min-height:40px;padding:9px 12px!important;font-size:13px!important}
+ /* Ventanas abiertas: entre herramientas y audio, con scroll interno; la pila se oculta para que nada quede tapado */
+ .eb1fToolPanel,#eb1fAlertWindow,.eb1fPanel{left:10px!important;right:10px!important;width:auto!important;top:calc(env(safe-area-inset-top,0px) + 132px)!important;bottom:auto!important;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 210px)!important;overflow:auto!important;z-index:2147483600!important}
+ #eb1fChat.open{left:10px!important;right:10px!important;width:auto!important;bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;z-index:2147483600!important}
+ #eb1fChatPanel{max-height:calc(100dvh - 260px);overflow:auto}
+ #eb1fChatMsgs{height:min(240px,32dvh)!important}
+ body:has(#eb1fChat.open) #eb1fToolStack,body:has(#eb1fChat.open) #eb1fAlertShortcut,body:has(#eb1fChat.open) #eb1fBackIndex,
+ body:has(#eb1fAlertWindow:not([hidden])) #eb1fToolStack,body:has(#eb1fAlertWindow:not([hidden])) #eb1fChat,body:has(#eb1fAlertWindow:not([hidden])) #eb1fBackIndex,
+ body:has(.eb1fToolPanel:not([hidden])) #eb1fToolStack,body:has(.eb1fToolPanel:not([hidden])) #eb1fChat,body:has(.eb1fToolPanel:not([hidden])) #eb1fAlertShortcut,body:has(.eb1fToolPanel:not([hidden])) #eb1fBackIndex{visibility:hidden!important;pointer-events:none!important}
+ /* Botones de sección: filas que envuelven, nunca encima de otro */
+ section [style*="display:flex"],section [style*="display: flex"]{flex-wrap:wrap!important;min-width:0}
+ section button,section a.btn,section .btn{position:static;transform:none}
+ .eb1fWinBar{flex-wrap:wrap!important}
+ .eb1fWinBtn{flex:1 1 120px}
+}
+@media(max-width:420px){
+ #eb1fSoundPanel button{font-size:10px!important}
+ .eb1fToolCatBtn{width:min(178px,calc(100vw - 20px))!important}
+}
+</style>
+</body></html>
