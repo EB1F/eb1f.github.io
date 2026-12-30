@@ -756,4 +756,118 @@ pre,code{max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywh
  .eb1fToolCatBtn{width:min(178px,calc(100vw - 20px))!important}
 }
 </style>
+
+<style id="eb1f-mobile-dock-fix">
+/* Móvil: ningún botón flotante sobre el texto. Herramientas, EN VIVO/CÁLCULOS/DX·QSL,
+   SKED CHAT, ALERTAS y Volver pasan a una barra compacta EN EL FLUJO, bajo el índice
+   fijo (que conserva su espacio reservado). Los paneles abiertos también van en flujo. */
+#eb1fMobileDock{display:none}
+@media(max-width:900px){
+ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)!important}
+ body,body:has(#eb1fTools){padding-top:calc(env(safe-area-inset-top,0px) + 72px)!important;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+ section[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 76px)!important}
+ #eb1fMobileDock{display:flex!important;flex-direction:column;gap:8px;position:relative;z-index:1;
+  margin:8px 10px 4px;padding:8px;box-sizing:border-box;max-width:calc(100vw - 20px);
+  background:rgba(4,20,48,.96);border:2px solid #ff8c1a;border-radius:16px}
+ #eb1fMobileDock:empty{display:none!important}
+ /* Todo lo reubicado: estático, sin coordenadas flotantes */
+ #eb1fMobileDock #eb1fTools,#eb1fMobileDock #eb1fToolStack,#eb1fMobileDock #eb1fChat,
+ #eb1fMobileDock #eb1fAlertShortcut,#eb1fMobileDock #eb1fBackIndex,
+ #eb1fMobileDock #eb1fSearchResults,#eb1fMobileDock .eb1fToolPanel,
+ #eb1fMobileDock #eb1fAlertWindow,#eb1fMobileDock .eb1fPanel{
+  position:static!important;inset:auto!important;left:auto!important;right:auto!important;
+  top:auto!important;bottom:auto!important;transform:none!important;margin:0!important;
+  width:100%!important;max-width:100%!important;visibility:visible;pointer-events:auto}
+ /* Herramientas (Claro/Mapa SKED/Concursos/QSL digital/Imprimir/buscar): filas que envuelven */
+ #eb1fMobileDock #eb1fTools{display:flex!important;flex-wrap:wrap!important;height:auto!important;
+  max-height:none!important;overflow:visible!important;justify-content:center!important;
+  gap:6px!important;padding:2px!important;background:none!important;border:0!important;box-shadow:none!important}
+ #eb1fMobileDock #eb1fTools>*{flex:1 1 30%!important;min-height:40px;min-width:0}
+ #eb1fMobileDock #eb1fTools input{flex:1 1 55%!important;width:auto!important}
+ /* EN VIVO / CÁLCULOS / DX·QSL y demás categorías: rejilla compacta */
+ #eb1fMobileDock #eb1fToolStack{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:6px!important}
+ #eb1fMobileDock .eb1fToolCatBtn{flex:1 1 30%!important;width:auto!important;min-height:42px!important;
+  padding:8px 6px!important;font-size:13px!important;white-space:normal!important}
+ /* SKED CHAT + ALERTAS + Volver al índice en la misma fila envolvente */
+ #eb1fMobileDock #eb1fChat,#eb1fMobileDock #eb1fAlertShortcut{width:auto!important;flex:1 1 30%}
+ #eb1fMobileDock #eb1fChatToggle,#eb1fMobileDock #eb1fAlertShortcutBtn{
+  width:100%!important;min-height:42px!important;padding:8px 6px!important;font-size:13px!important;white-space:normal!important}
+ #eb1fMobileDock #eb1fBackIndex{display:inline-flex!important;align-items:center;justify-content:center;
+  flex:1 1 30%;width:auto!important;min-height:42px!important;padding:8px 6px!important;font-size:13px!important}
+ #eb1fMobileDock .eb1fDockRow{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+ /* Paneles abiertos: en flujo, empujan el contenido, nunca lo tapan */
+ #eb1fMobileDock .eb1fToolPanel:not([hidden]),#eb1fMobileDock #eb1fAlertWindow:not([hidden]),
+ #eb1fMobileDock .eb1fPanel:not([hidden]),#eb1fMobileDock #eb1fSearchResults:not([hidden]){
+  max-height:72dvh!important;overflow:auto!important}
+ #eb1fMobileDock #eb1fChat.open{flex:1 1 100%!important;width:100%!important}
+ #eb1fMobileDock #eb1fChatPanel{max-height:64dvh;overflow:auto}
+ body:has(#eb1fChat.open) #eb1fToolStack,body:has(#eb1fAlertWindow:not([hidden])) #eb1fToolStack,
+ body:has(.eb1fToolPanel:not([hidden])) #eb1fToolStack,body:has(#eb1fChat.open) #eb1fAlertShortcut,
+ body:has(.eb1fToolPanel:not([hidden])) #eb1fChat,body:has(.eb1fToolPanel:not([hidden])) #eb1fAlertShortcut{
+  visibility:visible!important;pointer-events:auto!important}
+}
+</style>
+<script id="eb1f-mobile-dock-js">
+(function(){
+ var SEL=['#eb1fTools','#eb1fSearchResults','#eb1fToolStack','.eb1fToolPanel','#eb1fAlertWindow','.eb1fPanel'];
+ var mq=window.matchMedia('(max-width:900px)');
+ var dock=null,orig=[];
+ function collect(){
+   var els=[];
+   SEL.forEach(function(s){document.querySelectorAll(s).forEach(function(e){if(els.indexOf(e)<0)els.push(e);});});
+   return els;
+ }
+ function ensureDock(){
+   if(dock&&document.body.contains(dock))return dock;
+   dock=document.createElement('div');dock.id='eb1fMobileDock';
+   dock.setAttribute('aria-label','EB1F');
+   var header=document.querySelector('header');
+   if(header&&header.parentNode)header.parentNode.insertBefore(dock,header);
+   else document.body.insertBefore(dock,document.body.firstChild);
+   return dock;
+ }
+ function toMobile(){
+   var d=ensureDock();
+   collect().forEach(function(e){
+     if(e.parentNode===d)return;
+     orig.push({e:e,p:e.parentNode,n:e.nextSibling});
+     d.appendChild(e);
+   });
+   /* SKED CHAT, ALERTAS y Volver: una fila compacta dentro de la barra */
+   var row=d.querySelector('.eb1fDockRow');
+   if(!row){row=document.createElement('div');row.className='eb1fDockRow';d.appendChild(row);}
+   ['eb1fChat','eb1fAlertShortcut','eb1fBackIndex'].forEach(function(id){
+     var e=document.getElementById(id);
+     if(e&&e.parentNode!==row){
+       if(!orig.some(function(o){return o.e===e;}))orig.push({e:e,p:e.parentNode,n:e.nextSibling});
+       row.appendChild(e);
+     }
+   });
+   if(row.parentNode!==d||d.lastElementChild!==row)d.appendChild(row);
+ }
+ function toDesktop(){
+   /* Restaurar cada elemento a su sitio original (diseño PC intacto) */
+   orig.slice().reverse().forEach(function(o){
+     if(o.p&&document.contains(o.p)){
+       if(o.n&&o.n.parentNode===o.p)o.p.insertBefore(o.e,o.n);else o.p.appendChild(o.e);
+     }
+   });
+   orig=[];
+   if(dock&&dock.parentNode)dock.parentNode.removeChild(dock);
+   dock=null;
+ }
+ function apply(){ if(mq.matches)toMobile(); else toDesktop(); }
+ apply();
+ if(mq.addEventListener)mq.addEventListener('change',apply);
+ else if(mq.addListener)mq.addListener(apply);
+ /* Si algún script crea paneles después, reubicarlos también en móvil */
+ if(window.MutationObserver){
+   var pending=false;
+   new MutationObserver(function(){
+     if(!mq.matches||pending)return;pending=true;
+     setTimeout(function(){pending=false;if(mq.matches)toMobile();},60);
+   }).observe(document.body,{childList:true});
+ }
+})();
+</script>
 </body></html>
